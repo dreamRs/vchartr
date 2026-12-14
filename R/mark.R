@@ -232,7 +232,7 @@ v_mark_rect <- function(vc,
   if (inherits(ymin, c("Date", "POSIXt"))) {
     ymin <- as.numeric(ymin)
   }
-  if (inherits(xmin, c("Date", "POSIXt"))) {
+  if (inherits(ymax, c("Date", "POSIXt"))) {
     ymax <- as.numeric(ymax)
   }
   v_mark_area(

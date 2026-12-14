@@ -221,6 +221,9 @@ v_smooth <- function(vc,
     scale_color_identity()
   mapdata <- layer_data(p, i = 1L)
   vc$x$type <- c(vc$x$type, "smooth")
+  # default mapping is removed while adding layers based on computed data,
+  # then restored so that following layers can still use it
+  mapping_vc <- vc$x$mapping
   vc$x$mapping <- NULL
   serie_id <- serie_id %||% genSerieId()
   data_id <- data_id %||% genDataId()
@@ -250,6 +253,7 @@ v_smooth <- function(vc,
   if (is.null(args_line$line$style$curveType))
     args_line$line$style$curveType <- "monotone"
   vc <- rlang::exec(v_line, !!!args_line)
+  vc$x$mapping <- mapping_vc
   return(vc)
 }
 

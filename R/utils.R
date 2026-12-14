@@ -39,6 +39,20 @@ dropArrayColumns <- function(x) {
   x[, !cols_array, drop = FALSE]
 }
 
+# Merge user-supplied options with computed ones (computed ones take precedence)
+merge_args <- function(user, computed) {
+  if (is.null(user))
+    return(computed)
+  if (is.null(computed))
+    return(user)
+  modifyList(user, computed)
+}
+
+# Remove some named elements from a list of arguments
+drop_args <- function(args, names) {
+  args[!names(args) %in% names]
+}
+
 list1 <- function(x){
   if (length(x) == 1) {
     list(x)

@@ -7,7 +7,7 @@
   if (is.null(vc$x$specs[[name]])) {
     vc$x$specs[[name]] <- dropNulls(options)
   } else {
-    if (name %in% c("data", "series", "legends", "markLine")) {
+    if (name %in% c("data", "series", "legends", "markLine", "markArea", "markPoint")) {
       vc$x$specs[[name]] <- c(
         vc$x$specs[[name]],
         options
@@ -302,8 +302,8 @@ v_specs_axes <- function(vc,
   position <- match.arg(position)
   index <- get_axes_index(vc, position)
   if (isTRUE(remove)) {
-    if (index == 1)
-      vc$x$specs$axes[[index]] <- NULL
+    if (length(index) > 0)
+      vc$x$specs$axes[index] <- NULL
   } else {
     if (length(index) < 1)
       index <- length(vc$x$specs$axes) + 1

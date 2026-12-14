@@ -1,6 +1,7 @@
 # vchartr
 
 ``` r
+
 library(vchartr)
 ```
 
@@ -10,6 +11,7 @@ You can install the development version of vchartr from
 [GitHub](https://github.com/dreamRs/vchartr) with:
 
 ``` r
+
 # install.packages("remotes")
 remotes::install_github("dreamRs/vchartr")
 ```
@@ -37,6 +39,7 @@ chart you wish to make and specify the variables to be used as
 aesthetics:
 
 ``` r
+
 vchart(eco2mix) %>% 
   v_line(aes(date, solar))
 ```
@@ -48,6 +51,7 @@ v_line
 Modify scales options for aesthetics with `v_scale_*` functions:
 
 ``` r
+
 vchart(eco2mix) %>% 
   v_line(aes(date, solar)) %>% 
   v_scale_x_date(
@@ -69,6 +73,7 @@ Set any options with `v_specs` (see all options available
 [here](https://www.visactor.io/vchart/option/lineChart)):
 
 ``` r
+
 vchart(eco2mix) %>% 
   v_line(aes(date, solar)) %>% 
   v_specs(
@@ -91,6 +96,7 @@ v_specs
 Or use `v_specs_*` helpers:
 
 ``` r
+
 vchart(eco2mix) %>% 
   v_line(aes(date, solar)) %>% 
   v_specs_datazoom(

@@ -36,5 +36,6 @@ a `JS` function.
 ## Examples
 
 ``` r
+
 library(vchartr)
 ```

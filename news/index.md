@@ -1,5 +1,38 @@
 # Changelog
 
+## vchartr (development version)
+
+- [`v_smooth()`](https://dreamrs.github.io/vchartr/reference/v_smooth.md)
+  no longer removes the default mapping of the chart, following layers
+  can use it.
+- [`v_scale_x_date()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
+  /
+  [`v_scale_x_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
+  (and `y` variants): `date_breaks` given as a vector of dates are now
+  used.
+- [`v_scale_x_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
+  /
+  [`v_scale_y_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md):
+  `min` and `max` are now converted in seconds like the data.
+- Scales functions: options passed through `...` (e.g. `label`, `tick`,
+  `grid`, `nice`) are merged with computed ones instead of being
+  duplicated.
+- [`v_scale_x_log()`](https://dreamrs.github.io/vchartr/reference/scale-continuous.md)
+  /
+  [`v_scale_y_log()`](https://dreamrs.github.io/vchartr/reference/scale-continuous.md):
+  `zero` argument is now used.
+- Dates labels are no longer shifted by one day for timezones behind
+  UTC.
+- [`v_mark_rect()`](https://dreamrs.github.io/vchartr/reference/mark-area.md):
+  `ymax` as Date/POSIXct is correctly converted.
+- Several calls to
+  [`v_mark_rect()`](https://dreamrs.github.io/vchartr/reference/mark-area.md)
+  /
+  [`v_mark_polygon()`](https://dreamrs.github.io/vchartr/reference/mark-area.md)
+  now add several areas instead of keeping only the first one.
+- `v_specs_axes(remove = TRUE)` removes the axis whatever its position,
+  and doesn’t fail if the axis doesn’t exist.
+
 ## vchartr 0.1.5
 
 CRAN release: 2026-01-07

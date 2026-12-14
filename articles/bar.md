@@ -1,6 +1,7 @@
 # bar
 
 ``` r
+
 library(vchartr)
 library(dplyr)
 #> 
@@ -18,6 +19,7 @@ library(dplyr)
 Create a bar chart :
 
 ``` r
+
 electricity_mix %>% 
   filter(country == "South Korea") %>% 
   arrange(desc(generation)) %>% 
@@ -33,6 +35,7 @@ electricity_mix %>%
 Colorize bars :
 
 ``` r
+
 electricity_mix %>%
   filter(country == "South Korea") %>%
   arrange(desc(generation)) %>%
@@ -58,6 +61,7 @@ electricity_mix %>%
 Create a basic horizontal bar chart with :
 
 ``` r
+
 vchart(top_generation) %>% 
   v_bar(
     aes(country, electricity_generation), 
@@ -74,6 +78,7 @@ vchart(top_generation) %>%
 Highlight a specific bar in the chart :
 
 ``` r
+
 vchart(top_generation) %>% 
   v_bar(
     aes(country, electricity_generation), 
@@ -89,6 +94,7 @@ vchart(top_generation) %>%
 Or :
 
 ``` r
+
 co2_emissions %>% 
   filter(country == "China") %>% 
   vchart() %>% 
@@ -118,6 +124,7 @@ co2_emissions %>%
 A grouped bar chart with specific colors and custom legend :
 
 ``` r
+
 world_electricity %>% 
   filter(type == "total") %>% 
   vchart() %>% 
@@ -137,6 +144,7 @@ world_electricity %>%
 Stack bars :
 
 ``` r
+
 world_electricity %>% 
   filter(type == "total") %>% 
   vchart() %>% 
@@ -151,6 +159,7 @@ world_electricity %>%
 ```
 
 ``` r
+
 world_electricity %>% 
   filter(type == "total") %>% 
   vchart() %>% 
@@ -173,6 +182,7 @@ world_electricity %>%
 ## Bar Chart with custom labels
 
 ``` r
+
 electricity_mix %>% 
   filter(source == "nuclear") %>% 
   arrange(generation) %>% 

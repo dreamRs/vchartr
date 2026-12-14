@@ -62,6 +62,7 @@ A `vmap()` `htmlwidget` object.
 ## Examples
 
 ``` r
+
 if (rlang::is_installed(c("sf", "geojsonio"))) {
   
   library(vchartr)
@@ -112,7 +113,7 @@ if (rlang::is_installed(c("sf", "geojsonio"))) {
 #> Registered S3 method overwritten by 'geojsonsf':
 #>   method        from   
 #>   print.geojson geojson
-#> Linking to GEOS 3.12.1, GDAL 3.8.4, PROJ 9.4.0; sf_use_s2() is TRUE
+#> Linking to GEOS 3.14.1, GDAL 3.12.2, PROJ 9.7.1; sf_use_s2() is TRUE
 #> sf/sfc/sfg class detected; using type="auto"
 #> Loading required namespace: stringi
 #> sf/sfc/sfg class detected; using type="auto"

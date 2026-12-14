@@ -38,5 +38,6 @@ A [`vchart()`](https://dreamrs.github.io/vchartr/reference/vchart.md)
 ## Examples
 
 ``` r
+
 library(vchartr)
 ```

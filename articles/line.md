@@ -1,6 +1,7 @@
 # line
 
 ``` r
+
 library(vchartr)
 library(dplyr)
 #> 
@@ -16,6 +17,7 @@ library(dplyr)
 ## Line Chart
 
 ``` r
+
 co2_emissions %>% 
   filter(country %in% c("China", "United States", "India")) %>% 
   vchart() %>% 
@@ -40,6 +42,7 @@ co2_emissions %>%
 ## Line with data zoom
 
 ``` r
+
 co2_emissions %>% 
   filter(country %in% c("China", "United States", "India")) %>% 
   vchart() %>% 
@@ -71,6 +74,7 @@ co2_emissions %>%
 ## Line and area range
 
 ``` r
+
 vchart(temperatures, aes(date)) %>% 
   v_area(
     aes(ymin = low, ymax = high),
@@ -105,6 +109,7 @@ vchart(temperatures, aes(date)) %>%
 ## Area chart
 
 ``` r
+
 vchart(eco2mix_long) %>% 
   v_area(
     aes(date, production, fill = source),
@@ -176,6 +181,7 @@ vchart(eco2mix_long) %>%
 ## Line with bar
 
 ``` r
+
 vchart(meteo_paris) %>% 
   v_bar(
     aes(month, precipitation),
@@ -212,6 +218,7 @@ vchart(meteo_paris) %>%
 ## Left and right axis
 
 ``` r
+
 data("economics", package = "ggplot2")
 vchart(economics) %>% 
   v_line(

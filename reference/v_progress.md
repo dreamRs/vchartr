@@ -54,12 +54,13 @@ A [`vchart()`](https://dreamrs.github.io/vchartr/reference/vchart.md)
 ## Examples
 
 ``` r
+
 library(vchartr)
 
 vchart() %>%
   v_progress(aes(0.85, "My progress"))
 
-{"x":{"specs":{"type":"linearProgress","data":[{"id":"data_72950fd0","values":[{"x":0.85,"y":"My progress"}]}],"id":"serie_cd3812f9","dataId":"data_72950fd0","xField":"x","yField":"y","seriesField":"y","direction":"horizontal"},"data":null,"mapping":null,"type":"progress"},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"linearProgress","data":[{"id":"data_2bad2029","values":[{"x":0.85,"y":"My progress"}]}],"id":"serie_de1b798e","dataId":"data_2bad2029","xField":"x","yField":"y","seriesField":"y","direction":"horizontal"},"data":null,"mapping":null,"type":"progress"},"evals":[],"jsHooks":[]}
 data.frame(
   x = c(0.4, 0.3, 0.8, 0.6),
   y = paste("Course", 1:4)
@@ -75,5 +76,5 @@ data.frame(
     domainLine = list(visible = FALSE)
   )
 
-{"x":{"specs":{"type":"linearProgress","data":[{"id":"data_403409a3","values":[{"x":0.4,"y":"Course 1"},{"x":0.3,"y":"Course 2"},{"x":0.8,"y":"Course 3"},{"x":0.6,"y":"Course 4"}]}],"id":"serie_e3010ce4","dataId":"data_403409a3","xField":"x","yField":"y","seriesField":"y","direction":"horizontal","cornerRadius":20,"bandWidth":30,"axes":[{"orient":"left","type":"band","label":{"visible":true},"domainLine":{"visible":false}}]},"data":[{"x":0.4,"y":"Course 1"},{"x":0.3,"y":"Course 2"},{"x":0.8,"y":"Course 3"},{"x":0.6,"y":"Course 4"}],"mapping":null,"type":"progress"},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"linearProgress","data":[{"id":"data_828eb264","values":[{"x":0.4,"y":"Course 1"},{"x":0.3,"y":"Course 2"},{"x":0.8,"y":"Course 3"},{"x":0.6,"y":"Course 4"}]}],"id":"serie_a2b4f4cc","dataId":"data_828eb264","xField":"x","yField":"y","seriesField":"y","direction":"horizontal","cornerRadius":20,"bandWidth":30,"axes":[{"orient":"left","type":"band","label":{"visible":true},"domainLine":{"visible":false}}]},"data":[{"x":0.4,"y":"Course 1"},{"x":0.3,"y":"Course 2"},{"x":0.8,"y":"Course 3"},{"x":0.6,"y":"Course 4"}],"mapping":null,"type":"progress"},"evals":[],"jsHooks":[]}
 ```

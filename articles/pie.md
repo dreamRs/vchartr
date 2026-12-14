@@ -1,6 +1,7 @@
 # pie
 
 ``` r
+
 library(vchartr)
 library(dplyr)
 #> 
@@ -18,6 +19,7 @@ library(dplyr)
 Add values for each items in the legend:
 
 ``` r
+
 electricity_mix %>% 
   filter(country == "France") %>%
   arrange(desc(generation)) %>% 
@@ -73,6 +75,7 @@ electricity_mix %>%
 Hover donut slices to reveal indicator card:
 
 ``` r
+
 electricity_mix %>% 
   filter(country == "France") %>%
   arrange(desc(generation)) %>% 

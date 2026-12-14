@@ -1,6 +1,7 @@
 # scatter
 
 ``` r
+
 library(vchartr)
 library(palmerpenguins)
 #> 
@@ -13,6 +14,7 @@ library(palmerpenguins)
 ## Scatter chart
 
 ``` r
+
 vchart(penguins, height = 600) %>% 
   v_scatter(
     aes(
@@ -49,6 +51,7 @@ vchart(penguins, height = 600) %>%
 ## Scatter with smooth line
 
 ``` r
+
 vchart(penguins, height = 600) %>% 
   v_scatter(
     aes(

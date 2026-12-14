@@ -10,6 +10,7 @@
 Install from [CRAN](https://CRAN.R-project.org/package=vchartr) with:
 
 ``` r
+
 install.packages("vchartr")
 ```
 
@@ -17,6 +18,7 @@ You can install the development version of vchartr from
 [GitHub](https://github.com/dreamRs/vchartr) with:
 
 ``` r
+
 # install.packages("remotes")
 remotes::install_github("dreamRs/vchartr")
 ```
@@ -30,6 +32,7 @@ and inspired from the documentation:
 ![](reference/figures/scatterplot.png)
 
 ``` r
+
 library(vchartr)
 library(palmerpenguins)
 vchart(penguins) %>% 
@@ -79,6 +82,7 @@ A line chart with area range:
 ![](reference/figures/line.png)
 
 ``` r
+
 vchart(temperatures, aes(date)) %>% 
   v_area(
     aes(ymin = low, ymax = high),
@@ -119,12 +123,14 @@ manage JavaScript assets, see packer’s
 Install nodes modules with:
 
 ``` r
+
 packer::npm_install()
 ```
 
 Modify `srcjs/widgets/vchart.js`, then run:
 
 ``` r
+
 packer::bundle()
 ```
 

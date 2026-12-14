@@ -161,10 +161,22 @@ import {format as d3_format, formatLocale as d3_format_locale} from "d3-format";
 
 export { d3_format, d3_format_locale, dayjs };
 
-// register themes
-//allThemeMap.forEach((theme, name) => {
-//  VChart.ThemeManager.registerTheme(name, theme);
-//});
+// Remove VChart internal fields (e.g. __VCHART_DEFAULT_DATA_KEY) from a datum
+function cleanDatum(datum) {
+  if (Array.isArray(datum)) {
+    return datum.map(cleanDatum);
+  }
+  if (datum === null || typeof datum !== "object") {
+    return datum;
+  }
+  const res = {};
+  Object.keys(datum).forEach(key => {
+    if (key.indexOf("__") !== 0) {
+      res[key] = datum[key];
+    }
+  });
+  return res;
+}
 
 
 HTMLWidgets.widget({
@@ -176,25 +188,50 @@ HTMLWidgets.widget({
   factory: function(el, width, height) {
 
     let vchart;
+    let events = [];
+    let select = null;
+    let selectContainer = null;
+
+    // Containers are created once, then re-used when the widget is re-rendered
+    el.style.display = "flex";
+    el.style.flexDirection = "column";
+    const chartContainer = document.createElement("div");
+    chartContainer.style.flex = "1 1 auto";
+    chartContainer.style.minHeight = "0";
+    el.appendChild(chartContainer);
+
+    function removeEvents() {
+      if (typeof vchart !== "undefined") {
+        events.forEach(evt => {
+          vchart.off(evt.name, evt.fun);
+        });
+      }
+      events = [];
+    }
+
+    function addEvent(name, params, fun) {
+      if (params) {
+        vchart.on(name, params, fun);
+      } else {
+        vchart.on(name, fun);
+      }
+      events.push({ name: name, fun: fun });
+    }
+
+    function removeSelect() {
+      if (select !== null) {
+        select.destroy();
+        select = null;
+      }
+      if (selectContainer !== null) {
+        selectContainer.remove();
+        selectContainer = null;
+      }
+    }
 
     return {
 
       renderValue: function(x) {
-        
-        var element = document.getElementById(el.id);
-        element.style.display = "flex";
-        element.style.flexDirection = "column";
-        //element.style.alignItems = "stretch";
-        
-        if (x.hasOwnProperty("select")) {
-          const selectContainer = document.createElement("select");
-          selectContainer.id = el.id + "_select";
-          element.appendChild(selectContainer);
-        }
-        
-        const chartContainer = document.createElement("div");
-        chartContainer.style.flex = "1 1 auto";
-        element.appendChild(chartContainer);
 
         if (x.hasOwnProperty("map")) {
           VChart.registerMap(x.map.name, x.map.topojson, {
@@ -203,49 +240,64 @@ HTMLWidgets.widget({
           });
         }
 
-        // register themes
-        //allThemeMap.forEach((theme, name) => {
-        //  VChart.ThemeManager.registerTheme(name, theme);
-        //});
-        //VChart.ThemeManager.setCurrentTheme("vScreenVolcanoBlue");
-        
-        //console.log(x.specs);
-        if (typeof vchart == "undefined") {
+        removeEvents();
+        if (typeof vchart === "undefined") {
           vchart = new VChart(x.specs, { dom: chartContainer });
           vchart.renderAsync();
         } else {
           vchart.updateSpec(x.specs);
         }
 
-        if (x.hasOwnProperty("theme")) {
-          //vchart.setCurrentTheme(x.theme);
-        }
-        
         if (x.hasOwnProperty("events")) {
           for (let i = 0; i < x.events.length; i++) {
-            vchart.on(x.events[i].name, x.events[i].params, x.events[i].fun);
+            addEvent(x.events[i].name, x.events[i].params, x.events[i].fun);
           }
         }
-        
+
+        // Send clicked data to Shiny as input$<outputId>_click
+        if (HTMLWidgets.shinyMode) {
+          addEvent("click", null, params => {
+            if (typeof params.datum === "undefined" || params.datum === null) {
+              return;
+            }
+            Shiny.setInputValue(
+              el.id + "_click",
+              {
+                data: cleanDatum(params.datum),
+                serie_id: params.model ? params.model.userId : null
+              },
+              { priority: "event" }
+            );
+          });
+        }
+
+        removeSelect();
         if (x.hasOwnProperty("select")) {
-          var selectConfig = x.select.config;
-          selectConfig.select = "#" + el.id + "_select";
-          selectConfig.events = {};
-          console.log(x.select);
-          selectConfig.events.afterChange = (newVal) => {
-            console.log(newVal);
-            console.log(x.select.data[newVal.value]);
-            vchart.updateData(x.select.dataId, x.select.data[newVal[0].value])
-          }
-          new SlimSelect(selectConfig);
+          selectContainer = document.createElement("select");
+          selectContainer.id = el.id + "_select";
+          el.insertBefore(selectContainer, chartContainer);
+          const selectConfig = x.select.config;
+          selectConfig.select = selectContainer;
+          selectConfig.events = {
+            afterChange: newVal => {
+              if (newVal.length > 0) {
+                vchart.updateData(x.select.dataId, x.select.data[newVal[0].value]);
+              }
+            }
+          };
+          select = new SlimSelect(selectConfig);
         }
 
       },
 
       resize: function(width, height) {
+        if (typeof vchart !== "undefined") {
+          vchart.resize(chartContainer.clientWidth, chartContainer.clientHeight);
+        }
+      },
 
-        // TODO: code to re-render the widget with a new size
-
+      getChart: function() {
+        return vchart;
       }
 
     };

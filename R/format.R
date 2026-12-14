@@ -129,7 +129,10 @@ label_format_date <- function(format) {
   JS(
     "function(value) {",
     "var num = value.hasOwnProperty('x') ? value.x : value;",
-    "var date = new Date(num * 3600 * 24 * 1000);",
+    "var utc = new Date(num * 3600 * 24 * 1000);",
+    "var date = new Date(0);",
+    "date.setFullYear(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate());",
+    "date.setHours(0, 0, 0, 0);",
     sprintf("const fun = %s;", format),
     "return fun(date);",
     "}"

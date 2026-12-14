@@ -119,12 +119,8 @@ v_scale_date <- function(vc,
     dates_ticks <- round(as.numeric(seq(from = date_breaks_min, to = date_breaks_max, length.out = date_breaks)))
   } else if (is.character(date_breaks) & length(date_breaks) == 1) {
     dates_ticks <- as.numeric(seq(from = date_breaks_min, to = date_breaks_max, by = date_breaks))
-  } else {
-    if (is.character(date_breaks)) {
-      dates_ticks <- as.numeric(as.Date(dates_ticks, origin = "1970-01-01"))
-    } else {
-      dates_ticks <- as.numeric(dates_ticks)
-    }
+  } else if (!is.null(date_breaks)) {
+    dates_ticks <- as.numeric(as.Date(date_breaks, origin = "1970-01-01"))
   }
 
   tick <- if (length(dates_ticks) > 0) {
@@ -168,20 +164,19 @@ v_scale_date <- function(vc,
     name
   }
 
-  vc <- v_specs_axes(
-    vc = vc,
-    position = position,
+  axis_args <- dropNulls(list(
     type = "linear",
     sampling = FALSE,
     zero = FALSE,
-    min = if (!is.null(min)) as.numeric(as.Date(min)),
-    max = if (!is.null(max)) as.numeric(as.Date(max)),
-    tick = tick,
+    min = if (!is.null(min)) as.numeric(as.Date(min, origin = "1970-01-01")),
+    max = if (!is.null(max)) as.numeric(as.Date(max, origin = "1970-01-01")),
+    tick = merge_args(args$tick, tick),
     label = label,
-    grid = grid,
-    title = title,
-    ...
-  )
+    grid = merge_args(args$grid, grid),
+    title = title
+  ))
+  axis_args <- modifyList(axis_args, drop_args(args, c("tick", "label", "grid")))
+  vc <- exec(v_specs_axes, vc = vc, position = position, !!!axis_args)
   v_specs_tooltip(
     vc = vc,
     dimension = list(
@@ -293,15 +288,15 @@ v_scale_datetime <- function(vc,
     date_labels_tooltip <- "YYYY-MM-DD HH:mm"
 
   date_breaks_min <- if (!is.null(min)) {
-    as.POSIXct(min, origin = "1970-01-01", tz = tz)
+    as.POSIXct(min, origin = "1970-01-01", tz = tz %||% "")
   } else {
-    min(as.POSIXct(x, origin = "1970-01-01", tz = tz), na.rm = TRUE)
+    min(as.POSIXct(x, origin = "1970-01-01", tz = tz %||% ""), na.rm = TRUE)
   }
 
   date_breaks_max <- if (!is.null(max)) {
-    as.POSIXct(max, origin = "1970-01-01", tz = tz)
+    as.POSIXct(max, origin = "1970-01-01", tz = tz %||% "")
   } else {
-    max(as.POSIXct(x, origin = "1970-01-01", tz = tz), na.rm = TRUE)
+    max(as.POSIXct(x, origin = "1970-01-01", tz = tz %||% ""), na.rm = TRUE)
   }
 
   dates_ticks <- NULL
@@ -309,12 +304,8 @@ v_scale_datetime <- function(vc,
     dates_ticks <- round(as.numeric(seq(from = date_breaks_min, to = date_breaks_max, length.out = date_breaks)))
   } else if (is.character(date_breaks) & length(date_breaks) == 1) {
     dates_ticks <- as.numeric(seq(from = date_breaks_min, to = date_breaks_max, by = date_breaks))
-  } else {
-    if (is.character(date_breaks)) {
-      dates_ticks <- as.numeric(as.POSIXct(dates_ticks, origin = "1970-01-01", tz = tz))
-    } else {
-      dates_ticks <- as.numeric(dates_ticks)
-    }
+  } else if (!is.null(date_breaks)) {
+    dates_ticks <- as.numeric(as.POSIXct(date_breaks, origin = "1970-01-01", tz = tz %||% ""))
   }
 
   tick <- if (length(dates_ticks) > 0) {
@@ -358,20 +349,19 @@ v_scale_datetime <- function(vc,
     name
   }
 
-  vc <- v_specs_axes(
-    vc = vc,
-    position = position,
+  axis_args <- dropNulls(list(
     type = "linear",
     sampling = FALSE,
     zero = FALSE,
-    min = if (!is.null(min)) as.numeric(as.Date(min)),
-    max = if (!is.null(max)) as.numeric(as.Date(max)),
-    tick = tick,
+    min = if (!is.null(min)) as.numeric(as.POSIXct(min, origin = "1970-01-01", tz = tz %||% "")),
+    max = if (!is.null(max)) as.numeric(as.POSIXct(max, origin = "1970-01-01", tz = tz %||% "")),
+    tick = merge_args(args$tick, tick),
     label = label,
-    grid = grid,
-    title = title,
-    ...
-  )
+    grid = merge_args(args$grid, grid),
+    title = title
+  ))
+  axis_args <- modifyList(axis_args, drop_args(args, c("tick", "label", "grid")))
+  vc <- exec(v_specs_axes, vc = vc, position = position, !!!axis_args)
   v_specs_tooltip(
     vc = vc,
     dimension = list(
@@ -565,16 +555,14 @@ v_scale_continuous <- function(vc,
     label <- NULL
 
   grid <- if (length(breaks_ticks) > 0) {
-    c(
-      list(
-        style = JS(sprintf(
-          "(value, index, datum) => {var values = [%s]; return {visible: values.includes(value)};}",
-          paste(breaks_ticks, collapse = ", ")
-        ))
-      ),
-      args$grid
+    list(
+      style = JS(sprintf(
+        "(value, index, datum) => {var values = [%s]; return {visible: values.includes(value)};}",
+        paste(breaks_ticks, collapse = ", ")
+      ))
     )
   }
+  grid <- merge_args(args$grid, grid)
 
   title <- if (is.character(name) & length(name) == 1) {
     list(
@@ -586,21 +574,20 @@ v_scale_continuous <- function(vc,
     name
   }
 
-  vc <- v_specs_axes(
-    vc = vc,
-    position = position,
+  axis_args <- dropNulls(list(
     type = type,
     zero = zero,
     sampling = FALSE,
-    nice = args$nice %||% length(tick) > 0,
+    nice = args$nice %||% (length(tick) > 0),
     softMin = if (!is.null(min)) as.numeric(min),
     softMax = if (!is.null(max)) as.numeric(max),
     tick = tick,
     label = label,
     grid = grid,
-    title = title,
-    ...
-  )
+    title = title
+  ))
+  axis_args <- modifyList(axis_args, drop_args(args, c("tick", "label", "grid", "nice")))
+  vc <- exec(v_specs_axes, vc = vc, position = position, !!!axis_args)
   v_specs_tooltip(
     vc = vc,
     dimension = list(
@@ -650,6 +637,7 @@ v_scale_x_log <- function(vc,
     pretty = pretty,
     labels = labels,
     labels_tooltip = labels_tooltip,
+    zero = zero,
     min = min,
     max = max,
     ...
@@ -684,6 +672,7 @@ v_scale_y_log <- function(vc,
     pretty = pretty,
     labels = labels,
     labels_tooltip = labels_tooltip,
+    zero = zero,
     min = min,
     max = max,
     ...

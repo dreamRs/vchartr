@@ -8,7 +8,8 @@
     "none": "webpack --config webpack.dev.js --mode=none",
     "development": "webpack --config webpack.dev.js",
     "production": "webpack --config webpack.prod.js",
-    "watch": "webpack --config webpack.dev.js -d --watch"
+    "watch": "webpack --config webpack.dev.js -d --watch",
+    "copyrights": "webpack --config webpack.prod.js --json > stats-copyrights.json && node srcjs/copyrights.js stats-copyrights.json inst/COPYRIGHTS && node -e \"require('fs').unlinkSync('stats-copyrights.json')\""
   },
   "keywords": [],
   "author": "Victor PERRIER",

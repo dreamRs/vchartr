@@ -76,6 +76,7 @@ vchart_prerender <- function(widget) {
   widget$x$mapdata <- NULL
   widget$x$type <- NULL
   widget$x$tz <- NULL
+  widget <- apply_global_theme(widget)
   # a palette defined in theme replaces the default palette set by layers
   theme_palette <- widget$x$specs$theme$colorScheme$default$dataScheme
   if (isTRUE(widget$x$default_palette) && !is.null(theme_palette))
@@ -112,4 +113,56 @@ encode_data_frames <- function(x) {
     return(x)
   }
   return(x)
+}
+
+
+
+# Global theme ------------------------------------------------------------
+
+# Theme defined with options(vchartr.theme = ...), either a function
+# applied to a chart (like a function calling v_theme()) or a list of arguments for v_theme()
+get_global_theme <- function() {
+  opt <- getOption("vchartr.theme")
+  if (is.null(opt))
+    return(NULL)
+  if (is.function(opt)) {
+    vc <- opt(vchart())
+    if (!inherits(vc, "vchart")) {
+      warning(
+        "Option 'vchartr.theme': the function must return a chart created with vchart(), theme is ignored.",
+        call. = FALSE
+      )
+      return(NULL)
+    }
+  } else if (is.list(opt)) {
+    vc <- exec(v_theme, vchart(), !!!opt)
+  } else {
+    warning(
+      "Option 'vchartr.theme' must be a function or a list of arguments for v_theme(), theme is ignored.",
+      call. = FALSE
+    )
+    return(NULL)
+  }
+  # only theme is used, other options set by the function are ignored
+  vc$x$specs$theme
+}
+
+apply_global_theme <- function(widget) {
+  theme <- get_global_theme()
+  if (is.null(theme))
+    return(widget)
+  widget$x$specs$theme <- merge_theme(theme, widget$x$specs$theme)
+  return(widget)
+}
+
+# Merge theme of a chart into global theme, chart's options take precedence
+merge_theme <- function(base, theme) {
+  if (is.null(theme))
+    return(base)
+  res <- modifyList(base, theme)
+  # palette is an unnamed list, not replaced by modifyList()
+  scheme <- theme$colorScheme$default$dataScheme
+  if (!is.null(scheme))
+    res$colorScheme$default$dataScheme <- scheme
+  return(res)
 }

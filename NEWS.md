@@ -2,6 +2,7 @@
 
 ## New features
 
+* Global theme: use `options(vchartr.theme = ...)` to apply a theme to all charts, either a function applying a theme (e.g. calling `v_theme()`) or a list of arguments for `v_theme()`. Options set with `v_theme()` on a chart take precedence.
 * Shiny: clicking on a chart element sends its data to `input$<outputId>_click`.
 * `v_hist()` now adds a bar serie instead of creating a dedicated histogram chart, so it can be combined with other layers (e.g. `v_line()`, `v_mark_vline()`).
 * `player` aesthetic is now supported in `v_line()`, `v_area()`, `v_radar()`, `v_heatmap()` and `v_waterfall()`, and `select` in `v_area()`, `v_scatter()`, `v_pie()`, `v_radar()`, `v_heatmap()` and `v_waterfall()`. Only the first frame/value is used as initial data.

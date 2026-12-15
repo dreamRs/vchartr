@@ -116,6 +116,27 @@ A \code{\link[=vchart]{vchart()}} \code{htmlwidget} object.
 \description{
 Theme for Charts
 }
+\section{Global theme}{
+
+To apply a theme to all charts (for example in a report or a Shiny application),
+use option \code{vchartr.theme}, either with a function applying a theme to a chart,
+or with a list of arguments for \code{v_theme()}:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{my_theme <- function(vc) \{
+  v_theme(vc, .backgroundColor = "#FAF7F0", fontFamily = "Georgia, serif")
+\}
+options(vchartr.theme = my_theme)
+
+# or
+options(vchartr.theme = list(.backgroundColor = "#FAF7F0", fontFamily = "Georgia, serif"))
+}\if{html}{\out{</div>}}
+
+The global theme is applied when the chart is rendered.
+Options set with \code{v_theme()} on a chart take precedence over the global theme.
+Only the theme is used from the function, other options it may set on the chart are ignored.
+Use \code{options(vchartr.theme = NULL)} to remove the global theme.
+}
+
 \examples{
 
 library(vchartr)

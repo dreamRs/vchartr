@@ -2,6 +2,80 @@
 
 ## vchartr (development version)
 
+- [`v_sankey()`](https://dreamrs.github.io/vchartr/reference/v_sankey.md):
+  serie name is now set, data can be a list with `nodes` and `links`,
+  and options previously set on the chart (e.g. title) are kept.
+
+- [`v_venn()`](https://dreamrs.github.io/vchartr/reference/v_venn.md):
+  data is correctly added when the chart already has data, and a clear
+  error is raised if mapping is invalid.
+
+- [`v_heatmap()`](https://dreamrs.github.io/vchartr/reference/v_heatmap.md)
+  / [`vmap()`](https://dreamrs.github.io/vchartr/reference/vmap.md):
+  legend is added to existing legends instead of being merged into them.
+
+- `player` aesthetic is now supported in
+  [`v_line()`](https://dreamrs.github.io/vchartr/reference/v_line.md),
+  [`v_area()`](https://dreamrs.github.io/vchartr/reference/v_area.md),
+  [`v_radar()`](https://dreamrs.github.io/vchartr/reference/v_radar.md),
+  [`v_heatmap()`](https://dreamrs.github.io/vchartr/reference/v_heatmap.md)
+  and
+  [`v_waterfall()`](https://dreamrs.github.io/vchartr/reference/v_waterfall.md),
+  and `select` in
+  [`v_area()`](https://dreamrs.github.io/vchartr/reference/v_area.md),
+  [`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md),
+  [`v_pie()`](https://dreamrs.github.io/vchartr/reference/v_pie.md),
+  [`v_radar()`](https://dreamrs.github.io/vchartr/reference/v_radar.md),
+  [`v_heatmap()`](https://dreamrs.github.io/vchartr/reference/v_heatmap.md)
+  and
+  [`v_waterfall()`](https://dreamrs.github.io/vchartr/reference/v_waterfall.md).
+  Only the first frame/value is used as initial data.
+
+- `player` aesthetic in
+  [`v_treemap()`](https://dreamrs.github.io/vchartr/reference/v_treemap.md),
+  [`v_sunburst()`](https://dreamrs.github.io/vchartr/reference/v_sunburst.md)
+  and
+  [`v_circlepacking()`](https://dreamrs.github.io/vchartr/reference/v_circlepacking.md)
+  now works.
+
+- Strings embedded in JavaScript code (labels of
+  [`v_jitter()`](https://dreamrs.github.io/vchartr/reference/v_jitter.md)
+  /
+  [`v_boxplot()`](https://dreamrs.github.io/vchartr/reference/v_boxplot.md),
+  `prefix`, `suffix`, formats, locale and timezone in `format_*()`
+  functions) are escaped: quotes no longer break the chart.
+
+- [`format_num_d3()`](https://dreamrs.github.io/vchartr/reference/format_num_d3.md)
+  and labels formatters create the locale and formatter once instead of
+  at each call, and handle `null` values.
+
+- Timezone of `POSIXct` data is used by default to format labels with
+  [`v_line()`](https://dreamrs.github.io/vchartr/reference/v_line.md) /
+  [`v_area()`](https://dreamrs.github.io/vchartr/reference/v_area.md)
+  and
+  [`v_scale_x_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md).
+
+- [`v_facet_wrap()`](https://dreamrs.github.io/vchartr/reference/v_facet_wrap.md):
+  chart title is placed above facets, grid layout is computed correctly
+  when axes are hidden, and an explicit error is raised for layers using
+  their own data
+  (e.g. [`v_smooth()`](https://dreamrs.github.io/vchartr/reference/v_smooth.md),
+  [`v_hist()`](https://dreamrs.github.io/vchartr/reference/v_hist.md))
+  instead of misplacing data.
+
+- [`v_specs_axes()`](https://dreamrs.github.io/vchartr/reference/v_specs_axes.md)
+  (and so
+  [`v_labs()`](https://dreamrs.github.io/vchartr/reference/v_labs.md)
+  and scales functions) modify all axes with the same position,
+  e.g. after
+  [`v_facet_wrap()`](https://dreamrs.github.io/vchartr/reference/v_facet_wrap.md).
+
+- [`v_labs()`](https://dreamrs.github.io/vchartr/reference/v_labs.md)
+  warns if a title is added after
+  [`v_facet_wrap()`](https://dreamrs.github.io/vchartr/reference/v_facet_wrap.md).
+
+- ‘jsonlite’ moved from Suggests to Imports.
+
 - [`v_scale_color_discrete()`](https://dreamrs.github.io/vchartr/reference/scale-color-manual.md)
   /
   [`v_scale_fill_discrete()`](https://dreamrs.github.io/vchartr/reference/scale-color-manual.md)

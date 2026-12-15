@@ -42,21 +42,19 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="vchartr-development-version">vchartr (development version)<a class="anchor" aria-label="anchor" href="#vchartr-development-version"></a></h2>
-<ul><li>
-<code><a href="../reference/v_smooth.html">v_smooth()</a></code> no longer removes the default mapping of the chart, following layers can use it.</li>
-<li>
-<code><a href="../reference/scale-date.html">v_scale_x_date()</a></code> / <code><a href="../reference/scale-date.html">v_scale_x_datetime()</a></code> (and <code>y</code> variants): <code>date_breaks</code> given as a vector of dates are now used.</li>
-<li>
-<code><a href="../reference/scale-date.html">v_scale_x_datetime()</a></code> / <code><a href="../reference/scale-date.html">v_scale_y_datetime()</a></code>: <code>min</code> and <code>max</code> are now converted in seconds like the data.</li>
-<li>Scales functions: options passed through <code>...</code> (e.g. <code>label</code>, <code>tick</code>, <code>grid</code>, <code>nice</code>) are merged with computed ones instead of being duplicated.</li>
-<li>
-<code><a href="../reference/scale-continuous.html">v_scale_x_log()</a></code> / <code><a href="../reference/scale-continuous.html">v_scale_y_log()</a></code>: <code>zero</code> argument is now used.</li>
-<li>Dates labels are no longer shifted by one day for timezones behind UTC.</li>
-<li>
-<code><a href="../reference/mark-area.html">v_mark_rect()</a></code>: <code>ymax</code> as Date/POSIXct is correctly converted.</li>
-<li>Several calls to <code><a href="../reference/mark-area.html">v_mark_rect()</a></code> / <code><a href="../reference/mark-area.html">v_mark_polygon()</a></code> now add several areas instead of keeping only the first one.</li>
-<li>
-<code>v_specs_axes(remove = TRUE)</code> removes the axis whatever its position, and doesn’t fail if the axis doesn’t exist.</li>
+<ul><li><p>Shiny: clicking on a chart element sends its data to <code>input$&lt;outputId&gt;_click</code>.</p></li>
+<li><p>Widget re-rendering (e.g. in Shiny) re-uses the same container instead of adding a new one each time, and no longer duplicates <code>select</code> menus.</p></li>
+<li><p>Events registered with <code><a href="../reference/v_event.html">v_event()</a></code> are no longer duplicated when the chart is re-rendered.</p></li>
+<li><p>Widget is resized with its container.</p></li>
+<li><p><code><a href="../reference/v_smooth.html">v_smooth()</a></code> no longer removes the default mapping of the chart, following layers can use it.</p></li>
+<li><p><code><a href="../reference/scale-date.html">v_scale_x_date()</a></code> / <code><a href="../reference/scale-date.html">v_scale_x_datetime()</a></code> (and <code>y</code> variants): <code>date_breaks</code> given as a vector of dates are now used.</p></li>
+<li><p><code><a href="../reference/scale-date.html">v_scale_x_datetime()</a></code> / <code><a href="../reference/scale-date.html">v_scale_y_datetime()</a></code>: <code>min</code> and <code>max</code> are now converted in seconds like the data.</p></li>
+<li><p>Scales functions: options passed through <code>...</code> (e.g. <code>label</code>, <code>tick</code>, <code>grid</code>, <code>nice</code>) are merged with computed ones instead of being duplicated.</p></li>
+<li><p><code><a href="../reference/scale-continuous.html">v_scale_x_log()</a></code> / <code><a href="../reference/scale-continuous.html">v_scale_y_log()</a></code>: <code>zero</code> argument is now used.</p></li>
+<li><p>Dates labels are no longer shifted by one day for timezones behind UTC.</p></li>
+<li><p><code><a href="../reference/mark-area.html">v_mark_rect()</a></code>: <code>ymax</code> as Date/POSIXct is correctly converted.</p></li>
+<li><p>Several calls to <code><a href="../reference/mark-area.html">v_mark_rect()</a></code> / <code><a href="../reference/mark-area.html">v_mark_polygon()</a></code> now add several areas instead of keeping only the first one.</p></li>
+<li><p><code>v_specs_axes(remove = TRUE)</code> removes the axis whatever its position, and doesn’t fail if the axis doesn’t exist.</p></li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.5" id="vchartr-015">vchartr 0.1.5<a class="anchor" aria-label="anchor" href="#vchartr-015"></a></h2><p class="text-muted">CRAN release: 2026-01-07</p>

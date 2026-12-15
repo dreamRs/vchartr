@@ -2,34 +2,55 @@
 
 ## vchartr (development version)
 
+- Shiny: clicking on a chart element sends its data to
+  `input$<outputId>_click`.
+
+- Widget re-rendering (e.g. in Shiny) re-uses the same container instead
+  of adding a new one each time, and no longer duplicates `select`
+  menus.
+
+- Events registered with
+  [`v_event()`](https://dreamrs.github.io/vchartr/reference/v_event.md)
+  are no longer duplicated when the chart is re-rendered.
+
+- Widget is resized with its container.
+
 - [`v_smooth()`](https://dreamrs.github.io/vchartr/reference/v_smooth.md)
   no longer removes the default mapping of the chart, following layers
   can use it.
+
 - [`v_scale_x_date()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
   /
   [`v_scale_x_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
   (and `y` variants): `date_breaks` given as a vector of dates are now
   used.
+
 - [`v_scale_x_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
   /
   [`v_scale_y_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md):
   `min` and `max` are now converted in seconds like the data.
+
 - Scales functions: options passed through `...` (e.g. `label`, `tick`,
   `grid`, `nice`) are merged with computed ones instead of being
   duplicated.
+
 - [`v_scale_x_log()`](https://dreamrs.github.io/vchartr/reference/scale-continuous.md)
   /
   [`v_scale_y_log()`](https://dreamrs.github.io/vchartr/reference/scale-continuous.md):
   `zero` argument is now used.
+
 - Dates labels are no longer shifted by one day for timezones behind
   UTC.
+
 - [`v_mark_rect()`](https://dreamrs.github.io/vchartr/reference/mark-area.md):
   `ymax` as Date/POSIXct is correctly converted.
+
 - Several calls to
   [`v_mark_rect()`](https://dreamrs.github.io/vchartr/reference/mark-area.md)
   /
   [`v_mark_polygon()`](https://dreamrs.github.io/vchartr/reference/mark-area.md)
   now add several areas instead of keeping only the first one.
+
 - `v_specs_axes(remove = TRUE)` removes the axis whatever its position,
   and doesn’t fail if the axis doesn’t exist.
 

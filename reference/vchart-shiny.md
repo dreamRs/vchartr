@@ -43,6 +43,19 @@ renderVchart(expr, env = parent.frame(), quoted = FALSE)
 An output or render function that enables the use of the widget within
 Shiny applications.
 
+## Details
+
+In Shiny, clicking on an element of the chart sends the corresponding
+data to the server in `input$<outputId>_click`, a list with:
+
+- `data`: the data of the clicked element (or a list of data for
+  elements spanning several data points, e.g. a line),
+
+- `serie_id`: the ID of the serie the element belongs to.
+
+Dates are sent as numbers (days since 1970-01-01 for `Date`, seconds for
+`POSIXct`).
+
 ## Examples
 
 ``` r
@@ -84,6 +97,7 @@ ui <- page_fluid(
       )
     ),
     vchartOutput(outputId = "mychart", height = "500px"),
+    verbatimTextOutput(outputId = "click"),
     radioButtons(
       inputId = "type",
       label = "Represent as:",
@@ -139,6 +153,11 @@ server <- function(input, output, session) {
         "hydro" = "#2672b0",
         "nuclear" = "#e4a701"
       ))
+  })
+
+  output$click <- renderPrint({
+    # data of the clicked element
+    input$mychart_click
   })
 
 }

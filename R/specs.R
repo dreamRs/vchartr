@@ -207,6 +207,7 @@ v_labs <- function(vc, title = NULL, subtitle = NULL, x = NULL, y = NULL) {
 #'   v_specs_colors("#8FBCBB")
 #'
 v_specs_colors <- function(vc, ...) {
+  vc$x$default_palette <- FALSE
   args <- list(...)
   if (length(args) == 1 && is.character(args[[1]]) && !is_named(args))
     args <- as.list(args[[1]])

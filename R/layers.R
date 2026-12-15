@@ -85,7 +85,7 @@ v_bar <- function(vc,
   serie <- modifyList(serie, list(...))
   vc <- .vchart_specs(vc, "series", list(serie))
   if (has_name(mapping, "fill")) {
-    vc <- v_scale_fill_discrete(vc, palette.colors(palette = "Okabe-Ito")[-1])
+    vc <- default_palette(vc)
   }
   vc <- add_player_select(vc, mapdata, data_id)
   return(vc)
@@ -353,7 +353,7 @@ v_area <- function(vc,
     vc <- v_scale_x_continuous(vc)
   }
   if (has_name(mapping, "fill")) {
-    vc <- v_scale_fill_discrete(vc, palette.colors(palette = "Okabe-Ito")[-1])
+    vc <- default_palette(vc)
   }
   vc <- v_scale_y_continuous(vc)
   vc <- add_player_select(vc, mapdata, data_id)
@@ -447,7 +447,7 @@ v_hist <- function(vc,
     )
   }
   if (has_name(mapping, "fill")) {
-    vc <- v_scale_fill_discrete(vc, palette.colors(palette = "Okabe-Ito")[-1])
+    vc <- default_palette(vc)
   }
   return(vc)
 }
@@ -538,7 +538,7 @@ v_scatter <- function(vc,
   if (identical(scale_colour, "continuous")) {
     vc <- v_scale_colour_gradient(vc)
   } else if (!is.na(scale_colour)) {
-    vc <- v_scale_color_discrete(vc, palette.colors(palette = "Okabe-Ito")[-1])
+    vc <- default_palette(vc)
   }
   scale_size <- attr(mapdata, "scale_size")
   if (identical(scale_size, "continuous")) {
@@ -1391,7 +1391,7 @@ v_boxplot <- function(vc,
   vc <- v_specs_axes(vc, position = "bottom", type = "band")
   vc <- v_specs_axes(vc, position = "left", type = "linear", zero = FALSE)
   if (has_name(mapping, "colour")) {
-    vc <- v_scale_color_discrete(vc, palette.colors(palette = "Okabe-Ito")[-1])
+    vc <- default_palette(vc)
   }
   return(vc)
 }

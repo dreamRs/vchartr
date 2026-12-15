@@ -105,7 +105,10 @@ v_theme(
 
 \item{.discreteLegendPagerHandlerDisableColor}{discrete Legend Pager Handler Disable Color}
 
-\item{...}{Other parameters.}
+\item{...}{Other theme options, e.g. \code{fontFamily}, \code{token} (font sizes), \code{background}, \code{padding},
+\code{component} (axes, legend, tooltip, title, ...) or \code{markByName} (style of bars, lines, points, ...).
+See \code{vignette("themes")} online article and
+\href{https://www.visactor.io/vchart/guide/tutorial_docs/Theme/Theme_Config_Rule}{VChart theme documentation}.}
 }
 \value{
 A \code{\link[=vchart]{vchart()}} \code{htmlwidget} object.
@@ -156,4 +159,53 @@ chart \%>\%
   )
 # see https://www.unpkg.com/@visactor/vchart-theme@1.11.6/public/light.json
 # for all possibilities
+
+
+# Change fonts
+chart \%>\%
+  v_theme(
+    fontFamily = "Georgia, serif",
+    token = list(l5FontSize = 13)
+  )
+
+# Style axes, legend and tooltip
+chart \%>\%
+  v_theme(
+    component = list(
+      axis = list(
+        domainLine = list(visible = FALSE),
+        grid = list(style = list(lineDash = list(2, 2)))
+      ),
+      discreteLegend = list(
+        orient = "top",
+        item = list(shape = list(style = list(symbolType = "circle")))
+      ),
+      tooltip = list(
+        panel = list(backgroundColor = "#2E3440"),
+        titleLabel = list(fontColor = "#ECEFF4"),
+        keyLabel = list(fontColor = "#D8DEE9"),
+        valueLabel = list(fontColor = "#EBCB8B")
+      )
+    )
+  )
+
+# Style of bars
+chart \%>\%
+  v_theme(
+    markByName = list(
+      bar = list(style = list(cornerRadius = 5))
+    )
+  )
+
+# Create a reusable theme
+my_theme <- function(vc) {
+  v_theme(
+    vc,
+    .colorPalette = c("#264653", "#2A9D8F", "#8AB17D", "#E9C46A", "#F4A261", "#E76F51", "#9C6644"),
+    .backgroundColor = "#FAF7F0",
+    fontFamily = "Georgia, serif"
+  )
+}
+chart \%>\% my_theme()
+
 }

@@ -87,12 +87,7 @@ v_bar <- function(vc,
   if (has_name(mapping, "fill")) {
     vc <- v_scale_fill_discrete(vc, palette.colors(palette = "Okabe-Ito")[-1])
   }
-  if (has_player(mapdata)) {
-    vc <- v_default_player(vc, mapdata, data_id)
-  }
-  if (has_select(mapdata)) {
-    vc <- v_default_select(vc, mapdata, data_id)
-  }
+  vc <- add_player_select(vc, mapdata, data_id)
   return(vc)
 }
 
@@ -162,7 +157,7 @@ v_line <- function(vc,
   } else if (identical(scale_x, "date")) {
     vc <- v_scale_x_date(vc)
   } else if (identical(scale_x, "datetime")) {
-    vc <- v_scale_x_datetime(vc)
+    vc <- v_scale_x_datetime(vc, tz = attr(mapdata, "tz_x"))
   } else {
     vc <- v_scale_x_continuous(vc)
   }
@@ -170,9 +165,7 @@ v_line <- function(vc,
     vc <- v_specs_legend(vc, visible = TRUE)
   }
   vc <- v_scale_y_continuous(vc)
-  if (has_select(mapdata)) {
-    vc <- v_default_select(vc, mapdata, data_id)
-  }
+  vc <- add_player_select(vc, mapdata, data_id)
   return(vc)
 }
 
@@ -311,7 +304,7 @@ v_area <- function(vc,
     list(
       list(
         id = data_id,
-        values = mapdata
+        values = filter_values(mapdata)
       )
     )
   )
@@ -345,7 +338,7 @@ v_area <- function(vc,
   } else if (identical(scale_x, "date")) {
     vc <- v_scale_x_date(vc)
   } else if (identical(scale_x, "datetime")) {
-    vc <- v_scale_x_datetime(vc)
+    vc <- v_scale_x_datetime(vc, tz = attr(mapdata, "tz_x"))
   } else {
     vc <- v_scale_x_continuous(vc)
   }
@@ -353,6 +346,7 @@ v_area <- function(vc,
     vc <- v_scale_fill_discrete(vc, palette.colors(palette = "Okabe-Ito")[-1])
   }
   vc <- v_scale_y_continuous(vc)
+  vc <- add_player_select(vc, mapdata, data_id)
   return(vc)
 }
 
@@ -531,9 +525,7 @@ v_scatter <- function(vc,
   if (identical(scale_size, "continuous")) {
     vc <- v_scale_size(vc)
   }
-  if (has_player(mapdata)) {
-    vc <- v_default_player(vc, mapdata, data_id)
-  }
+  vc <- add_player_select(vc, mapdata, data_id)
   return(vc)
 }
 
@@ -588,7 +580,7 @@ v_jitter <- function(vc,
       breaks = ldata$group,
       labels = JS(
         "function(value) {",
-        sprintf("var labels = ['%s'];", paste(lscales$x$get_limits(), collapse = "', '")),
+        sprintf("var labels = %s;", js_array(lscales$x$get_limits())),
         "return labels[value - 1];",
         "}"
       )
@@ -640,9 +632,7 @@ v_pie <- function(vc,
   )
   serie <- modifyList(serie, list(...))
   vc <- .vchart_specs(vc, "series", list(serie))
-  if (has_player(mapdata)) {
-    vc <- v_default_player(vc, mapdata, data_id)
-  }
+  vc <- add_player_select(vc, mapdata, data_id)
   return(vc)
 }
 
@@ -680,7 +670,7 @@ v_radar <- function(vc,
     list(
       list(
         id = data_id,
-        values = mapdata
+        values = filter_values(mapdata)
       )
     )
   )
@@ -699,6 +689,7 @@ v_radar <- function(vc,
   if (has_name(mapping, "colour")) {
     vc <- v_specs_legend(vc, visible = TRUE)
   }
+  vc <- add_player_select(vc, mapdata, data_id)
   return(vc)
 }
 
@@ -744,12 +735,12 @@ v_circlepacking <- function(vc,
   lvl_vars <- sort(lvl_vars)
   if (length(lvl_vars) > 1) {
     values <- create_tree(
-      data = mapdata,
+      data = filter_values(mapdata),
       levels = lvl_vars,
       value = "value"
     )
   } else {
-    values <- create_values(mapdata, .names = list(name = "x", value = "y"))
+    values <- create_values(filter_values(mapdata), .names = list(name = "x", value = "y"))
   }
   if (isTRUE(use_root) | is.character(use_root)) {
     if (isTRUE(use_root))
@@ -793,6 +784,7 @@ v_circlepacking <- function(vc,
         vc,
         mapdata,
         data_id,
+        fun_values = create_tree,
         levels = lvl_vars,
         value = "value"
       )
@@ -846,12 +838,12 @@ v_treemap <- function(vc,
   lvl_vars <- sort(lvl_vars)
   if (length(lvl_vars) > 1) {
     values <- create_tree(
-      data = mapdata,
+      data = filter_values(mapdata),
       levels = lvl_vars,
       value = "value"
     )
   } else {
-    values <- create_values(mapdata, .names = list(name = "x", value = "y"))
+    values <- create_values(filter_values(mapdata), .names = list(name = "x", value = "y"))
   }
   vc <- .vchart_specs(
     vc, "data",
@@ -877,6 +869,7 @@ v_treemap <- function(vc,
     if (length(lvl_vars) > 1) {
       vc <- v_default_player(
         vc, mapdata, data_id,
+        fun_values = create_tree,
         levels = lvl_vars,
         value = "value"
       )
@@ -958,7 +951,7 @@ v_heatmap <- function(vc,
     list(
       list(
         id = data_id,
-        values = mapdata
+        values = filter_values(mapdata)
       )
     )
   )
@@ -979,7 +972,7 @@ v_heatmap <- function(vc,
   serie <- modifyList(serie, list(...))
   vc <- .vchart_specs(vc, "series", list(serie))
   vc <- .vchart_specs(vc, "color", color)
-  vc <- .vchart_specs(vc, "legends", legend)
+  vc <- .vchart_specs(vc, "legends", list(legend))
   vc <- v_specs_axes(
     vc,
     position = "left",
@@ -994,6 +987,7 @@ v_heatmap <- function(vc,
     grid = list(visible = FALSE),
     domainLine = list(visible = FALSE)
   )
+  vc <- add_player_select(vc, mapdata, data_id)
   return(vc)
 }
 
@@ -1082,11 +1076,13 @@ v_sankey <- function(vc,
   stopifnot(
     "\'vc\' must be a chart constructed with vchart()" = inherits(vc, "vchart")
   )
-  data <- get_data(vc, data)
+  data <- data %||% vc$x$data
+  if (!(is.list(data) && !is.data.frame(data) && !is.null(data$nodes) && !is.null(data$links)))
+    data <- get_data(vc, data)
   mapping <- get_mapping(vc, mapping)
   vc$x$type <- c(vc$x$type, "sankey")
   if (is.null(name) & !is.null(mapping$x))
-    name <- rlang::as_label(mapping$word)
+    name <- rlang::as_label(mapping$x)
   serie_id <- serie_id %||% genSerieId()
   data_id <- data_id %||% genDataId()
   specs <- list(
@@ -1098,7 +1094,7 @@ v_sankey <- function(vc,
     ...
   )
   mapdata <- NULL
-  if (!is.null(data) & length(mapping) > 0) {
+  if (is.data.frame(data) && length(mapping) > 0) {
     if (has_name(mapping, "lvl1") & has_name(mapping, "value")) {
       mapdata <- eval_mapping(data, mapping)
       lvl_vars <- grep(pattern = "lvl\\d*", x = names(mapdata), value = TRUE)
@@ -1136,7 +1132,7 @@ v_sankey <- function(vc,
       specs$sourceField <- "source"
       specs$targetField <- "target"
     }
-  } else if (is.list(data) & !is.null(data$nodes) & !is.null(data$links)) {
+  } else if (is.list(data) && !is.null(data$nodes) && !is.null(data$links)) {
     specs$data <- list(
       list(
         id = data_id,
@@ -1153,7 +1149,8 @@ v_sankey <- function(vc,
     specs$sourceField <- names(data$links)[1]
     specs$targetField <- names(data$links)[2]
   }
-  vc$x$specs <- dropNulls(specs)
+  specs <- dropNulls(specs)
+  vc$x$specs[names(specs)] <- specs
   return(vc)
 }
 
@@ -1387,7 +1384,7 @@ v_boxplot <- function(vc,
     ),
     labels = JS(
       "function(value) {",
-      sprintf("var labels = ['%s'];", paste(pscales$x$get_limits(), collapse = "', '")),
+      sprintf("var labels = %s;", js_array(pscales$x$get_limits())),
       "return labels[value - 1];",
       "}"
     )
@@ -1445,12 +1442,17 @@ v_venn <- function(vc,
     venndata <- rbind(sets1, venndata[venndata$length > 1, ])
   } else if (has_name(mapping, "sets") & has_name(mapping, "value")) {
     venndata <- mapdata
+  } else {
+    stop(
+      "v_venn(): mapping must contain either `category` and `values` aesthetics, or `sets` and `value` aesthetics.",
+      call. = FALSE
+    )
   }
   serie_id <- serie_id %||% genSerieId()
   data_id <- data_id %||% genDataId()
   vc <- .vchart_specs(
     vc, "data",
-    list(
+    list(list(
       id = data_id,
       values = lapply(
         X = seq_len(nrow(venndata)),
@@ -1461,7 +1463,7 @@ v_venn <- function(vc,
           return(values)
         }
       )
-    )
+    ))
   )
   # vc <- v_specs(
   #   vc = vc,
@@ -1523,7 +1525,7 @@ v_waterfall <- function(vc,
     list(
       list(
         id = data_id,
-        values = mapdata
+        values = filter_values(mapdata)
       )
     )
   )
@@ -1554,6 +1556,7 @@ v_waterfall <- function(vc,
     vc <- v_scale_x_continuous(vc)
   }
   vc <- v_scale_y_continuous(vc, zero = TRUE)
+  vc <- add_player_select(vc, mapdata, data_id)
   return(vc)
 }
 
@@ -1597,12 +1600,12 @@ v_sunburst <- function(vc,
   lvl_vars <- sort(lvl_vars)
   if (length(lvl_vars) > 1) {
     values <- create_tree(
-      data = mapdata,
+      data = filter_values(mapdata),
       levels = lvl_vars,
       value = "value"
     )
   } else {
-    values <- create_values(mapdata, .names = list(name = "x", value = "y"))
+    values <- create_values(filter_values(mapdata), .names = list(name = "x", value = "y"))
   }
   vc <- .vchart_specs(
     vc, "data",
@@ -1631,6 +1634,7 @@ v_sunburst <- function(vc,
         vc,
         mapdata,
         data_id,
+        fun_values = create_tree,
         levels = lvl_vars,
         value = "value"
       )

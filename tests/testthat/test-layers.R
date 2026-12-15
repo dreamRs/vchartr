@@ -326,6 +326,36 @@ test_that("v_sankey() with source/target or levels", {
   expect_named(vc$x$specs$data[[1]]$values[[1]], "nodes")
 })
 
+test_that("v_sankey() name, list data and other options", {
+  vc <- vchart(energy_sankey) %>%
+    v_labs(title = "Energy") %>%
+    v_sankey(aes(target, source, value = value))
+  # regression: name was always NULL
+  expect_identical(vc$x$specs$data[[1]]$name, "target")
+  # regression: previous specs were removed
+  expect_identical(vc$x$specs$title$text, "Energy")
+
+  nodes <- data.frame(name = c("a", "b", "c"))
+  links <- data.frame(source = c(0, 0), target = c(1, 2), value = c(5, 3))
+  vc <- vchart() %>% v_sankey(data = list(nodes = nodes, links = links))
+  expect_identical(vc$x$specs$type, "sankey")
+  expect_identical(vc$x$specs$categoryField, "name")
+  expect_identical(vc$x$specs$sourceField, "source")
+  expect_identical(vc$x$specs$valueField, "value")
+  expect_identical(vc$x$specs$data[[1]]$values[[1]]$nodes, nodes)
+})
+
+test_that("v_heatmap() legends are added to existing ones", {
+  dat <- expand.grid(x = c("a", "b"), y = c("c", "d"), stringsAsFactors = FALSE)
+  dat$value <- 1:4
+  vc <- vchart(dat) %>%
+    v_specs_legend(orient = "top") %>%
+    v_heatmap(aes(x, y, fill = value))
+  # regression: legend was spliced in the list of legends
+  expect_length(vc$x$specs$legends, 2)
+  expect_identical(vc$x$specs$legends[[2]]$type, "color")
+})
+
 test_that("v_waterfall()", {
   dat <- data.frame(x = c("a", "b", "c"), y = c(10, -5, 3))
   vc <- vchart(dat) %>% v_waterfall(aes(x, y))
@@ -342,10 +372,21 @@ test_that("v_venn() from long data", {
     values = c(1, 2, 2, 3, 3)
   )
   vc <- vchart(dat) %>% v_venn(aes(category = category, values = values))
-  values <- vc$x$specs$data$values
+  values <- vc$x$specs$data[[1]]$values
   sets <- vapply(values, function(x) paste(unlist(x$sets), collapse = ","), character(1))
   expect_true(all(c("A", "B", "C", "A,B", "B,C") %in% sets))
   expect_identical(vc$x$specs$series[[1]]$type, "venn")
+})
+
+test_that("v_venn() can be combined and checks mapping", {
+  dat <- data.frame(category = c("A", "B"), values = c(1, 1))
+  vc <- vchart(dat) %>%
+    v_venn(aes(category = category, values = values), data_id = "d1") %>%
+    v_venn(aes(category = category, values = values), data_id = "d2")
+  # regression: data wasn't wrapped in a list
+  expect_length(vc$x$specs$data, 2)
+  expect_identical(vc$x$specs$data[[2]]$id, "d2")
+  expect_error(vchart(dat) %>% v_venn(aes(category)), "mapping must contain")
 })
 
 test_that("v_gauge() and v_progress()", {
@@ -397,4 +438,78 @@ test_that("charts can be serialized to JSON", {
     expect_type(json, "character")
     expect_true(jsonlite::validate(json))
   }
+})
+
+
+# player / select ---------------------------------------------------------
+
+test_that("player and select are available in flat layers", {
+  dat <- data.frame(
+    x = rep(c("a", "b"), 2),
+    y = 1:4,
+    year = rep(c(2020, 2021), each = 2)
+  )
+  for (fun in list(v_bar, v_line, v_area, v_scatter, v_pie, v_radar, v_waterfall)) {
+    vc <- fun(vchart(dat), aes(x, y, player = year))
+    expect_length(vc$x$specs$player$specs, 2)
+    # only first frame is used as initial data
+    expect_identical(nrow(vc$x$specs$data[[1]]$values), 2L)
+
+    vc <- fun(vchart(dat), aes(x, y, select = year))
+    expect_length(vc$x$select$data, 2)
+    expect_identical(nrow(vc$x$specs$data[[1]]$values), 2L)
+  }
+
+  dat$fill <- dat$y
+  vc <- vchart(dat) %>% v_heatmap(aes(x, as.character(year), fill = fill, player = year))
+  expect_length(vc$x$specs$player$specs, 2)
+})
+
+test_that("player in hierarchical charts", {
+  dat <- data.frame(
+    lvl1 = c("a", "a", "b", "a", "b"),
+    lvl2 = c("a1", "a2", "b1", "a1", "b1"),
+    value = 1:5,
+    year = c(2020, 2020, 2020, 2021, 2021)
+  )
+  for (fun in list(v_treemap, v_sunburst, v_circlepacking)) {
+    # regression: identity() was used to create the tree of each frame
+    vc <- fun(vchart(dat), aes(lvl1 = lvl1, lvl2 = lvl2, value = value, player = year))
+    frames <- vc$x$specs$player$specs
+    expect_length(frames, 2)
+    expect_identical(frames[[2]]$data$values[[1]]$name, "a")
+    expect_identical(frames[[2]]$data$values[[1]]$value, 4L)
+    # initial data only contains first frame
+    expect_identical(vc$x$specs$data[[1]]$values[[1]]$value, 3L)
+  }
+})
+
+
+# escaping ----------------------------------------------------------------
+
+test_that("discrete labels with quotes are escaped", {
+  dat <- data.frame(x = c("Children's", 'A "B"'), y = c(1, 2))
+  vc <- vchart(dat) %>% v_jitter(aes(x, y))
+  fun <- get_axis(vc, "bottom")$label$formatMethod
+  expect_match(fun, '["A \\"B\\"","Children\'s"]', fixed = TRUE)
+  vc <- vchart(dat) %>% v_boxplot(aes(x, y))
+  expect_match(get_axis(vc, "bottom")$label$formatMethod, "Children's", fixed = TRUE)
+})
+
+
+# timezone ----------------------------------------------------------------
+
+test_that("timezone of POSIXct is used for labels", {
+  dat <- data.frame(
+    time = as.POSIXct("2024-01-01", tz = "America/New_York") + 3600 * 0:9,
+    value = 1:10
+  )
+  vc <- vchart(dat) %>% v_line(aes(time, value))
+  expect_match(get_axis(vc, "bottom")$label$formatMethod, 'tz("America/New_York")', fixed = TRUE)
+  # kept when scale is modified
+  vc <- v_scale_x_datetime(vc, date_labels = "HH:mm")
+  expect_match(get_axis(vc, "bottom")$label$formatMethod, 'tz("America/New_York")', fixed = TRUE)
+  # user can override it
+  vc <- v_scale_x_datetime(vc, tz = "UTC")
+  expect_match(get_axis(vc, "bottom")$label$formatMethod, 'tz("UTC")', fixed = TRUE)
 })

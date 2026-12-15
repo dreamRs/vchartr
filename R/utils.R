@@ -48,6 +48,25 @@ merge_args <- function(user, computed) {
   modifyList(user, computed)
 }
 
+# Add player or select menu to the chart if needed
+add_player_select <- function(vc, mapdata, data_id, ...) {
+  if (has_player(mapdata)) {
+    vc <- v_default_player(vc, mapdata, data_id, ...)
+  }
+  if (has_select(mapdata)) {
+    vc <- v_default_select(vc, mapdata, data_id)
+  }
+  return(vc)
+}
+
+# Safely embed R values in JavaScript code
+js_string <- function(x) {
+  as.character(jsonlite::toJSON(as.character(x), auto_unbox = TRUE))
+}
+js_array <- function(x) {
+  as.character(jsonlite::toJSON(as.character(x), auto_unbox = FALSE))
+}
+
 # Remove some named elements from a list of arguments
 drop_args <- function(args, names) {
   args[!names(args) %in% names]
@@ -99,8 +118,6 @@ get_data <- function(vc, data) {
 }
 
 create_values <- function(data, .names = NULL) {
-  if (has_player(data))
-    data <- data[[1]]
   if (!is.null(.names))
     data <- rename_list(data, .names)
   lapply(
@@ -189,6 +206,11 @@ eval_mapping_ <- function(data, mapping, na_rm = FALSE) {
   scale_colour <- get_scale(mapdata$colour)
   scale_fill <- get_scale(mapdata$fill)
   scale_size <- get_scale(mapdata$size)
+  if (inherits(mapdata$x, "POSIXt")) {
+    tz_x <- attr(as.POSIXct(mapdata$x), "tzone")
+    if (length(tz_x) == 1 && !is.na(tz_x) && nzchar(tz_x))
+      attr(mapdata, "tz_x") <- tz_x
+  }
   if (inherits(mapdata$x, c("Date", "POSIXt"))) {
     mapdata$x <- as.numeric(mapdata$x)
   }
@@ -246,8 +268,6 @@ create_tree <- function(data,
                         value,
                         fill = NULL,
                         ...) {
-  if (has_player(data))
-    data <- data[[1]]
   args <- list(...)
   data <- as.data.frame(data)
   if (!all(levels %in% names(data)))

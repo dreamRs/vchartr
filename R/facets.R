@@ -43,10 +43,12 @@ v_facet_wrap <- function(vc,
   vc$x$specs$layout <- create_layout(
     ncol = dims$ncol,
     nrow = dims$nrow,
-    title = !is.null(vc$title), 
+    title = !is.null(vc$x$specs$title), 
     axe_x = !any(no_axes %in% vc$x$type), 
     axe_y = !any(no_axes %in% vc$x$type)
   )
+  if (!is.null(vc$x$specs$title))
+    vc$x$specs$title$id <- "title" # used in layout
   vc$x$specs$region <- create_region(n)
   vc$x$specs$indicator <- create_indicator(facets_values, label_fun = labeller)
   vc$x$specs$data <- create_facet_data(vc, facet = facets_values)
@@ -74,20 +76,25 @@ create_layout <- function(ncol,
   
   n <- ncol * nrow
   
+  # each facet uses (1 + axe_y) columns: [y axis] chart
+  # and (2 + axe_x) rows: indicator, chart, [x axis]
+  n_col_facet <- 1 + axe_y
+  n_row_facet <- 2 + axe_x
+
   mat <- matrix(data = seq_len(n), nrow = nrow, ncol = ncol, byrow = TRUE)
-  mat_axe_y_col <- create_matrix(rep(0 + ((seq_len(ncol) - 1) * 2), rep = nrow), TRUE)
-  mat_axe_y_row <- create_matrix(rep(1 + ((seq_len(nrow) - 1) * 3), rep = ncol), FALSE) + title
-  mat_axe_x_col <- create_matrix(rep(1 + ((seq_len(ncol) - 1) * 2), rep = nrow), TRUE)
-  mat_axe_x_row <- create_matrix(rep(2 + ((seq_len(nrow) - 1) * 3), rep = ncol), FALSE) + title
-  mat_chart_col <- create_matrix(rep(axe_x + ((seq_len(ncol) - 1) * (1 + axe_y)), rep = nrow), TRUE)
-  mat_chart_row <- create_matrix(rep(1 + ((seq_len(nrow) - 1) * (2 + axe_x)), rep = ncol), FALSE) + title
-  mat_ind_col <- create_matrix(rep(0 + ((seq_len(ncol) - 1) * (1 + axe_y)), rep = nrow), TRUE)
-  mat_ind_row <- create_matrix(rep(0 + ((seq_len(nrow) - 1) * (2 + axe_x)), rep = ncol), FALSE) + title
-  
+  mat_axe_y_col <- create_matrix(rep(0 + ((seq_len(ncol) - 1) * n_col_facet), rep = nrow), TRUE)
+  mat_axe_y_row <- create_matrix(rep(1 + ((seq_len(nrow) - 1) * n_row_facet), rep = ncol), FALSE) + title
+  mat_axe_x_col <- create_matrix(rep(axe_y + ((seq_len(ncol) - 1) * n_col_facet), rep = nrow), TRUE)
+  mat_axe_x_row <- create_matrix(rep(2 + ((seq_len(nrow) - 1) * n_row_facet), rep = ncol), FALSE) + title
+  mat_chart_col <- create_matrix(rep(axe_y + ((seq_len(ncol) - 1) * n_col_facet), rep = nrow), TRUE)
+  mat_chart_row <- create_matrix(rep(1 + ((seq_len(nrow) - 1) * n_row_facet), rep = ncol), FALSE) + title
+  mat_ind_col <- create_matrix(rep(0 + ((seq_len(ncol) - 1) * n_col_facet), rep = nrow), TRUE)
+  mat_ind_row <- create_matrix(rep(0 + ((seq_len(nrow) - 1) * n_row_facet), rep = ncol), FALSE) + title
+
   list(
     type = "grid",
-    col = ncol + ncol * axe_x,
-    row = nrow * 2 + nrow * axe_y + title,
+    col = ncol * n_col_facet,
+    row = nrow * n_row_facet + title,
     rowHeight = lapply(
       X = title + (seq_len(nrow) - 1) * (2 + axe_x),
       FUN = function(index) {
@@ -96,7 +103,7 @@ create_layout <- function(ncol,
     ),
     elements = c(
       if (title) {
-        list(list(modelId = "title", col = 0, row = 0, colSpan = ncol * 2))
+        list(list(modelId = "title", col = 0, row = 0, colSpan = ncol * n_col_facet))
       },
       if (isTRUE(axe_y)) {
         lapply(
@@ -151,7 +158,7 @@ create_layout <- function(ncol,
             modelId = paste0("indicator_", num),
             col = mat_ind_col[i, j],
             row = mat_ind_row[i, j],
-            colSpan = 1 + axe_y
+            colSpan = n_col_facet
           )
         }
       )
@@ -182,6 +189,15 @@ create_facet_data <- function(vc, facet) {
   list_data <- lapply(
     X = seq_along(vc$x$specs$data),
     FUN = function(i) {
+      values <- vc$x$specs$data[[i]]$values
+      if (!is.data.frame(values) || nrow(values) != nrow(facet)) {
+        stop(
+          "v_facet_wrap(): all layers must use the data of the chart, ",
+          "layers with their own data or computed data (e.g. v_hist(), v_smooth(), v_boxplot()) ",
+          "are not supported yet.",
+          call. = FALSE
+        )
+      }
       split_data <- split(vc$x$specs$data[[i]]$values, f = facet$facet_id)
       lapply(
         X = seq_along(split_data),

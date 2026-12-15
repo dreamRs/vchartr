@@ -71,6 +71,11 @@ v_gauge(
 A [`vchart()`](https://dreamrs.github.io/vchartr/reference/vchart.md)
 `htmlwidget` object.
 
+## Details
+
+This function creates a dedicated gauge chart, it can't be combined with
+other layers.
+
 ## Examples
 
 ``` r

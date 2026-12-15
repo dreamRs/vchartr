@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">vchartr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.5.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,51 +41,77 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="vchartr-development-version">vchartr (development version)<a class="anchor" aria-label="anchor" href="#vchartr-development-version"></a></h2>
-<ul><li>
-<p>Date / datetime axes:</p>
-<ul><li>by default, ticks are calendar dates (start of hours, days, weeks, months, years, …) computed in the browser from the displayed range, so they’re updated when zooming with <code><a href="../reference/v_specs_datazoom.html">v_specs_datazoom()</a></code>. Timezone and daylight saving time are taken into account.</li>
+<h2 class="pkg-version" data-toc-text="0.2.0" id="vchartr-020">vchartr 0.2.0<a class="anchor" aria-label="anchor" href="#vchartr-020"></a></h2>
+<div class="section level3">
+<h3 id="new-features-0-2-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-2-0"></a></h3>
+<ul><li>Shiny: clicking on a chart element sends its data to <code>input$&lt;outputId&gt;_click</code>.</li>
 <li>
-<code>date_breaks</code> are used as exact tick positions (instead of generating a tick candidate for each day/second and filtering them).</li>
-<li>axis range fits data (no more extra space before first and after last value), and first/last labels are kept inside the axis.</li>
-</ul></li>
-<li><p>Tooltip: numeric values are rounded by default (2 decimals, or 3 significant digits for values lower than 1), use <code>labels_tooltip</code> in <code><a href="../reference/scale-continuous.html">v_scale_y_continuous()</a></code> to change it. Date scales no longer override tooltip values format.</p></li>
+<code><a href="../reference/v_hist.html">v_hist()</a></code> now adds a bar serie instead of creating a dedicated histogram chart, so it can be combined with other layers (e.g. <code><a href="../reference/v_line.html">v_line()</a></code>, <code><a href="../reference/mark-line.html">v_mark_vline()</a></code>).</li>
 <li>
-<p>Performance with large data:</p>
-<ul><li>data only used in R (raw data, mapping) is no longer sent to the browser, and data.frames are sent by columns then converted to rows in JavaScript: JSON is about 5 times smaller for a time series (e.g. 15 MB to 2.9 MB for 100 000 points) and generated 5 times faster.</li>
+<code>player</code> aesthetic is now supported in <code><a href="../reference/v_line.html">v_line()</a></code>, <code><a href="../reference/v_area.html">v_area()</a></code>, <code><a href="../reference/v_radar.html">v_radar()</a></code>, <code><a href="../reference/v_heatmap.html">v_heatmap()</a></code> and <code><a href="../reference/v_waterfall.html">v_waterfall()</a></code>, and <code>select</code> in <code><a href="../reference/v_area.html">v_area()</a></code>, <code><a href="../reference/v_scatter.html">v_scatter()</a></code>, <code><a href="../reference/v_pie.html">v_pie()</a></code>, <code><a href="../reference/v_radar.html">v_radar()</a></code>, <code><a href="../reference/v_heatmap.html">v_heatmap()</a></code> and <code><a href="../reference/v_waterfall.html">v_waterfall()</a></code>. Only the first frame/value is used as initial data.</li>
+<li>Date / datetime axes use calendar ticks by default (start of hours, days, weeks, months, years, …), computed in the browser from the displayed range, so they’re updated when zooming with <code><a href="../reference/v_specs_datazoom.html">v_specs_datazoom()</a></code>. Timezone and daylight saving time are taken into account.</li>
+<li>Timezone of <code>POSIXct</code> data is used by default to format labels with <code><a href="../reference/v_line.html">v_line()</a></code> / <code><a href="../reference/v_area.html">v_area()</a></code> and <code><a href="../reference/scale-date.html">v_scale_x_datetime()</a></code>.</li>
+<li>
+<code><a href="../reference/v_sankey.html">v_sankey()</a></code>: data can be a list with <code>nodes</code> and <code>links</code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="behavior-changes-0-2-0">Behavior changes<a class="anchor" aria-label="anchor" href="#behavior-changes-0-2-0"></a></h3>
+<ul><li>Date / datetime axes fit data (no more extra space before first and after last value), and first/last labels are kept inside the axis. <code>date_breaks</code> are used as exact tick positions.</li>
+<li>Tooltip: numeric values are rounded by default (2 decimals, or 3 significant digits for values lower than 1), use <code>labels_tooltip</code> in <code><a href="../reference/scale-continuous.html">v_scale_y_continuous()</a></code> to change it.</li>
 <li>
 <code><a href="../reference/v_line.html">v_line()</a></code> / <code><a href="../reference/v_area.html">v_area()</a></code> use LTTB sampling (<code>sampling = "lttb"</code>) when data has more than 10 000 rows (configurable with <code>options(vchartr.sampling.threshold = ...)</code>, disable with <code>sampling = NULL</code>).</li>
-<li>Breaks filters in scales use a <code>Set</code> created once instead of searching in an array at each call.</li>
-</ul></li>
-<li><p>Removed unused import of ‘@visactor/vchart-theme’.</p></li>
-<li><p><code><a href="../reference/v_sankey.html">v_sankey()</a></code>: serie name is now set, data can be a list with <code>nodes</code> and <code>links</code>, and options previously set on the chart (e.g. title) are kept.</p></li>
-<li><p><code><a href="../reference/v_venn.html">v_venn()</a></code>: data is correctly added when the chart already has data, and a clear error is raised if mapping is invalid.</p></li>
-<li><p><code><a href="../reference/v_heatmap.html">v_heatmap()</a></code> / <code><a href="../reference/vmap.html">vmap()</a></code>: legend is added to existing legends instead of being merged into them.</p></li>
-<li><p><code>player</code> aesthetic is now supported in <code><a href="../reference/v_line.html">v_line()</a></code>, <code><a href="../reference/v_area.html">v_area()</a></code>, <code><a href="../reference/v_radar.html">v_radar()</a></code>, <code><a href="../reference/v_heatmap.html">v_heatmap()</a></code> and <code><a href="../reference/v_waterfall.html">v_waterfall()</a></code>, and <code>select</code> in <code><a href="../reference/v_area.html">v_area()</a></code>, <code><a href="../reference/v_scatter.html">v_scatter()</a></code>, <code><a href="../reference/v_pie.html">v_pie()</a></code>, <code><a href="../reference/v_radar.html">v_radar()</a></code>, <code><a href="../reference/v_heatmap.html">v_heatmap()</a></code> and <code><a href="../reference/v_waterfall.html">v_waterfall()</a></code>. Only the first frame/value is used as initial data.</p></li>
-<li><p><code>player</code> aesthetic in <code><a href="../reference/v_treemap.html">v_treemap()</a></code>, <code><a href="../reference/v_sunburst.html">v_sunburst()</a></code> and <code><a href="../reference/v_circlepacking.html">v_circlepacking()</a></code> now works.</p></li>
-<li><p>Strings embedded in JavaScript code (labels of <code><a href="../reference/v_jitter.html">v_jitter()</a></code> / <code><a href="../reference/v_boxplot.html">v_boxplot()</a></code>, <code>prefix</code>, <code>suffix</code>, formats, locale and timezone in <code>format_*()</code> functions) are escaped: quotes no longer break the chart.</p></li>
-<li><p><code><a href="../reference/format_num_d3.html">format_num_d3()</a></code> and labels formatters create the locale and formatter once instead of at each call, and handle <code>null</code> values.</p></li>
-<li><p>Timezone of <code>POSIXct</code> data is used by default to format labels with <code><a href="../reference/v_line.html">v_line()</a></code> / <code><a href="../reference/v_area.html">v_area()</a></code> and <code><a href="../reference/scale-date.html">v_scale_x_datetime()</a></code>.</p></li>
-<li><p><code><a href="../reference/v_facet_wrap.html">v_facet_wrap()</a></code>: chart title is placed above facets, grid layout is computed correctly when axes are hidden, and an explicit error is raised for layers using their own data (e.g. <code><a href="../reference/v_smooth.html">v_smooth()</a></code>, <code><a href="../reference/v_hist.html">v_hist()</a></code>) instead of misplacing data.</p></li>
-<li><p><code><a href="../reference/v_specs_axes.html">v_specs_axes()</a></code> (and so <code><a href="../reference/v_labs.html">v_labs()</a></code> and scales functions) modify all axes with the same position, e.g. after <code><a href="../reference/v_facet_wrap.html">v_facet_wrap()</a></code>.</p></li>
-<li><p><code><a href="../reference/v_labs.html">v_labs()</a></code> warns if a title is added after <code><a href="../reference/v_facet_wrap.html">v_facet_wrap()</a></code>.</p></li>
-<li><p>‘jsonlite’ moved from Suggests to Imports.</p></li>
-<li><p><code><a href="../reference/scale-color-manual.html">v_scale_color_discrete()</a></code> / <code><a href="../reference/scale-color-manual.html">v_scale_fill_discrete()</a></code> / <code><a href="../reference/v_specs_colors.html">v_specs_colors()</a></code>: colors now replace the default palette set by layers (they were ignored).</p></li>
-<li><p>Added unit tests with {testthat}.</p></li>
-<li><p>Shiny: clicking on a chart element sends its data to <code>input$&lt;outputId&gt;_click</code>.</p></li>
-<li><p>Widget re-rendering (e.g. in Shiny) re-uses the same container instead of adding a new one each time, and no longer duplicates <code>select</code> menus.</p></li>
-<li><p>Events registered with <code><a href="../reference/v_event.html">v_event()</a></code> are no longer duplicated when the chart is re-rendered.</p></li>
-<li><p>Widget is resized with its container.</p></li>
-<li><p><code><a href="../reference/v_smooth.html">v_smooth()</a></code> no longer removes the default mapping of the chart, following layers can use it.</p></li>
-<li><p><code><a href="../reference/scale-date.html">v_scale_x_date()</a></code> / <code><a href="../reference/scale-date.html">v_scale_x_datetime()</a></code> (and <code>y</code> variants): <code>date_breaks</code> given as a vector of dates are now used.</p></li>
-<li><p><code><a href="../reference/scale-date.html">v_scale_x_datetime()</a></code> / <code><a href="../reference/scale-date.html">v_scale_y_datetime()</a></code>: <code>min</code> and <code>max</code> are now converted in seconds like the data.</p></li>
-<li><p>Scales functions: options passed through <code>...</code> (e.g. <code>label</code>, <code>tick</code>, <code>grid</code>, <code>nice</code>) are merged with computed ones instead of being duplicated.</p></li>
-<li><p><code><a href="../reference/scale-continuous.html">v_scale_x_log()</a></code> / <code><a href="../reference/scale-continuous.html">v_scale_y_log()</a></code>: <code>zero</code> argument is now used.</p></li>
-<li><p>Dates labels are no longer shifted by one day for timezones behind UTC.</p></li>
-<li><p><code><a href="../reference/mark-area.html">v_mark_rect()</a></code>: <code>ymax</code> as Date/POSIXct is correctly converted.</p></li>
-<li><p>Several calls to <code><a href="../reference/mark-area.html">v_mark_rect()</a></code> / <code><a href="../reference/mark-area.html">v_mark_polygon()</a></code> now add several areas instead of keeping only the first one.</p></li>
-<li><p><code>v_specs_axes(remove = TRUE)</code> removes the axis whatever its position, and doesn’t fail if the axis doesn’t exist.</p></li>
+<li>
+<code><a href="../reference/v_facet_wrap.html">v_facet_wrap()</a></code> raises an explicit error for layers using their own data (e.g. <code><a href="../reference/v_smooth.html">v_smooth()</a></code>, <code><a href="../reference/v_hist.html">v_hist()</a></code>) instead of misplacing data.</li>
+<li>
+<code><a href="../reference/v_labs.html">v_labs()</a></code> warns if a title is added after <code><a href="../reference/v_facet_wrap.html">v_facet_wrap()</a></code>.</li>
+<li>
+<code><a href="../reference/v_gauge.html">v_gauge()</a></code> and <code><a href="../reference/v_progress.html">v_progress()</a></code> are documented as creating dedicated charts, that can’t be combined with other layers.</li>
 </ul></div>
+<div class="section level3">
+<h3 id="performance-0-2-0">Performance<a class="anchor" aria-label="anchor" href="#performance-0-2-0"></a></h3>
+<ul><li>Data only used in R (raw data, mapping) is no longer sent to the browser, and data.frames are sent by columns then converted to rows in JavaScript: JSON is about 5 times smaller for a time series (e.g. 15 MB to 2.9 MB for 100 000 points) and generated 5 times faster.</li>
+<li>Rendering and hovering of large time series are faster (e.g. for 500 000 points: rendering 2.7 s to 0.8 s, hovering 141 ms to 34 ms).</li>
+<li>
+<code><a href="../reference/format_num_d3.html">format_num_d3()</a></code> and labels formatters create the locale and formatter once instead of at each call.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-2-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-2-0"></a></h3>
+<ul><li>Widget re-rendering (e.g. in Shiny) re-uses the same container instead of adding a new one each time, and no longer duplicates <code>select</code> menus. Events registered with <code><a href="../reference/v_event.html">v_event()</a></code> are no longer duplicated. Widget is resized with its container.</li>
+<li>
+<code><a href="../reference/scale-color-manual.html">v_scale_color_discrete()</a></code> / <code><a href="../reference/scale-color-manual.html">v_scale_fill_discrete()</a></code> / <code><a href="../reference/v_specs_colors.html">v_specs_colors()</a></code>: colors now replace the default palette set by layers (they were ignored).</li>
+<li>
+<code><a href="../reference/v_smooth.html">v_smooth()</a></code> no longer removes the default mapping of the chart, following layers can use it.</li>
+<li>
+<code><a href="../reference/scale-date.html">v_scale_x_date()</a></code> / <code><a href="../reference/scale-date.html">v_scale_x_datetime()</a></code> (and <code>y</code> variants): <code>date_breaks</code> given as a vector of dates are now used.</li>
+<li>
+<code><a href="../reference/scale-date.html">v_scale_x_datetime()</a></code> / <code><a href="../reference/scale-date.html">v_scale_y_datetime()</a></code>: <code>min</code> and <code>max</code> are now converted in seconds like the data.</li>
+<li>Scales functions: options passed through <code>...</code> (e.g. <code>label</code>, <code>tick</code>, <code>grid</code>, <code>nice</code>) are merged with computed ones instead of being duplicated.</li>
+<li>
+<code><a href="../reference/scale-continuous.html">v_scale_x_log()</a></code> / <code><a href="../reference/scale-continuous.html">v_scale_y_log()</a></code>: <code>zero</code> argument is now used.</li>
+<li>Dates labels are no longer shifted by one day for timezones behind UTC. Date scales no longer override tooltip values format.</li>
+<li>
+<code><a href="../reference/mark-area.html">v_mark_rect()</a></code>: <code>ymax</code> as Date/POSIXct is correctly converted. Several calls to <code><a href="../reference/mark-area.html">v_mark_rect()</a></code> / <code><a href="../reference/mark-area.html">v_mark_polygon()</a></code> now add several areas instead of keeping only the first one.</li>
+<li>
+<code><a href="../reference/v_specs_axes.html">v_specs_axes()</a></code>: <code>remove = TRUE</code> removes the axis whatever its position and doesn’t fail if the axis doesn’t exist; all axes with the same position are modified (e.g. after <code><a href="../reference/v_facet_wrap.html">v_facet_wrap()</a></code>, which made <code><a href="../reference/v_labs.html">v_labs()</a></code> and scales functions fail).</li>
+<li>
+<code><a href="../reference/v_sankey.html">v_sankey()</a></code>: serie name is now set, and options previously set on the chart (e.g. title) are kept.</li>
+<li>
+<code><a href="../reference/v_venn.html">v_venn()</a></code>: data is correctly added when the chart already has data, and a clear error is raised if mapping is invalid.</li>
+<li>
+<code><a href="../reference/v_heatmap.html">v_heatmap()</a></code> / <code><a href="../reference/vmap.html">vmap()</a></code>: legend is added to existing legends instead of being merged into them.</li>
+<li>
+<code>player</code> aesthetic in <code><a href="../reference/v_treemap.html">v_treemap()</a></code>, <code><a href="../reference/v_sunburst.html">v_sunburst()</a></code> and <code><a href="../reference/v_circlepacking.html">v_circlepacking()</a></code> now works.</li>
+<li>Strings embedded in JavaScript code (labels of <code><a href="../reference/v_jitter.html">v_jitter()</a></code> / <code><a href="../reference/v_boxplot.html">v_boxplot()</a></code>, <code>prefix</code>, <code>suffix</code>, formats, locale and timezone in <code>format_*()</code> functions) are escaped: quotes no longer break the chart. Formatters handle <code>null</code> values.</li>
+<li>
+<code><a href="../reference/v_facet_wrap.html">v_facet_wrap()</a></code>: chart title is placed above facets and grid layout is computed correctly when axes are hidden.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="other-0-2-0">Other<a class="anchor" aria-label="anchor" href="#other-0-2-0"></a></h3>
+<ul><li>Added unit tests with {testthat}.</li>
+<li>‘jsonlite’ moved from Suggests to Imports.</li>
+<li>Removed unused import of ‘@visactor/vchart-theme’.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.5" id="vchartr-015">vchartr 0.1.5<a class="anchor" aria-label="anchor" href="#vchartr-015"></a></h2><p class="text-muted">CRAN release: 2026-01-07</p>
 <ul><li>Updated @visactor/vchart to 2.0.12 (<a href="https://github.com/VisActor/VChart/releases" class="external-link uri">https://github.com/VisActor/VChart/releases</a>).</li>

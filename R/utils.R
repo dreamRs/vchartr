@@ -48,6 +48,16 @@ merge_args <- function(user, computed) {
   modifyList(user, computed)
 }
 
+# Default palette for discrete colors set by layers.
+# It's flagged so that a palette defined in theme (v_theme(.colorPalette = ...))
+# can replace it when the chart is rendered.
+#' @importFrom grDevices palette.colors
+default_palette <- function(vc) {
+  vc <- v_scale_color_discrete(vc, palette.colors(palette = "Okabe-Ito")[-1])
+  vc$x$default_palette <- TRUE
+  return(vc)
+}
+
 # Use LTTB sampling for large datasets
 default_sampling <- function(mapdata) {
   threshold <- getOption("vchartr.sampling.threshold", default = 10000)

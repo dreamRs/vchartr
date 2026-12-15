@@ -40,8 +40,10 @@ navbar:
       menu:
       - text: Axes and scales
         href: articles/axes.html
-      - text: Colors, legends and themes
+      - text: Colors and legends
         href: articles/colors-legends.html
+      - text: Themes and appearance
+        href: articles/themes.html
       - text: Titles, labels and tooltips
         href: articles/labels-tooltips.html
       - text: Annotations
@@ -77,6 +79,7 @@ articles:
   contents:
   - articles/axes
   - articles/colors-legends
+  - articles/themes
   - articles/labels-tooltips
   - articles/annotations
   - articles/specs

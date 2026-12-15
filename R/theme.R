@@ -33,7 +33,10 @@
 #' @param .discreteLegendPagerTextColor discrete Legend Pager Text Color
 #' @param .discreteLegendPagerHandlerColor discrete Legend Pager Handler Color
 #' @param .discreteLegendPagerHandlerDisableColor discrete Legend Pager Handler Disable Color
-#' @param ... Other parameters.
+#' @param ... Other theme options, e.g. `fontFamily`, `token` (font sizes), `background`, `padding`,
+#'  `component` (axes, legend, tooltip, title, ...) or `markByName` (style of bars, lines, points, ...).
+#'  See `vignette("themes")` online article and
+#'  [VChart theme documentation](https://www.visactor.io/vchart/guide/tutorial_docs/Theme/Theme_Config_Rule).
 #'
 #' @return A [vchart()] `htmlwidget` object.
 #' @export
@@ -107,13 +110,18 @@ v_theme <- function(vc,
   options <- list(...)
   if (length(palette) > 0)
     options$colorScheme$default$palette <- palette
-  if (!is.null(.colorPalette))
-    options$colorScheme$default$dataScheme[[1]]$scheme <- unname(.colorPalette)
-  .vchart_specs(
+  vc <- .vchart_specs(
     vc = vc,
     name = "theme",
     options = options
   )
+  if (!is.null(.colorPalette)) {
+    # set directly: modifyList() would keep a previous palette (unnamed list)
+    vc$x$specs$theme$colorScheme$default$dataScheme <- list(
+      list(scheme = unname(as.list(.colorPalette)))
+    )
+  }
+  return(vc)
 }
 
 

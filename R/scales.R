@@ -792,6 +792,7 @@ v_scale_color_manual <- function(vc, values) { # , na.value = "#A4A4A4"
   stopifnot(
     "'vc' must be a 'vchart' htmlwidget object" = inherits(vc, "vchart")
   )
+  vc$x$default_palette <- FALSE
   color <- vc$x$specs$color
   if (is_list(color) & !is_named(color))
     vc$x$specs$color <- list()

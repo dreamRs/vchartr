@@ -132,7 +132,11 @@ test_that("v_theme()", {
       .primaryFontColor = "#FFF"
     )
   theme <- vc$x$specs$theme
-  expect_identical(theme$colorScheme$default$dataScheme[[1]]$scheme, c("red", "blue"))
+  expect_identical(theme$colorScheme$default$dataScheme[[1]]$scheme, list("red", "blue"))
+  # palette can be changed by a second call
+  vc <- v_theme(vc, .colorPalette = c("green"))
+  expect_identical(vc$x$specs$theme$colorScheme$default$dataScheme[[1]]$scheme, list("green"))
+  expect_identical(vc$x$specs$theme$colorScheme$default$palette$backgroundColor, "#000")
   expect_identical(theme$colorScheme$default$palette$backgroundColor, "#000")
   expect_identical(theme$colorScheme$default$palette$primaryFontColor, "#FFF")
 })
@@ -149,4 +153,43 @@ test_that("v_specs_axes() modifies all axes with same position", {
   axes_x <- Filter(function(x) identical(x$orient, "bottom"), vc$x$specs$axes)
   expect_length(axes_x, 3)
   expect_true(all(vapply(axes_x, function(x) identical(x$title$text, "Displ"), logical(1))))
+})
+
+test_that("palette in theme replaces default palette set by layers", {
+  mix <- subset(electricity_mix, country %in% c("Germany", "Brazil"))
+  render <- function(vc) vc$preRenderHook(vc)$x
+
+  # default palette is kept without theme
+  vc <- vchart(mix) %>% v_bar(aes(country, generation, fill = source))
+  x <- render(vc)
+  expect_length(x$specs$color, 8)
+  expect_null(x$default_palette)
+
+  # theme palette replaces default palette, before or after the layer
+  vc <- vchart(mix) %>%
+    v_bar(aes(country, generation, fill = source)) %>%
+    v_theme(.colorPalette = c("red", "blue"))
+  expect_null(render(vc)$specs$color)
+  vc <- vchart(mix) %>%
+    v_theme(.colorPalette = c("red", "blue")) %>%
+    v_bar(aes(country, generation, fill = source))
+  expect_null(render(vc)$specs$color)
+
+  # theme without palette doesn't change colors
+  vc <- vchart(mix) %>%
+    v_bar(aes(country, generation, fill = source)) %>%
+    v_theme(.backgroundColor = "#000")
+  expect_length(render(vc)$specs$color, 8)
+
+  # colors set by user take precedence over theme
+  vc <- vchart(mix) %>%
+    v_bar(aes(country, generation, fill = source)) %>%
+    v_scale_fill_discrete(c("green", "yellow")) %>%
+    v_theme(.colorPalette = c("red", "blue"))
+  expect_identical(render(vc)$specs$color, list("green", "yellow"))
+  vc <- vchart(mix) %>%
+    v_bar(aes(country, generation, fill = source)) %>%
+    v_scale_fill_manual(c(solar = "orange")) %>%
+    v_theme(.colorPalette = c("red", "blue"))
+  expect_identical(render(vc)$specs$color$specified, list(solar = "orange"))
 })

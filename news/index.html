@@ -18,12 +18,33 @@
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/vchartr.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/bar.html">bar</a></li>
-    <li><a class="dropdown-item" href="../articles/charts.html">charts</a></li>
-    <li><a class="dropdown-item" href="../articles/line.html">line</a></li>
-    <li><a class="dropdown-item" href="../articles/pie.html">pie</a></li>
-    <li><a class="dropdown-item" href="../articles/scatter.html">scatter</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-chart-types" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Chart types</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-chart-types"><li><a class="dropdown-item" href="../articles/charts.html">Gallery</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/bar.html">Bar charts</a></li>
+    <li><a class="dropdown-item" href="../articles/line.html">Line and area charts</a></li>
+    <li><a class="dropdown-item" href="../articles/scatter.html">Scatter plots</a></li>
+    <li><a class="dropdown-item" href="../articles/pie.html">Pie and donut charts</a></li>
+    <li><a class="dropdown-item" href="../articles/distribution.html">Distributions</a></li>
+    <li><a class="dropdown-item" href="../articles/hierarchical.html">Hierarchical data</a></li>
+    <li><a class="dropdown-item" href="../articles/flows.html">Flows and sets</a></li>
+    <li><a class="dropdown-item" href="../articles/other-charts.html">Other charts</a></li>
+    <li><a class="dropdown-item" href="../articles/maps.html">Maps</a></li>
+  </ul></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-customization" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Customization</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-customization"><li><a class="dropdown-item" href="../articles/axes.html">Axes and scales</a></li>
+    <li><a class="dropdown-item" href="../articles/colors-legends.html">Colors, legends and themes</a></li>
+    <li><a class="dropdown-item" href="../articles/labels-tooltips.html">Titles, labels and tooltips</a></li>
+    <li><a class="dropdown-item" href="../articles/annotations.html">Annotations</a></li>
+    <li><a class="dropdown-item" href="../articles/specs.html">Using VChart options</a></li>
+  </ul></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-features" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Features</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-features"><li><a class="dropdown-item" href="../articles/facets.html">Facets</a></li>
+    <li><a class="dropdown-item" href="../articles/player-select.html">Animation and filters</a></li>
+    <li><a class="dropdown-item" href="../articles/interactions.html">Interactions and Shiny</a></li>
+    <li><a class="dropdown-item" href="../articles/large-data.html">Large datasets</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -76,7 +97,10 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-0-2-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-2-0"></a></h3>
-<ul><li>Widget re-rendering (e.g. in Shiny) re-uses the same container instead of adding a new one each time, and no longer duplicates <code>select</code> menus. Events registered with <code><a href="../reference/v_event.html">v_event()</a></code> are no longer duplicated. Widget is resized with its container.</li>
+<ul><li>
+<code><a href="../reference/v_boxplot.html">v_boxplot()</a></code> displays boxes again: with VChart 2, boxplot series need a discrete x-axis and a <code>yField</code>. Outliers are now drawn by VChart (<code>args_outliers</code> gives options for outliers points), boxes are dodged when using <code>color</code> aesthetic, and tooltip shows readable statistics.</li>
+<li>Date / datetime axes hide overlapping labels.</li>
+<li>Widget re-rendering (e.g. in Shiny) re-uses the same container instead of adding a new one each time, and no longer duplicates <code>select</code> menus. Events registered with <code><a href="../reference/v_event.html">v_event()</a></code> are no longer duplicated. Widget is resized with its container.</li>
 <li>
 <code><a href="../reference/scale-color-manual.html">v_scale_color_discrete()</a></code> / <code><a href="../reference/scale-color-manual.html">v_scale_fill_discrete()</a></code> / <code><a href="../reference/v_specs_colors.html">v_specs_colors()</a></code>: colors now replace the default palette set by layers (they were ignored).</li>
 <li>
@@ -107,7 +131,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="other-0-2-0">Other<a class="anchor" aria-label="anchor" href="#other-0-2-0"></a></h3>
-<ul><li>Added unit tests with {testthat}.</li>
+<ul><li>Documentation website: articles reorganized by categories (chart types, customization, features), new articles for distributions, hierarchical data, flows and sets, other charts, maps, axes and scales, colors and legends, labels and tooltips, annotations, VChart options, facets, animation and filters, interactions and Shiny, large datasets.</li>
+<li>Added unit tests with {testthat}.</li>
 <li>‘jsonlite’ moved from Suggests to Imports.</li>
 <li>Removed unused import of ‘@visactor/vchart-theme’.</li>
 </ul></div>

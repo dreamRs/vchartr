@@ -1,17 +1,9 @@
-# line
+# Line and area charts
 
 ``` r
 
 library(vchartr)
 library(dplyr)
-#> 
-#> Attaching package: 'dplyr'
-#> The following objects are masked from 'package:stats':
-#> 
-#>     filter, lag
-#> The following objects are masked from 'package:base':
-#> 
-#>     intersect, setdiff, setequal, union
 ```
 
 ## Line Chart
@@ -37,6 +29,43 @@ co2_emissions %>%
     title = "Annual CO₂ emissions",
     subtitle = "Source: Our World In Data"
   )
+```
+
+## Curves and points
+
+Change the interpolation of lines with `curveType` and display points:
+
+``` r
+
+vchart(meteo_paris) %>%
+  v_line(
+    aes(month, temperature_avg),
+    name = "Average temperature",
+    line = list(style = list(curveType = "monotone", stroke = "firebrick")),
+    point = list(visible = TRUE, style = list(fill = "firebrick"))
+  ) %>%
+  v_scale_y_continuous(labels = format_num_d3(".1f", suffix = "°C"))
+```
+
+Step lines:
+
+``` r
+
+subset(co2_emissions, country == "Germany") %>%
+  vchart() %>%
+  v_line(
+    aes(year, co2_per_capita),
+    line = list(style = list(curveType = "stepAfter"))
+  )
+```
+
+Dashed lines:
+
+``` r
+
+vchart(temperatures, aes(date)) %>%
+  v_line(aes(y = average), name = "Average", line = list(style = list(lineDash = c(4, 4), stroke = "#4C566A"))) %>%
+  v_line(aes(y = `2024`), name = "2024", line = list(style = list(stroke = "firebrick")))
 ```
 
 ## Line with data zoom
@@ -265,3 +294,14 @@ vchart(economics) %>%
   ) %>% 
   v_labs(title = "US economic time series")
 ```
+
+## See also
+
+- [Axes and scales](https://dreamrs.github.io/vchartr/articles/axes.md)
+  to format dates and numbers on axes.
+- [Large
+  datasets](https://dreamrs.github.io/vchartr/articles/large-data.md)
+  for long time series.
+- [Animation and
+  filters](https://dreamrs.github.io/vchartr/articles/player-select.md)
+  to animate lines over time.

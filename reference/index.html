@@ -18,12 +18,33 @@
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/vchartr.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/bar.html">bar</a></li>
-    <li><a class="dropdown-item" href="../articles/charts.html">charts</a></li>
-    <li><a class="dropdown-item" href="../articles/line.html">line</a></li>
-    <li><a class="dropdown-item" href="../articles/pie.html">pie</a></li>
-    <li><a class="dropdown-item" href="../articles/scatter.html">scatter</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-chart-types" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Chart types</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-chart-types"><li><a class="dropdown-item" href="../articles/charts.html">Gallery</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/bar.html">Bar charts</a></li>
+    <li><a class="dropdown-item" href="../articles/line.html">Line and area charts</a></li>
+    <li><a class="dropdown-item" href="../articles/scatter.html">Scatter plots</a></li>
+    <li><a class="dropdown-item" href="../articles/pie.html">Pie and donut charts</a></li>
+    <li><a class="dropdown-item" href="../articles/distribution.html">Distributions</a></li>
+    <li><a class="dropdown-item" href="../articles/hierarchical.html">Hierarchical data</a></li>
+    <li><a class="dropdown-item" href="../articles/flows.html">Flows and sets</a></li>
+    <li><a class="dropdown-item" href="../articles/other-charts.html">Other charts</a></li>
+    <li><a class="dropdown-item" href="../articles/maps.html">Maps</a></li>
+  </ul></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-customization" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Customization</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-customization"><li><a class="dropdown-item" href="../articles/axes.html">Axes and scales</a></li>
+    <li><a class="dropdown-item" href="../articles/colors-legends.html">Colors, legends and themes</a></li>
+    <li><a class="dropdown-item" href="../articles/labels-tooltips.html">Titles, labels and tooltips</a></li>
+    <li><a class="dropdown-item" href="../articles/annotations.html">Annotations</a></li>
+    <li><a class="dropdown-item" href="../articles/specs.html">Using VChart options</a></li>
+  </ul></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-features" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Features</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-features"><li><a class="dropdown-item" href="../articles/facets.html">Facets</a></li>
+    <li><a class="dropdown-item" href="../articles/player-select.html">Animation and filters</a></li>
+    <li><a class="dropdown-item" href="../articles/interactions.html">Interactions and Shiny</a></li>
+    <li><a class="dropdown-item" href="../articles/large-data.html">Large datasets</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -40,7 +61,415 @@
     </div>
 
     <div class="section level2">
-      <h2 id="all-functions">All functions<a class="anchor" aria-label="anchor" href="#all-functions"></a></h2>
+      <h2 id="create-a-chart">Create a chart<a class="anchor" aria-label="anchor" href="#create-a-chart"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="vchart.html">vchart()</a></code>
+
+        </dt>
+        <dd>Create interactive charts with VChart</dd>
+
+        <dt>
+
+          <code><a href="vmap.html">vmap()</a></code>
+
+        </dt>
+        <dd>Create a Map</dd>
+
+        <dt>
+
+          <code><a href="vchart-shiny.html">vchartOutput()</a></code> <code><a href="vchart-shiny.html">renderVchart()</a></code>
+
+        </dt>
+        <dd>Shiny bindings for vchart</dd>
+
+        <dt>
+
+          <code><a href="vchartr-package.html">vchartr</a></code> <code><a href="vchartr-package.html">vchartr-package</a></code>
+
+        </dt>
+        <dd>An <code>htmlwidget</code> interface to the VChart javascript chart library</dd>
+      </dl></div><div class="section level2">
+      <h2 id="chart-types">Chart types<a class="anchor" aria-label="anchor" href="#chart-types"></a></h2>
+
+      <div class="section-desc"><p>Layers to add to a chart created with <code><a href="../reference/vchart.html">vchart()</a></code>.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="v_bar.html">v_bar()</a></code>
+
+        </dt>
+        <dd>Create a Bar Chart</dd>
+
+        <dt>
+
+          <code><a href="v_line.html">v_line()</a></code>
+
+        </dt>
+        <dd>Create a Line Chart</dd>
+
+        <dt>
+
+          <code><a href="v_area.html">v_area()</a></code>
+
+        </dt>
+        <dd>Create an Area Chart</dd>
+
+        <dt>
+
+          <code><a href="v_scatter.html">v_scatter()</a></code>
+
+        </dt>
+        <dd>Create a Scatter Chart</dd>
+
+        <dt>
+
+          <code><a href="v_smooth.html">v_smooth()</a></code>
+
+        </dt>
+        <dd>Create an Smooth Line Chart</dd>
+
+        <dt>
+
+          <code><a href="v_jitter.html">v_jitter()</a></code>
+
+        </dt>
+        <dd>Create Jittered Points Scatter Chart</dd>
+
+        <dt>
+
+          <code><a href="v_hist.html">v_hist()</a></code>
+
+        </dt>
+        <dd>Create an Histogram</dd>
+
+        <dt>
+
+          <code><a href="v_boxplot.html">v_boxplot()</a></code>
+
+        </dt>
+        <dd>Create a BoxPlot</dd>
+
+        <dt>
+
+          <code><a href="v_pie.html">v_pie()</a></code>
+
+        </dt>
+        <dd>Create a Pie Chart</dd>
+
+        <dt>
+
+          <code><a href="v_radar.html">v_radar()</a></code>
+
+        </dt>
+        <dd>Create a Radar Chart</dd>
+
+        <dt>
+
+          <code><a href="v_heatmap.html">v_heatmap()</a></code>
+
+        </dt>
+        <dd>Create a Heatmap Chart</dd>
+
+        <dt>
+
+          <code><a href="v_waterfall.html">v_waterfall()</a></code>
+
+        </dt>
+        <dd>Create a Waterfall Chart</dd>
+
+        <dt>
+
+          <code><a href="v_treemap.html">v_treemap()</a></code>
+
+        </dt>
+        <dd>Create a Treemap Chart</dd>
+
+        <dt>
+
+          <code><a href="v_sunburst.html">v_sunburst()</a></code>
+
+        </dt>
+        <dd>Create a Sunburst Chart</dd>
+
+        <dt>
+
+          <code><a href="v_circlepacking.html">v_circlepacking()</a></code>
+
+        </dt>
+        <dd>Create a Circle Packing Chart</dd>
+
+        <dt>
+
+          <code><a href="v_sankey.html">v_sankey()</a></code>
+
+        </dt>
+        <dd>Create a Sankey Chart</dd>
+
+        <dt>
+
+          <code><a href="v_venn.html">v_venn()</a></code>
+
+        </dt>
+        <dd>Create a Venn Diagram</dd>
+
+        <dt>
+
+          <code><a href="v_wordcloud.html">v_wordcloud()</a></code>
+
+        </dt>
+        <dd>Create a Wordcloud</dd>
+
+        <dt>
+
+          <code><a href="v_gauge.html">v_gauge()</a></code>
+
+        </dt>
+        <dd>Create a Gauge Chart</dd>
+
+        <dt>
+
+          <code><a href="v_progress.html">v_progress()</a></code>
+
+        </dt>
+        <dd>Create a Progress Chart</dd>
+      </dl></div><div class="section level2">
+      <h2 id="scales">Scales<a class="anchor" aria-label="anchor" href="#scales"></a></h2>
+
+      <div class="section-desc"><p>Configure axes, colors and sizes according to data.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="scale-continuous.html">v_scale_x_continuous()</a></code> <code><a href="scale-continuous.html">v_scale_y_continuous()</a></code> <code><a href="scale-continuous.html">v_scale_x_log()</a></code> <code><a href="scale-continuous.html">v_scale_y_log()</a></code>
+
+        </dt>
+        <dd>Axis scale for continuous data</dd>
+
+        <dt>
+
+          <code><a href="scale-discrete.html">v_scale_x_discrete()</a></code> <code><a href="scale-discrete.html">v_scale_y_discrete()</a></code>
+
+        </dt>
+        <dd>Axis scale for discrete data</dd>
+
+        <dt>
+
+          <code><a href="scale-date.html">v_scale_x_date()</a></code> <code><a href="scale-date.html">v_scale_y_date()</a></code> <code><a href="scale-date.html">v_scale_x_datetime()</a></code> <code><a href="scale-date.html">v_scale_y_datetime()</a></code>
+
+        </dt>
+        <dd>Axis scale for date/time data</dd>
+
+        <dt>
+
+          <code><a href="scale-color-manual.html">v_scale_color_manual()</a></code> <code><a href="scale-color-manual.html">v_scale_fill_manual()</a></code> <code><a href="scale-color-manual.html">v_scale_color_discrete()</a></code> <code><a href="scale-color-manual.html">v_scale_fill_discrete()</a></code>
+
+        </dt>
+        <dd>Manual color scale</dd>
+
+        <dt>
+
+          <code><a href="scale-gradient.html">v_scale_colour_gradient()</a></code> <code><a href="scale-gradient.html">v_scale_fill_gradient()</a></code>
+
+        </dt>
+        <dd>Color scale for continuous data</dd>
+
+        <dt>
+
+          <code><a href="v_scale_size.html">v_scale_size()</a></code>
+
+        </dt>
+        <dd>Size scale for continuous data</dd>
+      </dl></div><div class="section level2">
+      <h2 id="chart-options">Chart options<a class="anchor" aria-label="anchor" href="#chart-options"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="v_labs.html">v_labs()</a></code>
+
+        </dt>
+        <dd>Set chart title and subtitle</dd>
+
+        <dt>
+
+          <code><a href="v_specs.html">v_specs()</a></code>
+
+        </dt>
+        <dd>Specify configuration options for a <code><a href="../reference/vchart.html">vchart()</a></code>.</dd>
+
+        <dt>
+
+          <code><a href="v_specs_axes.html">v_specs_axes()</a></code>
+
+        </dt>
+        <dd>Axes configuration</dd>
+
+        <dt>
+
+          <code><a href="v_specs_colors.html">v_specs_colors()</a></code>
+
+        </dt>
+        <dd>Set color(s) for chart</dd>
+
+        <dt>
+
+          <code><a href="v_specs_legend.html">v_specs_legend()</a></code>
+
+        </dt>
+        <dd>Set legend options</dd>
+
+        <dt>
+
+          <code><a href="v_specs_tooltip.html">v_specs_tooltip()</a></code>
+
+        </dt>
+        <dd>Set tooltip options</dd>
+
+        <dt>
+
+          <code><a href="v_specs_crosshair.html">v_specs_crosshair()</a></code>
+
+        </dt>
+        <dd>Add crosshair to chart</dd>
+
+        <dt>
+
+          <code><a href="v_specs_indicator.html">v_specs_indicator()</a></code>
+
+        </dt>
+        <dd>Add indicator to chart</dd>
+
+        <dt>
+
+          <code><a href="v_specs_datazoom.html">v_specs_datazoom()</a></code>
+
+        </dt>
+        <dd>Add data zoom to a chart</dd>
+
+        <dt>
+
+          <code><a href="v_specs_player.html">v_specs_player()</a></code>
+
+        </dt>
+        <dd>Set player options</dd>
+
+        <dt>
+
+          <code><a href="v_specs_custom_mark.html">v_specs_custom_mark()</a></code>
+
+        </dt>
+        <dd>Add custom mark to chart</dd>
+
+        <dt>
+
+          <code><a href="v_theme.html">v_theme()</a></code>
+
+        </dt>
+        <dd>Theme for Charts</dd>
+      </dl></div><div class="section level2">
+      <h2 id="annotations">Annotations<a class="anchor" aria-label="anchor" href="#annotations"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="mark-line.html">v_mark_vline()</a></code> <code><a href="mark-line.html">v_mark_hline()</a></code> <code><a href="mark-line.html">v_mark_segment()</a></code>
+
+        </dt>
+        <dd>Add an horizontal or vertical line to a chart</dd>
+
+        <dt>
+
+          <code><a href="mark-area.html">v_mark_rect()</a></code> <code><a href="mark-area.html">v_mark_polygon()</a></code>
+
+        </dt>
+        <dd>Add a rectangle annotation to a chart</dd>
+      </dl></div><div class="section level2">
+      <h2 id="facets">Facets<a class="anchor" aria-label="anchor" href="#facets"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="v_facet_wrap.html">v_facet_wrap()</a></code>
+
+        </dt>
+        <dd>Facets for vchart</dd>
+      </dl></div><div class="section level2">
+      <h2 id="formatting">Formatting<a class="anchor" aria-label="anchor" href="#formatting"></a></h2>
+
+      <div class="section-desc"><p>Format numbers and dates in labels and tooltips.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="format_num_d3.html">format_num_d3()</a></code>
+
+        </dt>
+        <dd>Format numbers with D3</dd>
+
+        <dt>
+
+          <code><a href="format-date.html">format_date_dayjs()</a></code> <code><a href="format-date.html">format_datetime_dayjs()</a></code> <code><a href="format-date.html">label_format_date()</a></code> <code><a href="format-date.html">label_format_datetime()</a></code>
+
+        </dt>
+        <dd>Format date with dayjs JavaScript library</dd>
+      </dl></div><div class="section level2">
+      <h2 id="events">Events<a class="anchor" aria-label="anchor" href="#events"></a></h2>
+
+
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="v_event.html">v_event()</a></code>
+
+        </dt>
+        <dd>VChart events</dd>
+      </dl></div><div class="section level2">
+      <h2 id="datasets">Datasets<a class="anchor" aria-label="anchor" href="#datasets"></a></h2>
 
 
 
@@ -100,73 +529,10 @@
 
         <dt>
 
-          <code><a href="format-date.html">format_date_dayjs()</a></code> <code><a href="format-date.html">format_datetime_dayjs()</a></code> <code><a href="format-date.html">label_format_date()</a></code> <code><a href="format-date.html">label_format_datetime()</a></code>
-
-        </dt>
-        <dd>Format date with dayjs JavaScript library</dd>
-
-        <dt>
-
-          <code><a href="format_num_d3.html">format_num_d3()</a></code>
-
-        </dt>
-        <dd>Format numbers with D3</dd>
-
-        <dt>
-
-          <code><a href="mark-area.html">v_mark_rect()</a></code> <code><a href="mark-area.html">v_mark_polygon()</a></code>
-
-        </dt>
-        <dd>Add a rectangle annotation to a chart</dd>
-
-        <dt>
-
-          <code><a href="mark-line.html">v_mark_vline()</a></code> <code><a href="mark-line.html">v_mark_hline()</a></code> <code><a href="mark-line.html">v_mark_segment()</a></code>
-
-        </dt>
-        <dd>Add an horizontal or vertical line to a chart</dd>
-
-        <dt>
-
           <code><a href="meteo_paris.html">meteo_paris</a></code>
 
         </dt>
         <dd>Paris climate</dd>
-
-        <dt>
-
-          <code><a href="scale-color-manual.html">v_scale_color_manual()</a></code> <code><a href="scale-color-manual.html">v_scale_fill_manual()</a></code> <code><a href="scale-color-manual.html">v_scale_color_discrete()</a></code> <code><a href="scale-color-manual.html">v_scale_fill_discrete()</a></code>
-
-        </dt>
-        <dd>Manual color scale</dd>
-
-        <dt>
-
-          <code><a href="scale-continuous.html">v_scale_x_continuous()</a></code> <code><a href="scale-continuous.html">v_scale_y_continuous()</a></code> <code><a href="scale-continuous.html">v_scale_x_log()</a></code> <code><a href="scale-continuous.html">v_scale_y_log()</a></code>
-
-        </dt>
-        <dd>Axis scale for continuous data</dd>
-
-        <dt>
-
-          <code><a href="scale-date.html">v_scale_x_date()</a></code> <code><a href="scale-date.html">v_scale_y_date()</a></code> <code><a href="scale-date.html">v_scale_x_datetime()</a></code> <code><a href="scale-date.html">v_scale_y_datetime()</a></code>
-
-        </dt>
-        <dd>Axis scale for date/time data</dd>
-
-        <dt>
-
-          <code><a href="scale-discrete.html">v_scale_x_discrete()</a></code> <code><a href="scale-discrete.html">v_scale_y_discrete()</a></code>
-
-        </dt>
-        <dd>Axis scale for discrete data</dd>
-
-        <dt>
-
-          <code><a href="scale-gradient.html">v_scale_colour_gradient()</a></code> <code><a href="scale-gradient.html">v_scale_fill_gradient()</a></code>
-
-        </dt>
-        <dd>Color scale for continuous data</dd>
 
         <dt>
 
@@ -191,285 +557,13 @@
 
         <dt>
 
-          <code><a href="v_area.html">v_area()</a></code>
-
-        </dt>
-        <dd>Create an Area Chart</dd>
-
-        <dt>
-
-          <code><a href="v_bar.html">v_bar()</a></code>
-
-        </dt>
-        <dd>Create a Bar Chart</dd>
-
-        <dt>
-
-          <code><a href="v_boxplot.html">v_boxplot()</a></code>
-
-        </dt>
-        <dd>Create a BoxPlot</dd>
-
-        <dt>
-
-          <code><a href="v_circlepacking.html">v_circlepacking()</a></code>
-
-        </dt>
-        <dd>Create a Circle Packing Chart</dd>
-
-        <dt>
-
-          <code><a href="v_event.html">v_event()</a></code>
-
-        </dt>
-        <dd>VChart events</dd>
-
-        <dt>
-
-          <code><a href="v_facet_wrap.html">v_facet_wrap()</a></code>
-
-        </dt>
-        <dd>Facets for vchart</dd>
-
-        <dt>
-
-          <code><a href="v_gauge.html">v_gauge()</a></code>
-
-        </dt>
-        <dd>Create a Gauge Chart</dd>
-
-        <dt>
-
-          <code><a href="v_heatmap.html">v_heatmap()</a></code>
-
-        </dt>
-        <dd>Create a Heatmap Chart</dd>
-
-        <dt>
-
-          <code><a href="v_hist.html">v_hist()</a></code>
-
-        </dt>
-        <dd>Create an Histogram</dd>
-
-        <dt>
-
-          <code><a href="v_jitter.html">v_jitter()</a></code>
-
-        </dt>
-        <dd>Create Jittered Points Scatter Chart</dd>
-
-        <dt>
-
-          <code><a href="v_labs.html">v_labs()</a></code>
-
-        </dt>
-        <dd>Set chart title and subtitle</dd>
-
-        <dt>
-
-          <code><a href="v_line.html">v_line()</a></code>
-
-        </dt>
-        <dd>Create a Line Chart</dd>
-
-        <dt>
-
-          <code><a href="v_pie.html">v_pie()</a></code>
-
-        </dt>
-        <dd>Create a Pie Chart</dd>
-
-        <dt>
-
-          <code><a href="v_progress.html">v_progress()</a></code>
-
-        </dt>
-        <dd>Create a Progress Chart</dd>
-
-        <dt>
-
-          <code><a href="v_radar.html">v_radar()</a></code>
-
-        </dt>
-        <dd>Create a Radar Chart</dd>
-
-        <dt>
-
-          <code><a href="v_sankey.html">v_sankey()</a></code>
-
-        </dt>
-        <dd>Create a Sankey Chart</dd>
-
-        <dt>
-
-          <code><a href="v_scale_size.html">v_scale_size()</a></code>
-
-        </dt>
-        <dd>Size scale for continuous data</dd>
-
-        <dt>
-
-          <code><a href="v_scatter.html">v_scatter()</a></code>
-
-        </dt>
-        <dd>Create a Scatter Chart</dd>
-
-        <dt>
-
-          <code><a href="v_smooth.html">v_smooth()</a></code>
-
-        </dt>
-        <dd>Create an Smooth Line Chart</dd>
-
-        <dt>
-
-          <code><a href="v_specs.html">v_specs()</a></code>
-
-        </dt>
-        <dd>Specify configuration options for a <code><a href="../reference/vchart.html">vchart()</a></code>.</dd>
-
-        <dt>
-
-          <code><a href="v_specs_axes.html">v_specs_axes()</a></code>
-
-        </dt>
-        <dd>Axes configuration</dd>
-
-        <dt>
-
-          <code><a href="v_specs_colors.html">v_specs_colors()</a></code>
-
-        </dt>
-        <dd>Set color(s) for chart</dd>
-
-        <dt>
-
-          <code><a href="v_specs_crosshair.html">v_specs_crosshair()</a></code>
-
-        </dt>
-        <dd>Add crosshair to chart</dd>
-
-        <dt>
-
-          <code><a href="v_specs_custom_mark.html">v_specs_custom_mark()</a></code>
-
-        </dt>
-        <dd>Add custom mark to chart</dd>
-
-        <dt>
-
-          <code><a href="v_specs_datazoom.html">v_specs_datazoom()</a></code>
-
-        </dt>
-        <dd>Add data zoom to a chart</dd>
-
-        <dt>
-
-          <code><a href="v_specs_indicator.html">v_specs_indicator()</a></code>
-
-        </dt>
-        <dd>Add indicator to chart</dd>
-
-        <dt>
-
-          <code><a href="v_specs_legend.html">v_specs_legend()</a></code>
-
-        </dt>
-        <dd>Set legend options</dd>
-
-        <dt>
-
-          <code><a href="v_specs_player.html">v_specs_player()</a></code>
-
-        </dt>
-        <dd>Set player options</dd>
-
-        <dt>
-
-          <code><a href="v_specs_tooltip.html">v_specs_tooltip()</a></code>
-
-        </dt>
-        <dd>Set tooltip options</dd>
-
-        <dt>
-
-          <code><a href="v_sunburst.html">v_sunburst()</a></code>
-
-        </dt>
-        <dd>Create a Sunburst Chart</dd>
-
-        <dt>
-
-          <code><a href="v_theme.html">v_theme()</a></code>
-
-        </dt>
-        <dd>Theme for Charts</dd>
-
-        <dt>
-
-          <code><a href="v_treemap.html">v_treemap()</a></code>
-
-        </dt>
-        <dd>Create a Treemap Chart</dd>
-
-        <dt>
-
-          <code><a href="v_venn.html">v_venn()</a></code>
-
-        </dt>
-        <dd>Create a Venn Diagram</dd>
-
-        <dt>
-
-          <code><a href="v_waterfall.html">v_waterfall()</a></code>
-
-        </dt>
-        <dd>Create a Waterfall Chart</dd>
-
-        <dt>
-
-          <code><a href="v_wordcloud.html">v_wordcloud()</a></code>
-
-        </dt>
-        <dd>Create a Wordcloud</dd>
-
-        <dt>
-
-          <code><a href="vchart-shiny.html">vchartOutput()</a></code> <code><a href="vchart-shiny.html">renderVchart()</a></code>
-
-        </dt>
-        <dd>Shiny bindings for vchart</dd>
-
-        <dt>
-
-          <code><a href="vchart.html">vchart()</a></code>
-
-        </dt>
-        <dd>Create interactive charts with VChart</dd>
-
-        <dt>
-
-          <code><a href="vchartr-package.html">vchartr</a></code> <code><a href="vchartr-package.html">vchartr-package</a></code>
-
-        </dt>
-        <dd>An <code>htmlwidget</code> interface to the VChart javascript chart library</dd>
-
-        <dt>
-
-          <code><a href="vmap.html">vmap()</a></code>
-
-        </dt>
-        <dd>Create a Map</dd>
-
-        <dt>
-
           <code><a href="world_electricity.html">world_electricity</a></code>
 
         </dt>
         <dd>World low carbon &amp; fossil electricity generation 2014 - 2023</dd>
       </dl></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

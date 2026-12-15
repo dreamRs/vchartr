@@ -1,20 +1,27 @@
-# charts
+# Gallery
 
 ``` r
 
 library(vchartr)
+data("penguins", package = "palmerpenguins")
 ```
 
-## Bar Chart
+An overview of all chart types available in {vchartr}. Each section
+links to an article with more examples.
+
+## Basic charts
+
+### Bar chart
 
 Create bar charts with
-[`v_bar()`](https://dreamrs.github.io/vchartr/reference/v_bar.md):
+[`v_bar()`](https://dreamrs.github.io/vchartr/reference/v_bar.md), see
+[Bar charts](https://dreamrs.github.io/vchartr/articles/bar.md):
 
 ``` r
 
-electricity_mix %>% 
-  subset(country %in% c("France", "South Korea")) %>% 
-  vchart() %>% 
+electricity_mix %>%
+  subset(country %in% c("France", "South Korea")) %>%
+  vchart() %>%
   v_bar(aes(country, generation, fill = source)) %>%
   v_scale_color_manual(c(
     "oil" = "#80549f",
@@ -27,19 +34,21 @@ electricity_mix %>%
   ))
 ```
 
-## Line Chart
+### Line chart
 
 Create line charts with
-[`v_line()`](https://dreamrs.github.io/vchartr/reference/v_line.md):
+[`v_line()`](https://dreamrs.github.io/vchartr/reference/v_line.md), see
+[Line and area
+charts](https://dreamrs.github.io/vchartr/articles/line.md):
 
 ``` r
 
-vchart(eco2mix) %>% 
-  v_line(aes(date, solar)) %>% 
+vchart(eco2mix) %>%
+  v_line(aes(date, solar)) %>%
   v_specs_datazoom()
 ```
 
-## Area Chart
+### Area chart
 
 Create area charts with
 [`v_area()`](https://dreamrs.github.io/vchartr/reference/v_area.md):
@@ -47,13 +56,13 @@ Create area charts with
 ``` r
 
 vchart(eco2mix_long) %>%
-  v_area(aes(date, production, fill = source), stack = TRUE) %>% 
+  v_area(aes(date, production, fill = source), stack = TRUE) %>%
   v_scale_y_continuous(min = -2000)
 ```
 
 Create area range charts with
 [`v_area()`](https://dreamrs.github.io/vchartr/reference/v_area.md) and
-providing `ymin` and `ymax` aesthetics:
+`ymin` / `ymax` aesthetics:
 
 ``` r
 
@@ -61,112 +70,85 @@ vchart(temperatures, aes(date)) %>%
   v_area(aes(ymin = low, ymax = high))
 ```
 
-## Pie Chart
+### Scatter chart
+
+Create scatter charts with
+[`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md),
+see [Scatter
+plots](https://dreamrs.github.io/vchartr/articles/scatter.md):
+
+``` r
+
+vchart(penguins) %>%
+  v_scatter(aes(x = flipper_length_mm, y = body_mass_g, color = species))
+```
+
+### Pie chart
 
 Create pie or donut charts with
-[`v_pie()`](https://dreamrs.github.io/vchartr/reference/v_pie.md):
+[`v_pie()`](https://dreamrs.github.io/vchartr/reference/v_pie.md), see
+[Pie and donut
+charts](https://dreamrs.github.io/vchartr/articles/pie.md):
 
 ``` r
 
 subset(world_electricity, year == 2023 & type == "total") %>%
-  vchart() %>% 
+  vchart() %>%
   v_pie(aes(x = source, y = generation))
 ```
 
-## Histogram Chart
+## Distributions
 
-Create histograms with
-[`v_hist()`](https://dreamrs.github.io/vchartr/reference/v_hist.md):
+See
+[Distributions](https://dreamrs.github.io/vchartr/articles/distribution.md).
+
+### Histogram
 
 ``` r
 
-vchart(palmerpenguins::penguins) %>%
-  v_hist(
-    aes(flipper_length_mm),
-    bar = list(
-      style = list(
-        stroke = "white",
-        line_width = 1,
-        fill = "forestgreen"
-      )
-    )
-  )
+vchart(penguins) %>%
+  v_hist(aes(flipper_length_mm, fill = species), stack = TRUE)
 #> Warning: Removed 2 rows containing non-finite outside the scale range
 #> (`stat_bin()`).
 ```
 
-## Scatter Chart
-
-Create scatter charts with
-[`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md):
+### Boxplot
 
 ``` r
 
-vchart(palmerpenguins::penguins) %>%
-  v_scatter(
-    aes(x = flipper_length_mm, y = body_mass_g, color = species)
-  )
-```
-
-## Smooth Chart
-
-Create smooth charts with
-[`v_smooth()`](https://dreamrs.github.io/vchartr/reference/v_smooth.md):
-
-``` r
-
-vchart(palmerpenguins::penguins) %>%
-  v_smooth(
-    aes(x = flipper_length_mm, y = body_mass_g, color = species)
-  )
-#> `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
-#> Warning: Removed 2 rows containing non-finite outside the scale range
-#> (`stat_smooth()`).
-```
-
-## Boxplot
-
-Create boxplots with
-\`[`v_boxplot()`](https://dreamrs.github.io/vchartr/reference/v_boxplot.md):
-
-``` r
-
-vchart(palmerpenguins::penguins) %>%
-  v_boxplot(
-    aes(x = species, y = body_mass_g)
-  )
+vchart(penguins) %>%
+  v_boxplot(aes(x = species, y = body_mass_g))
 #> Warning: Removed 2 rows containing non-finite outside the scale range
 #> (`stat_boxplot()`).
 #> Removed 2 rows containing non-finite outside the scale range
 #> (`stat_boxplot()`).
 ```
 
-## Jittered points
-
-Create jittered points chart with
-[`v_jitter()`](https://dreamrs.github.io/vchartr/reference/v_jitter.md):
+### Jittered points
 
 ``` r
 
-vchart(palmerpenguins::penguins) %>%  
+vchart(penguins) %>%
   v_jitter(aes(species, bill_length_mm))
 ```
 
-## Heatmap
-
-Create heatmaps with
-[`v_heatmap()`](https://dreamrs.github.io/vchartr/reference/v_heatmap.md):
+### Smoothed lines
 
 ``` r
 
-vchart(co2_emissions) %>%
-  v_heatmap(aes(x = year, y = country, fill = co2_per_capita))
+vchart(penguins) %>%
+  v_smooth(aes(x = flipper_length_mm, y = body_mass_g, color = species))
+#> `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
+#> Warning: Removed 2 rows containing non-finite outside the scale range
+#> (`stat_smooth()`).
 ```
 
-## Treemap
+## Hierarchical data
 
-Create treemaps with
-[`v_treemap()`](https://dreamrs.github.io/vchartr/reference/v_treemap.md):
+See [Hierarchical
+data](https://dreamrs.github.io/vchartr/articles/hierarchical.md).
+
+### Treemap
 
 ``` r
 
@@ -179,10 +161,20 @@ vchart(countries_gdp) %>%
   )
 ```
 
-## Circlepacking
+### Sunburst
 
-Create circlepacking charts with
-[`v_circlepacking()`](https://dreamrs.github.io/vchartr/reference/v_circlepacking.md):
+``` r
+
+vchart(countries_gdp) %>%
+  v_sunburst(
+    aes(lvl1 = REGION_UN, lvl2 = SUBREGION, lvl3 = ADMIN, value = GDP_MD),
+    gap = 10,
+    labelAutoVisible = list(enable = TRUE),
+    labelLayout = list(align = "center", rotate = "radial")
+  )
+```
+
+### Circle packing
 
 ``` r
 
@@ -192,10 +184,12 @@ vchart(countries_gdp) %>%
   )
 ```
 
-## Sankey Chart
+## Flows and sets
 
-Create sankey charts with
-[`v_sankey()`](https://dreamrs.github.io/vchartr/reference/v_sankey.md):
+See [Flows and
+sets](https://dreamrs.github.io/vchartr/articles/flows.md).
+
+### Sankey chart
 
 ``` r
 
@@ -203,10 +197,56 @@ vchart(energy_sankey) %>%
   v_sankey(aes(target, source, value = value))
 ```
 
-## WordCloud
+### Venn diagram
 
-Create wordclouds with
-[`v_wordcloud()`](https://dreamrs.github.io/vchartr/reference/v_wordcloud.md):
+``` r
+
+data.frame(
+  sets = c("A", "B", "C", "A,B", "A,C", "B,C", "A,B,C"),
+  value = c(8, 10, 12, 4, 4, 4, 2)
+) %>%
+  vchart() %>%
+  v_venn(aes(sets = sets, value = value))
+```
+
+## Other charts
+
+See [Other
+charts](https://dreamrs.github.io/vchartr/articles/other-charts.md).
+
+### Heatmap
+
+``` r
+
+vchart(co2_emissions) %>%
+  v_heatmap(aes(x = year, y = country, fill = co2_per_capita))
+```
+
+### Radar chart
+
+``` r
+
+subset(electricity_mix, country %in% c("Germany", "Canada")) %>%
+  vchart() %>%
+  v_radar(aes(source, generation, color = country))
+```
+
+### Waterfall chart
+
+``` r
+
+data.frame(
+  desc = c(
+    "Starting Cash", "Sales", "Refunds", "Payouts",
+    "Court Losses", "Court Wins", "Contracts", "End Cash"
+  ),
+  amount = c(2000, 3400, -1100, -100, -6600, 3800, 1400, 2800)
+) %>%
+  vchart() %>%
+  v_waterfall(aes(x = desc, y = amount))
+```
+
+### Wordcloud
 
 ``` r
 
@@ -214,52 +254,25 @@ vchart(top_cran_downloads) %>%
   v_wordcloud(aes(word = package, count = count, color = package))
 ```
 
-## Venn Diagram
-
-Create venn diagrams with `v_venn`:
+### Gauge
 
 ``` r
 
-data.frame(
-  sets = c("A", "B", "C", "A,B", "A,C", "B,C", "A,B,C"),
-  value = c(8, 10, 12, 4, 4, 4, 2)
-) %>% 
-  vchart() %>% 
-  v_venn(aes(sets = sets, value = value))
+vchart() %>%
+  v_gauge(aes("Completion", 0.8)) %>%
+  v_scale_y_continuous(labels = ".0%")
 ```
 
-## Waterfall Chart
-
-Create waterfall charts with `v_waterfall`:
+### Progress
 
 ``` r
 
-data.frame(
-  desc = c("Starting Cash",
-           "Sales", "Refunds", "Payouts", "Court Losses",
-           "Court Wins", "Contracts", "End Cash"),
-  amount = c(2000, 3400, -1100, -100, -6600, 3800, 1400, 2800)
-) %>% 
-  vchart() %>% 
-  v_waterfall(aes(x = desc, y = amount))
+vchart() %>%
+  v_progress(aes(0.85, "Progress"))
 ```
 
-## Sunburst Chart
+## Maps
 
-Create sunburst charts with `v_sunburst`:
-
-``` r
-
-vchart(countries_gdp) %>%
-  v_sunburst(
-    aes(lvl1 = REGION_UN, lvl2 = SUBREGION, lvl3 = ADMIN, value = GDP_MD),
-    gap = 10,
-    labelAutoVisible = list(
-      enable = TRUE
-    ),
-    labelLayout = list(
-      align = "center",
-      rotate = "radial"
-    )
-  )
-```
+Create maps from `sf` objects with
+[`vmap()`](https://dreamrs.github.io/vchartr/reference/vmap.md), see
+[Maps](https://dreamrs.github.io/vchartr/articles/maps.md).

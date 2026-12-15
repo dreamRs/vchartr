@@ -1,4 +1,4 @@
-# scatter
+# Scatter plots
 
 ``` r
 
@@ -12,6 +12,10 @@ library(palmerpenguins)
 ```
 
 ## Scatter chart
+
+Create a scatter plot with
+[`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md),
+`color` and `shape` aesthetics can be used to differentiate groups:
 
 ``` r
 
@@ -96,3 +100,68 @@ vchart(penguins, height = 600) %>%
 #> Warning: Removed 2 rows containing non-finite outside the scale range
 #> (`stat_smooth()`).
 ```
+
+## Continuous color
+
+When `color` aesthetic is a numeric variable, a gradient is used,
+customize it with
+[`v_scale_colour_gradient()`](https://dreamrs.github.io/vchartr/reference/scale-gradient.md):
+
+``` r
+
+vchart(penguins) %>%
+  v_scatter(aes(bill_length_mm, bill_depth_mm, color = body_mass_g)) %>%
+  v_scale_colour_gradient(
+    name = "Body mass (g)",
+    low = "#FEE391",
+    high = "#993404"
+  )
+```
+
+## Bubble chart
+
+Use `size` aesthetic to map a variable to the size of points, and
+[`v_scale_size()`](https://dreamrs.github.io/vchartr/reference/v_scale_size.md)
+to control the range of sizes:
+
+``` r
+
+subset(co2_emissions, year == 2022) %>%
+  vchart() %>%
+  v_scatter(
+    aes(co2_per_capita, co2_per_gdp, size = co2),
+    point = list(style = list(fillOpacity = 0.7))
+  ) %>%
+  v_scale_size(range = c(10, 60), name = "Total CO₂") %>%
+  v_scale_x_continuous(name = "CO₂ per capita (tonnes)") %>%
+  v_scale_y_continuous(name = "CO₂ per GDP (kg per $)", labels = ".2f")
+```
+
+## Points style
+
+Customize points with the `point` argument:
+
+``` r
+
+vchart(penguins) %>%
+  v_scatter(
+    aes(flipper_length_mm, body_mass_g),
+    point = list(
+      style = list(
+        size = 6,
+        fill = "#88C0D0",
+        stroke = "#2E3440",
+        lineWidth = 1,
+        symbolType = "diamond"
+      )
+    )
+  )
+```
+
+## See also
+
+- [Distributions](https://dreamrs.github.io/vchartr/articles/distribution.md)
+  for jittered points and smoothed lines.
+- [Large
+  datasets](https://dreamrs.github.io/vchartr/articles/large-data.md) to
+  display many points.

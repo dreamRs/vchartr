@@ -32,13 +32,38 @@
 <li class="active nav-item"><a class="nav-link" href="../articles/vchartr.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/bar.html">bar</a></li>
-    <li><a class="dropdown-item" href="../articles/charts.html">charts</a></li>
-    <li><a class="dropdown-item" href="../articles/line.html">line</a></li>
-    <li><a class="dropdown-item" href="../articles/pie.html">pie</a></li>
-    <li><a class="dropdown-item" href="../articles/scatter.html">scatter</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-chart-types" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Chart types</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-chart-types">
+<li><a class="dropdown-item" href="../articles/charts.html">Gallery</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/bar.html">Bar charts</a></li>
+    <li><a class="dropdown-item" href="../articles/line.html">Line and area charts</a></li>
+    <li><a class="dropdown-item" href="../articles/scatter.html">Scatter plots</a></li>
+    <li><a class="dropdown-item" href="../articles/pie.html">Pie and donut charts</a></li>
+    <li><a class="dropdown-item" href="../articles/distribution.html">Distributions</a></li>
+    <li><a class="dropdown-item" href="../articles/hierarchical.html">Hierarchical data</a></li>
+    <li><a class="dropdown-item" href="../articles/flows.html">Flows and sets</a></li>
+    <li><a class="dropdown-item" href="../articles/other-charts.html">Other charts</a></li>
+    <li><a class="dropdown-item" href="../articles/maps.html">Maps</a></li>
+  </ul>
+</li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-customization" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Customization</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-customization">
+<li><a class="dropdown-item" href="../articles/axes.html">Axes and scales</a></li>
+    <li><a class="dropdown-item" href="../articles/colors-legends.html">Colors, legends and themes</a></li>
+    <li><a class="dropdown-item" href="../articles/labels-tooltips.html">Titles, labels and tooltips</a></li>
+    <li><a class="dropdown-item" href="../articles/annotations.html">Annotations</a></li>
+    <li><a class="dropdown-item" href="../articles/specs.html">Using VChart options</a></li>
+  </ul>
+</li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-features" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Features</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-features">
+<li><a class="dropdown-item" href="../articles/facets.html">Facets</a></li>
+    <li><a class="dropdown-item" href="../articles/player-select.html">Animation and filters</a></li>
+    <li><a class="dropdown-item" href="../articles/interactions.html">Interactions and Shiny</a></li>
+    <li><a class="dropdown-item" href="../articles/large-data.html">Large datasets</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -71,83 +96,144 @@
     
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dreamrs.github.io/vchartr/">vchartr</a></span><span class="op">)</span></span></code></pre></div>
+<p>{vchartr} creates interactive charts in R with the JavaScript library
+<a href="https://www.visactor.io/vchart" class="external-link">VChart</a>. Charts can be used
+in the RStudio viewer, R Markdown and Quarto documents, and Shiny
+applications.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>You can install the development version of vchartr from <a href="https://github.com/dreamRs/vchartr" class="external-link">GitHub</a> with:</p>
+<p>Install from <a href="https://CRAN.R-project.org/package=vchartr" class="external-link">CRAN</a> with:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"vchartr"</span><span class="op">)</span></span></code></pre></div>
+<p>Or install the development version from <a href="https://github.com/dreamRs/vchartr" class="external-link">GitHub</a> with:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
 <span><span class="fu">remotes</span><span class="fu">::</span><span class="fu">install_github</span><span class="op">(</span><span class="st">"dreamRs/vchartr"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="overview">Overview<a class="anchor" aria-label="anchor" href="#overview"></a>
 </h2>
-<p>The following graphs (and more) can be produced:</p>
+<p>The following charts (and more) can be produced:</p>
 <div class="float">
 <img src="figures/vchart-types.png" alt="charts-overview"><div class="figcaption">charts-overview</div>
 </div>
-<p>See the <a href="https://www.visactor.io/vchart" class="external-link">JavaScript library
-website</a> for more examples and documentation.</p>
-<p>Interactive examples are available here: <a href="https://dreamrs.github.io/vchartr/articles/charts.html">https://dreamrs.github.io/vchartr/articles/charts.html</a>.</p>
+<p>Interactive examples are available in the <a href="https://dreamrs.github.io/vchartr/articles/charts.html">gallery</a>.</p>
 </div>
 <div class="section level2">
-<h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
+<h2 id="create-a-chart">Create a chart<a class="anchor" aria-label="anchor" href="#create-a-chart"></a>
 </h2>
-<p>Start by initializing a chart with the <code><a href="../reference/vchart.html">vchart()</a></code>
-function, then choose the appropriate function according to the type of
-chart you wish to make and specify the variables to be used as
-aesthetics:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/vchart.html">vchart</a></span><span class="op">(</span><span class="va">eco2mix</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> </span>
+<p>Start by initializing a chart with <code><a href="../reference/vchart.html">vchart()</a></code>, then add a
+layer according to the type of chart you want to make. Variables are
+mapped to aesthetics with <code><a href="../reference/aes.html">aes()</a></code>, as in {ggplot2}:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/vchart.html">vchart</a></span><span class="op">(</span><span class="va">eco2mix</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/v_line.html">v_line</a></span><span class="op">(</span><span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">solar</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <div class="float">
 <img src="figures/v_line.png" alt="v_line"><div class="figcaption">v_line</div>
 </div>
-<p>Modify scales options for aesthetics with <code>v_scale_*</code>
-functions:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/vchart.html">vchart</a></span><span class="op">(</span><span class="va">eco2mix</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> </span>
-<span>  <span class="fu"><a href="../reference/v_line.html">v_line</a></span><span class="op">(</span><span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">solar</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> </span>
+<p>Layers can be combined, and each layer can use its own data or
+mapping:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/vchart.html">vchart</a></span><span class="op">(</span><span class="va">temperatures</span>, <span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span><span class="va">date</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/v_area.html">v_area</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span>ymin <span class="op">=</span> <span class="va">low</span>, ymax <span class="op">=</span> <span class="va">high</span><span class="op">)</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"Low/high between 2019 and 2023"</span>,</span>
+<span>    area <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>style <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="st">"#848585"</span>, fillOpacity <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/v_line.html">v_line</a></span><span class="op">(</span></span>
+<span>    <span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">`2024`</span><span class="op">)</span>,</span>
+<span>    name <span class="op">=</span> <span class="st">"2024"</span>,</span>
+<span>    line <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>style <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>stroke <span class="op">=</span> <span class="st">"firebrick"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/v_specs_legend.html">v_specs_legend</a></span><span class="op">(</span>visible <span class="op">=</span> <span class="cn">TRUE</span>, orient <span class="op">=</span> <span class="st">"top"</span><span class="op">)</span></span></code></pre></div>
+<div class="float">
+<img src="figures/v_layers.png" alt="v_layers"><div class="figcaption">v_layers</div>
+</div>
+<p>Available layers are: <code><a href="../reference/v_bar.html">v_bar()</a></code>, <code><a href="../reference/v_line.html">v_line()</a></code>,
+<code><a href="../reference/v_area.html">v_area()</a></code>, <code><a href="../reference/v_scatter.html">v_scatter()</a></code>,
+<code><a href="../reference/v_smooth.html">v_smooth()</a></code>, <code><a href="../reference/v_jitter.html">v_jitter()</a></code>, <code><a href="../reference/v_hist.html">v_hist()</a></code>,
+<code><a href="../reference/v_boxplot.html">v_boxplot()</a></code>, <code><a href="../reference/v_pie.html">v_pie()</a></code>, <code><a href="../reference/v_radar.html">v_radar()</a></code>,
+<code><a href="../reference/v_heatmap.html">v_heatmap()</a></code>, <code><a href="../reference/v_waterfall.html">v_waterfall()</a></code>,
+<code><a href="../reference/v_treemap.html">v_treemap()</a></code>, <code><a href="../reference/v_sunburst.html">v_sunburst()</a></code>,
+<code><a href="../reference/v_circlepacking.html">v_circlepacking()</a></code>, <code><a href="../reference/v_sankey.html">v_sankey()</a></code>,
+<code><a href="../reference/v_venn.html">v_venn()</a></code>, <code><a href="../reference/v_wordcloud.html">v_wordcloud()</a></code>,
+<code><a href="../reference/v_gauge.html">v_gauge()</a></code> and <code><a href="../reference/v_progress.html">v_progress()</a></code>. Maps are created
+with <code><a href="../reference/vmap.html">vmap()</a></code>.</p>
+</div>
+<div class="section level2">
+<h2 id="customize-scales">Customize scales<a class="anchor" aria-label="anchor" href="#customize-scales"></a>
+</h2>
+<p>Modify how data is represented on axes with <code>v_scale_*()</code>
+functions: title, breaks, limits and format of labels:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/vchart.html">vchart</a></span><span class="op">(</span><span class="va">eco2mix</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/v_line.html">v_line</a></span><span class="op">(</span><span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">solar</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/scale-date.html">v_scale_x_date</a></span><span class="op">(</span></span>
 <span>    date_breaks <span class="op">=</span> <span class="st">"2 years"</span>,</span>
 <span>    date_labels <span class="op">=</span> <span class="st">"MM-YYYY"</span>,</span>
 <span>    name <span class="op">=</span> <span class="st">"Date"</span></span>
-<span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/scale-continuous.html">v_scale_y_continuous</a></span><span class="op">(</span></span>
-<span>    labels <span class="op">=</span> <span class="st">"~s"</span>, </span>
+<span>    labels <span class="op">=</span> <span class="st">"~s"</span>,</span>
 <span>    name <span class="op">=</span> <span class="st">"Electricity generation"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <div class="float">
 <img src="figures/v_scales.png" alt="v_scales"><div class="figcaption">v_scales</div>
 </div>
-<p>Set any options with <code>v_specs</code> (see all options available
-<a href="https://www.visactor.io/vchart/option/lineChart" class="external-link">here</a>):</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/vchart.html">vchart</a></span><span class="op">(</span><span class="va">eco2mix</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> </span>
-<span>  <span class="fu"><a href="../reference/v_line.html">v_line</a></span><span class="op">(</span><span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">solar</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> </span>
-<span>  <span class="fu"><a href="../reference/v_specs.html">v_specs</a></span><span class="op">(</span></span>
-<span>    brush <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      brushType <span class="op">=</span> <span class="st">"x"</span>,</span>
-<span>      zoomAfterBrush <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>    <span class="op">)</span>,</span>
-<span>    dataZoom <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      orient <span class="op">=</span> <span class="st">"bottom"</span>,</span>
-<span>      startText <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>formatter <span class="op">=</span> <span class="st">"{label:%Y-%m-%d}"</span><span class="op">)</span>,</span>
-<span>      endText <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>formatter <span class="op">=</span> <span class="st">"{label:%Y-%m-%d}"</span><span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
+<p>Colors are also controlled with scales, for example
+<code><a href="../reference/scale-color-manual.html">v_scale_fill_manual()</a></code> or
+<code><a href="../reference/scale-gradient.html">v_scale_colour_gradient()</a></code>.</p>
+</div>
+<div class="section level2">
+<h2 id="set-options">Set options<a class="anchor" aria-label="anchor" href="#set-options"></a>
+</h2>
+<p>Add titles with <code><a href="../reference/v_labs.html">v_labs()</a></code>, and configure legend, tooltip,
+data zoom, … with <code>v_specs_*()</code> functions:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/vchart.html">vchart</a></span><span class="op">(</span><span class="va">eco2mix</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/v_line.html">v_line</a></span><span class="op">(</span><span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">solar</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/v_specs_datazoom.html">v_specs_datazoom</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/v_labs.html">v_labs</a></span><span class="op">(</span></span>
+<span>    title <span class="op">=</span> <span class="st">"Solar electricity generation in France"</span>,</span>
+<span>    subtitle <span class="op">=</span> <span class="st">"Monthly data in GWh"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <div class="float">
 <img src="figures/v_specs.png" alt="v_specs"><div class="figcaption">v_specs</div>
 </div>
-<p>Or use <code>v_specs_*</code> helpers:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/vchart.html">vchart</a></span><span class="op">(</span><span class="va">eco2mix</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> </span>
-<span>  <span class="fu"><a href="../reference/v_line.html">v_line</a></span><span class="op">(</span><span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span><span class="va">date</span>, <span class="va">solar</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span> </span>
-<span>  <span class="fu"><a href="../reference/v_specs_datazoom.html">v_specs_datazoom</a></span><span class="op">(</span></span>
-<span>    start <span class="op">=</span> <span class="st">"{label:%Y-%m-%d}"</span>,</span>
-<span>    end <span class="op">=</span> <span class="st">"{label:%Y-%m-%d}"</span>,</span>
-<span>    brush <span class="op">=</span> <span class="cn">TRUE</span></span>
-<span>  <span class="op">)</span></span></code></pre></div>
+<p>Any option of VChart can be set with <code><a href="../reference/v_specs.html">v_specs()</a></code>, see all
+options available in the <a href="https://www.visactor.io/vchart/option/commonChart" class="external-link">VChart
+documentation</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="learn-more">Learn more<a class="anchor" aria-label="anchor" href="#learn-more"></a>
+</h2>
+<p>Articles on the <a href="https://dreamrs.github.io/vchartr/">package
+website</a> cover:</p>
+<ul>
+<li>
+<strong>Chart types</strong>: <a href="https://dreamrs.github.io/vchartr/articles/bar.html">bar</a>, <a href="https://dreamrs.github.io/vchartr/articles/line.html">line and
+area</a>, <a href="https://dreamrs.github.io/vchartr/articles/scatter.html">scatter</a>,
+<a href="https://dreamrs.github.io/vchartr/articles/pie.html">pie</a>,
+<a href="https://dreamrs.github.io/vchartr/articles/distribution.html">distributions</a>,
+<a href="https://dreamrs.github.io/vchartr/articles/hierarchical.html">hierarchical
+data</a>, <a href="https://dreamrs.github.io/vchartr/articles/flows.html">flows and
+sets</a>, <a href="https://dreamrs.github.io/vchartr/articles/other-charts.html">other
+charts</a> and <a href="https://dreamrs.github.io/vchartr/articles/maps.html">maps</a>.</li>
+<li>
+<strong>Customization</strong>: <a href="https://dreamrs.github.io/vchartr/articles/axes.html">axes and
+scales</a>, <a href="https://dreamrs.github.io/vchartr/articles/colors-legends.html">colors,
+legends and themes</a>, <a href="https://dreamrs.github.io/vchartr/articles/labels-tooltips.html">titles,
+labels and tooltips</a>, <a href="https://dreamrs.github.io/vchartr/articles/annotations.html">annotations</a>
+and <a href="https://dreamrs.github.io/vchartr/articles/specs.html">VChart
+options</a>.</li>
+<li>
+<strong>Features</strong>: <a href="https://dreamrs.github.io/vchartr/articles/facets.html">facets</a>,
+<a href="https://dreamrs.github.io/vchartr/articles/player-select.html">animation
+and filters</a>, <a href="https://dreamrs.github.io/vchartr/articles/interactions.html">interactions
+and Shiny</a> and <a href="https://dreamrs.github.io/vchartr/articles/large-data.html">large
+datasets</a>.</li>
+</ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

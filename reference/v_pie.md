@@ -67,7 +67,7 @@ subset(world_electricity, year == 2023 & type == "total") %>%
   vchart() %>% 
   v_pie(aes(x = source, y = generation))
 
-{"x":{"specs":{"type":"common","data":[{"id":"data_90993183","values":{"__vchartr_columns__":{"x":["Low carbon","Fossil fuels"],"y":[11599.64,17879.41]}}}],"series":[{"type":"pie","id":"serie_68e0c772","dataId":"data_90993183","seriesField":"x","valueField":"y","label":{"visible":true}}]}},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"common","data":[{"id":"data_db3bd925","values":{"__vchartr_columns__":{"x":["Low carbon","Fossil fuels"],"y":[11599.64,17879.41]}}}],"series":[{"type":"pie","id":"serie_b581a9be","dataId":"data_db3bd925","seriesField":"x","valueField":"y","label":{"visible":true}}]}},"evals":[],"jsHooks":[]}
 # Use custom colors
 subset(world_electricity, year == 2023 & type == "total") %>%
   vchart() %>% 
@@ -77,7 +77,7 @@ subset(world_electricity, year == 2023 & type == "total") %>%
     "Fossil fuels" = "#4C566A"
   ))
 
-{"x":{"specs":{"type":"common","data":[{"id":"data_0663fe34","values":{"__vchartr_columns__":{"x":["Low carbon","Fossil fuels"],"y":[11599.64,17879.41]}}}],"series":[{"type":"pie","id":"serie_595ce7cf","dataId":"data_0663fe34","seriesField":"x","valueField":"y","label":{"visible":true}}],"color":{"specified":{"Low carbon":"#a3be8c","Fossil fuels":"#4C566A"}}}},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"common","data":[{"id":"data_c8500065","values":{"__vchartr_columns__":{"x":["Low carbon","Fossil fuels"],"y":[11599.64,17879.41]}}}],"series":[{"type":"pie","id":"serie_9db79be2","dataId":"data_c8500065","seriesField":"x","valueField":"y","label":{"visible":true}}],"color":{"specified":{"Low carbon":"#a3be8c","Fossil fuels":"#4C566A"}}}},"evals":[],"jsHooks":[]}
 # Customize tooltip
 subset(world_electricity, year == 2023 & type == "total") %>%
   vchart() %>% 
@@ -98,7 +98,7 @@ subset(world_electricity, year == 2023 & type == "total") %>%
     )
   )
 
-{"x":{"specs":{"type":"common","data":[{"id":"data_4760ef41","values":{"__vchartr_columns__":{"x":["Low carbon","Fossil fuels"],"y":[11599.64,17879.41]}}}],"series":[{"type":"pie","id":"serie_515616d9","dataId":"data_4760ef41","seriesField":"x","valueField":"y","label":{"visible":true}}],"tooltip":{"mark":{"content":[{"key":"datum => datum['x']","value":"datum => Math.round(datum['y']) + ' TWh'"},{"hasShape":false,"key":"Proportion","value":"datum => datum._percent_ + '%'"}]}}}},"evals":["specs.tooltip.mark.content.0.key","specs.tooltip.mark.content.0.value","specs.tooltip.mark.content.1.value"],"jsHooks":[]}
+{"x":{"specs":{"type":"common","data":[{"id":"data_8cc8306d","values":{"__vchartr_columns__":{"x":["Low carbon","Fossil fuels"],"y":[11599.64,17879.41]}}}],"series":[{"type":"pie","id":"serie_bffd581c","dataId":"data_8cc8306d","seriesField":"x","valueField":"y","label":{"visible":true}}],"tooltip":{"mark":{"content":[{"key":"datum => datum['x']","value":"datum => Math.round(datum['y']) + ' TWh'"},{"hasShape":false,"key":"Proportion","value":"datum => datum._percent_ + '%'"}]}}}},"evals":["specs.tooltip.mark.content.0.key","specs.tooltip.mark.content.0.value","specs.tooltip.mark.content.1.value"],"jsHooks":[]}
 
 # Nested Pie Chart
 vchart() %>% 
@@ -133,5 +133,5 @@ vchart() %>%
     )
   ) 
 
-{"x":{"specs":{"type":"common","data":[{"id":"data_da1dadd5","values":{"__vchartr_columns__":{"x":["Low carbon","Fossil fuels"],"y":[11599.64,17879.41]}}},{"id":"data_0a900241","values":{"__vchartr_columns__":{"x":["Renewables","Nuclear","Oil","Gas","Coal"],"y":[8913.9,2685.74,788.55,6622.93,10467.93]}}}],"series":[{"type":"pie","id":"serie_03a07a85","dataId":"data_da1dadd5","seriesField":"x","valueField":"y","label":{"visible":true,"position":"inside","rotate":false,"style":{"fill":"white"}},"outerRadius":0.65,"innerRadius":0,"pie":{"style":{"stroke":"#FFFFFF","lineWidth":2}}},{"type":"pie","id":"serie_9115fcbd","dataId":"data_0a900241","seriesField":"x","valueField":"y","label":{"visible":true},"outerRadius":0.8,"innerRadius":0.67,"pie":{"style":{"stroke":"#FFFFFF","lineWidth":2}}}]}},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"common","data":[{"id":"data_8a593b43","values":{"__vchartr_columns__":{"x":["Low carbon","Fossil fuels"],"y":[11599.64,17879.41]}}},{"id":"data_96c60ac4","values":{"__vchartr_columns__":{"x":["Renewables","Nuclear","Oil","Gas","Coal"],"y":[8913.9,2685.74,788.55,6622.93,10467.93]}}}],"series":[{"type":"pie","id":"serie_e5a9a5c8","dataId":"data_8a593b43","seriesField":"x","valueField":"y","label":{"visible":true,"position":"inside","rotate":false,"style":{"fill":"white"}},"outerRadius":0.65,"innerRadius":0,"pie":{"style":{"stroke":"#FFFFFF","lineWidth":2}}},{"type":"pie","id":"serie_57ebbc0b","dataId":"data_96c60ac4","seriesField":"x","valueField":"y","label":{"visible":true},"outerRadius":0.8,"innerRadius":0.67,"pie":{"style":{"stroke":"#FFFFFF","lineWidth":2}}}]}},"evals":[],"jsHooks":[]}
 ```

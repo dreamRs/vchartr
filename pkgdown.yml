@@ -2,13 +2,27 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  articles/annotations: annotations.html
+  articles/axes: axes.html
   articles/bar: bar.html
   articles/charts: charts.html
+  articles/colors-legends: colors-legends.html
+  articles/distribution: distribution.html
+  articles/facets: facets.html
+  articles/flows: flows.html
+  articles/hierarchical: hierarchical.html
+  articles/interactions: interactions.html
+  articles/labels-tooltips: labels-tooltips.html
+  articles/large-data: large-data.html
   articles/line: line.html
+  articles/maps: maps.html
+  articles/other-charts: other-charts.html
   articles/pie: pie.html
+  articles/player-select: player-select.html
   articles/scatter: scatter.html
+  articles/specs: specs.html
   vchartr: vchartr.html
-last_built: 2026-12-15T10:53Z
+last_built: 2026-12-15T11:41Z
 urls:
   reference: https://dreamrs.github.io/vchartr/reference
   article: https://dreamrs.github.io/vchartr/articles

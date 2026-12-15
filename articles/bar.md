@@ -1,17 +1,9 @@
-# bar
+# Bar charts
 
 ``` r
 
 library(vchartr)
 library(dplyr)
-#> 
-#> Attaching package: 'dplyr'
-#> The following objects are masked from 'package:stats':
-#> 
-#>     filter, lag
-#> The following objects are masked from 'package:base':
-#> 
-#>     intersect, setdiff, setequal, union
 ```
 
 ## Bar Chart
@@ -240,3 +232,15 @@ electricity_mix %>%
     style = list(shape = list(shapeType = "circle"))
   )
 ```
+
+## See also
+
+- [Colors, legends and
+  themes](https://dreamrs.github.io/vchartr/articles/colors-legends.md)
+  to customize colors.
+- [Titles, labels and
+  tooltips](https://dreamrs.github.io/vchartr/articles/labels-tooltips.md)
+  to display values on bars.
+- [Animation and
+  filters](https://dreamrs.github.io/vchartr/articles/player-select.md)
+  to animate bars over time.

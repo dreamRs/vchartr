@@ -18,12 +18,33 @@
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/vchartr.html">Get started</a></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/bar.html">bar</a></li>
-    <li><a class="dropdown-item" href="../articles/charts.html">charts</a></li>
-    <li><a class="dropdown-item" href="../articles/line.html">line</a></li>
-    <li><a class="dropdown-item" href="../articles/pie.html">pie</a></li>
-    <li><a class="dropdown-item" href="../articles/scatter.html">scatter</a></li>
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-chart-types" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Chart types</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-chart-types"><li><a class="dropdown-item" href="../articles/charts.html">Gallery</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><a class="dropdown-item" href="../articles/bar.html">Bar charts</a></li>
+    <li><a class="dropdown-item" href="../articles/line.html">Line and area charts</a></li>
+    <li><a class="dropdown-item" href="../articles/scatter.html">Scatter plots</a></li>
+    <li><a class="dropdown-item" href="../articles/pie.html">Pie and donut charts</a></li>
+    <li><a class="dropdown-item" href="../articles/distribution.html">Distributions</a></li>
+    <li><a class="dropdown-item" href="../articles/hierarchical.html">Hierarchical data</a></li>
+    <li><a class="dropdown-item" href="../articles/flows.html">Flows and sets</a></li>
+    <li><a class="dropdown-item" href="../articles/other-charts.html">Other charts</a></li>
+    <li><a class="dropdown-item" href="../articles/maps.html">Maps</a></li>
+  </ul></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-customization" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Customization</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-customization"><li><a class="dropdown-item" href="../articles/axes.html">Axes and scales</a></li>
+    <li><a class="dropdown-item" href="../articles/colors-legends.html">Colors, legends and themes</a></li>
+    <li><a class="dropdown-item" href="../articles/labels-tooltips.html">Titles, labels and tooltips</a></li>
+    <li><a class="dropdown-item" href="../articles/annotations.html">Annotations</a></li>
+    <li><a class="dropdown-item" href="../articles/specs.html">Using VChart options</a></li>
+  </ul></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-features" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Features</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-features"><li><a class="dropdown-item" href="../articles/facets.html">Facets</a></li>
+    <li><a class="dropdown-item" href="../articles/player-select.html">Animation and filters</a></li>
+    <li><a class="dropdown-item" href="../articles/interactions.html">Interactions and Shiny</a></li>
+    <li><a class="dropdown-item" href="../articles/large-data.html">Large datasets</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -110,7 +131,7 @@ a <code>data.frame</code>, it will be coerced to with <code>as.data.frame</code>
 <span class="r-in"><span>  <span class="fu"><a href="vchart.html">vchart</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="pipe.html">%&gt;%</a></span> </span></span>
 <span class="r-in"><span>  <span class="fu">v_venn</span><span class="op">(</span><span class="fu"><a href="aes.html">aes</a></span><span class="op">(</span>sets <span class="op">=</span> <span class="va">sets</span>, value <span class="op">=</span> <span class="va">value</span><span class="op">)</span><span class="op">)</span></span></span>
 <div id="htmlwidget-de1db7aa8f4f60ef4e38" style="width:700px;height:432.632880098888px;" class="vchart html-widget"></div>
-<script type="application/json" data-for="htmlwidget-de1db7aa8f4f60ef4e38">{"x":{"specs":{"type":"common","data":[{"id":"data_696d6398","values":[{"sets":["A"],"value":5},{"sets":["B"],"value":10},{"sets":["A","B"],"value":4}]}],"series":[{"type":"venn","id":"serie_d72a24c9","dataId":"data_696d6398","categoryField":"sets","valueField":"value"}]}},"evals":[],"jsHooks":[]}</script><span class="r-in"><span></span></span>
+<script type="application/json" data-for="htmlwidget-de1db7aa8f4f60ef4e38">{"x":{"specs":{"type":"common","data":[{"id":"data_70eb912e","values":[{"sets":["A"],"value":5},{"sets":["B"],"value":10},{"sets":["A","B"],"value":4}]}],"series":[{"type":"venn","id":"serie_dd80f41f","dataId":"data_70eb912e","categoryField":"sets","valueField":"value"}]}},"evals":[],"jsHooks":[]}</script><span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># with more sets </span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  sets <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"A,B"</span>, <span class="st">"A,C"</span>, <span class="st">"B,C"</span>, <span class="st">"A,B,C"</span><span class="op">)</span>,</span></span>
@@ -119,7 +140,7 @@ a <code>data.frame</code>, it will be coerced to with <code>as.data.frame</code>
 <span class="r-in"><span>  <span class="fu"><a href="vchart.html">vchart</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="pipe.html">%&gt;%</a></span> </span></span>
 <span class="r-in"><span>  <span class="fu">v_venn</span><span class="op">(</span><span class="fu"><a href="aes.html">aes</a></span><span class="op">(</span>sets <span class="op">=</span> <span class="va">sets</span>, value <span class="op">=</span> <span class="va">value</span><span class="op">)</span><span class="op">)</span></span></span>
 <div id="htmlwidget-0e99546fe9d3ba5ad72a" style="width:700px;height:432.632880098888px;" class="vchart html-widget"></div>
-<script type="application/json" data-for="htmlwidget-0e99546fe9d3ba5ad72a">{"x":{"specs":{"type":"common","data":[{"id":"data_559e7350","values":[{"sets":["A"],"value":8},{"sets":["B"],"value":10},{"sets":["C"],"value":12},{"sets":["A","B"],"value":4},{"sets":["A","C"],"value":4},{"sets":["B","C"],"value":4},{"sets":["A","B","C"],"value":2}]}],"series":[{"type":"venn","id":"serie_f7d45bed","dataId":"data_559e7350","categoryField":"sets","valueField":"value"}]}},"evals":[],"jsHooks":[]}</script><span class="r-in"><span></span></span>
+<script type="application/json" data-for="htmlwidget-0e99546fe9d3ba5ad72a">{"x":{"specs":{"type":"common","data":[{"id":"data_7a36640d","values":[{"sets":["A"],"value":8},{"sets":["B"],"value":10},{"sets":["C"],"value":12},{"sets":["A","B"],"value":4},{"sets":["A","C"],"value":4},{"sets":["B","C"],"value":4},{"sets":["A","B","C"],"value":2}]}],"series":[{"type":"venn","id":"serie_cbddc560","dataId":"data_7a36640d","categoryField":"sets","valueField":"value"}]}},"evals":[],"jsHooks":[]}</script><span class="r-in"><span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># More complex example</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">20190708</span><span class="op">)</span></span></span>

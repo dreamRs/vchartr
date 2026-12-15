@@ -7,20 +7,19 @@ test_that("v_scale_x_date() date_breaks as number, string or vector", {
   vc <- vchart(dates_df()) %>% v_line(aes(date, value))
 
   axis <- get_axis(v_scale_x_date(vc, date_breaks = 5), "bottom")
-  expect_match(axis$tick$dataFilter, as.character(as.numeric(as.Date("2024-01-01"))))
-  expect_s3_class(axis$grid$style, "JS_EVAL")
+  expect_match(axis$tick$tickMode, as.character(as.numeric(as.Date("2024-01-01"))))
 
   axis <- get_axis(v_scale_x_date(vc, date_breaks = "1 month"), "bottom")
-  expect_match(axis$tick$dataFilter, as.character(as.numeric(as.Date("2024-02-01"))))
+  expect_match(axis$tick$tickMode, as.character(as.numeric(as.Date("2024-02-01"))))
 
   # regression: vector of breaks was ignored
   breaks <- as.Date(c("2024-02-15", "2024-03-15"))
   axis <- get_axis(v_scale_x_date(vc, date_breaks = breaks), "bottom")
-  expect_match(axis$tick$dataFilter, as.character(as.numeric(breaks[1])))
-  expect_match(axis$label$dataFilter, as.character(as.numeric(breaks[2])))
+  expect_match(axis$tick$tickMode, as.character(as.numeric(breaks[1])))
+  expect_match(axis$tick$tickMode, as.character(as.numeric(breaks[2])))
 
   axis <- get_axis(v_scale_x_date(vc, date_breaks = c("2024-02-15", "2024-03-15")), "bottom")
-  expect_match(axis$tick$dataFilter, as.character(as.numeric(breaks[1])))
+  expect_match(axis$tick$tickMode, as.character(as.numeric(breaks[1])))
 })
 
 test_that("v_scale_x_date() min, max, name and labels", {
@@ -60,13 +59,46 @@ test_that("v_scale_x_datetime() breaks and timezone", {
   vc <- vchart(datetime_df()) %>% v_line(aes(time, value))
   br <- as.POSIXct("2024-01-02 12:00", tz = "UTC")
   axis <- get_axis(v_scale_x_datetime(vc, date_breaks = br), "bottom")
-  expect_match(axis$tick$dataFilter, as.character(as.numeric(br)))
+  expect_match(axis$tick$tickMode, as.character(as.numeric(br)))
 
   axis <- get_axis(v_scale_x_datetime(vc, date_breaks = "6 hours"), "bottom")
-  expect_match(axis$tick$dataFilter, as.character(as.numeric(as.POSIXct("2024-01-01 06:00", tz = "UTC"))))
+  expect_match(axis$tick$tickMode, as.character(as.numeric(as.POSIXct("2024-01-01 06:00", tz = "UTC"))))
 
   vc <- v_scale_x_datetime(vc, tz = "Europe/Paris", date_labels = "HH:mm")
   expect_match(get_axis(vc, "bottom")$label$formatMethod, "Europe/Paris")
+})
+
+test_that("date axes use calendar ticks computed in browser by default", {
+  vc <- vchart(dates_df()) %>% v_line(aes(date, value))
+  axis <- get_axis(vc, "bottom")
+  expect_identical(as.character(axis$tick$tickMode), 'vchartr_time_ticks("date", null)')
+  # axis fits data
+  expect_false(axis$nice)
+  expect_true(axis$label$flush)
+
+  dat <- data.frame(
+    time = as.POSIXct("2024-01-01", tz = "Europe/Paris") + 3600 * 0:9,
+    value = 1:10
+  )
+  vc <- vchart(dat) %>% v_line(aes(time, value))
+  axis <- get_axis(vc, "bottom")
+  expect_identical(as.character(axis$tick$tickMode), 'vchartr_time_ticks("datetime", "Europe/Paris")')
+
+  # breaks provided are used as is
+  vc <- v_scale_x_datetime(vc, date_breaks = "2 hours")
+  expect_match(get_axis(vc, "bottom")$tick$tickMode, "^\\(\\) => \\[")
+})
+
+test_that("tooltip values are rounded by default", {
+  vc <- vchart(dates_df()) %>% v_line(aes(date, value))
+  value <- vc$x$specs$tooltip$dimension$content$value
+  expect_match(value, "Math.round(v * 100) / 100", fixed = TRUE)
+  # date scale doesn't override value format
+  vc <- v_scale_x_date(vc, date_labels = "DD/MM")
+  expect_identical(vc$x$specs$tooltip$dimension$content$value, value)
+  # custom format
+  vc <- v_scale_y_continuous(vc, labels_tooltip = ".1%")
+  expect_match(vc$x$specs$tooltip$dimension$content$value, ".1%", fixed = TRUE)
 })
 
 test_that("v_scale_y_date() targets left axis", {

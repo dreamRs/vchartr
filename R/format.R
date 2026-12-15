@@ -27,7 +27,17 @@ format_num_d3 <- function(format, prefix = "", suffix = "", locale = "en-US") {
 }
 
 
-label_format_num <- function(fmt, aesthetic) {
+label_format_num <- function(fmt, aesthetic, round = FALSE) {
+  if (is.null(fmt) && isTRUE(round)) {
+    # default: 2 decimals, or 3 significant digits for values lower than 1
+    fmt <- JS(
+      "v => {",
+      "if (typeof v !== 'number' || !isFinite(v)) return v;",
+      "var a = Math.abs(v);",
+      "return (a >= 1 || a === 0) ? Math.round(v * 100) / 100 : Number(v.toPrecision(3));",
+      "}"
+    )
+  }
   if (is.null(fmt)) {
     fun <- JS(
       "value => {",

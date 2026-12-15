@@ -31,6 +31,7 @@ ui <- page_fluid(
       )
     ),
     vchartOutput(outputId = "mychart", height = "500px"),
+    verbatimTextOutput(outputId = "click"),
     radioButtons(
       inputId = "type",
       label = "Represent as:",
@@ -86,6 +87,11 @@ server <- function(input, output, session) {
         "hydro" = "#2672b0",
         "nuclear" = "#e4a701"
       ))
+  })
+
+  output$click <- renderPrint({
+    # data of the clicked element
+    input$mychart_click
   })
 
 }

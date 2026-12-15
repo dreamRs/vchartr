@@ -1,5 +1,10 @@
 # vchartr (development version)
 
+* Shiny: clicking on a chart element sends its data to `input$<outputId>_click`.
+* Widget re-rendering (e.g. in Shiny) re-uses the same container instead of adding a new one each time, and no longer duplicates `select` menus.
+* Events registered with `v_event()` are no longer duplicated when the chart is re-rendered.
+* Widget is resized with its container.
+
 * `v_smooth()` no longer removes the default mapping of the chart, following layers can use it.
 * `v_scale_x_date()` / `v_scale_x_datetime()` (and `y` variants): `date_breaks` given as a vector of dates are now used.
 * `v_scale_x_datetime()` / `v_scale_y_datetime()`: `min` and `max` are now converted in seconds like the data.

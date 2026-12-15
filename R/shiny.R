@@ -4,6 +4,15 @@
 #' Output and render functions for using [vchart()] within Shiny
 #' applications and interactive Rmd documents.
 #'
+#' @details
+#' In Shiny, clicking on an element of the chart sends the corresponding data to the server
+#'  in `input$<outputId>_click`, a list with:
+#'   * `data`: the data of the clicked element (or a list of data for elements
+#'     spanning several data points, e.g. a line),
+#'   * `serie_id`: the ID of the serie the element belongs to.
+#'
+#' Dates are sent as numbers (days since 1970-01-01 for `Date`, seconds for `POSIXct`).
+#'
 #' @inheritParams htmlwidgets::shinyWidgetOutput
 #' @inheritParams htmlwidgets::shinyRenderWidget
 #'

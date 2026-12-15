@@ -203,11 +203,17 @@ v_specs_colors <- function(vc, ...) {
   args <- list(...)
   if (length(args) == 1 && is.character(args[[1]]) && !is_named(args))
     args <- as.list(args[[1]])
-  vc <- .vchart_specs(
-    vc,
-    "color",
-    args
-  )
+  if (!is_named(args) || !is_named(vc$x$specs$color)) {
+    # a vector of colors replaces previous colors
+    # (modifyList() would keep the previous unnamed list as is)
+    vc$x$specs$color <- dropNulls(args)
+  } else {
+    vc <- .vchart_specs(
+      vc,
+      "color",
+      args
+    )
+  }
   return(vc)
 }
 

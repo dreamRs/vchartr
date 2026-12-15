@@ -68,7 +68,10 @@ v_scale_y_datetime(
 \item A single \code{numeric} value giving the number of breaks.
 \item A string giving the distance between breaks like "2 weeks", or "10 years".
 \item A Date/POSIXct vector giving positions of breaks.
-}}
+}
+
+By default (\code{NULL}), breaks are calendar dates (start of hours, days, weeks, months, years, ...)
+computed in the browser according to the range displayed, so they are updated when zooming.}
 
 \item{date_labels}{The format to be applied on Date/POSIXct in the labels, see \code{\link[=format_date_dayjs]{format_date_dayjs()}}.}
 

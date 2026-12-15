@@ -11,6 +11,9 @@
 #'   * A single `numeric` value giving the number of breaks.
 #'   * A string giving the distance between breaks like "2 weeks", or "10 years".
 #'   * A Date/POSIXct vector giving positions of breaks.
+#'
+#'   By default (`NULL`), breaks are calendar dates (start of hours, days, weeks, months, years, ...)
+#'   computed in the browser according to the range displayed, so they are updated when zooming.
 #' @param date_labels The format to be applied on Date/POSIXct in the labels, see [format_date_dayjs()].
 #' @param date_labels_tooltip The format to be applied on Date/POSIXct in the tooltip, see [format_date_dayjs()].
 #' @param min Minimum value on the axis.
@@ -123,36 +126,24 @@ v_scale_date <- function(vc,
     dates_ticks <- as.numeric(as.Date(date_breaks, origin = "1970-01-01"))
   }
 
-  tick <- if (length(dates_ticks) > 0) {
-    list(
-      visible = TRUE,
-      tickStep = 1,
-      dataFilter = JS(sprintf(
-        "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
-        paste(dates_ticks, collapse = ", ")
-      ))
-    )
-  }
+  # ticks: either breaks provided or "nice" calendar ticks computed in the browser
+  # (recomputed when zooming)
+  tick <- list(
+    visible = TRUE,
+    tickMode = if (length(dates_ticks) > 0) {
+      JS(sprintf("() => [%s]", paste(dates_ticks, collapse = ", ")))
+    } else {
+      JS("vchartr_time_ticks(\"date\", null)")
+    }
+  )
 
   label <- args$label %||% list()
-  if (length(dates_ticks) > 0) {
-    label$dataFilter <- JS(sprintf(
-      "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
-      paste(dates_ticks, collapse = ", ")
-    ))
-  }
   label$formatMethod <- label_format_date(date_labels)
-  if (length(label) < 1)
-    label <- NULL
+  # keep first and last labels inside the axis
+  if (is.null(label$flush))
+    label$flush <- TRUE
 
-  grid <- if (length(dates_ticks) > 0) {
-    list(
-      style = JS(sprintf(
-        "(function() {var values = new Set([%s]); return (value, index, datum) => ({visible: values.has(value)});})()",
-        paste(dates_ticks, collapse = ", ")
-      ))
-    )
-  }
+  grid <- NULL
 
   title <- if (is.character(name) & length(name) == 1) {
     list(
@@ -168,6 +159,7 @@ v_scale_date <- function(vc,
     type = "linear",
     sampling = FALSE,
     zero = FALSE,
+    nice = FALSE,
     min = if (!is.null(min)) as.numeric(as.Date(min, origin = "1970-01-01")),
     max = if (!is.null(max)) as.numeric(as.Date(max, origin = "1970-01-01")),
     tick = merge_args(args$tick, tick),
@@ -184,8 +176,7 @@ v_scale_date <- function(vc,
         value = label_format_date(date_labels_tooltip)
       ),
       content = list(
-        key = tooltip_key_default(),
-        value = JS("datum => datum.y")
+        key = tooltip_key_default()
       )
     )
   )
@@ -314,36 +305,24 @@ v_scale_datetime <- function(vc,
     dates_ticks <- as.numeric(as.POSIXct(date_breaks, origin = "1970-01-01", tz = tz %||% ""))
   }
 
-  tick <- if (length(dates_ticks) > 0) {
-    list(
-      visible = TRUE,
-      tickStep = 1,
-      dataFilter = JS(sprintf(
-        "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
-        paste(dates_ticks, collapse = ", ")
-      ))
-    )
-  }
+  # ticks: either breaks provided or "nice" calendar ticks computed in the browser
+  # (recomputed when zooming)
+  tick <- list(
+    visible = TRUE,
+    tickMode = if (length(dates_ticks) > 0) {
+      JS(sprintf("() => [%s]", paste(dates_ticks, collapse = ", ")))
+    } else {
+      JS(sprintf("vchartr_time_ticks(\"datetime\", %s)", if (is.null(tz)) "null" else js_string(tz)))
+    }
+  )
 
   label <- args$label %||% list()
-  if (length(dates_ticks) > 0) {
-    label$dataFilter <- JS(sprintf(
-      "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
-      paste(dates_ticks, collapse = ", ")
-    ))
-  }
   label$formatMethod <- label_format_datetime(date_labels, tz = tz)
-  if (length(label) < 1)
-    label <- NULL
+  # keep first and last labels inside the axis
+  if (is.null(label$flush))
+    label$flush <- TRUE
 
-  grid <- if (length(dates_ticks) > 0) {
-    list(
-      style = JS(sprintf(
-        "(function() {var values = new Set([%s]); return (value, index, datum) => ({visible: values.has(value)});})()",
-        paste(dates_ticks, collapse = ", ")
-      ))
-    )
-  }
+  grid <- NULL
 
   title <- if (is.character(name) & length(name) == 1) {
     list(
@@ -359,6 +338,7 @@ v_scale_datetime <- function(vc,
     type = "linear",
     sampling = FALSE,
     zero = FALSE,
+    nice = FALSE,
     min = if (!is.null(min)) as.numeric(as.POSIXct(min, origin = "1970-01-01", tz = tz %||% "")),
     max = if (!is.null(max)) as.numeric(as.POSIXct(max, origin = "1970-01-01", tz = tz %||% "")),
     tick = merge_args(args$tick, tick),
@@ -375,8 +355,7 @@ v_scale_datetime <- function(vc,
         value = label_format_datetime(date_labels_tooltip, tz = tz)
       ),
       content = list(
-        key = tooltip_key_default(),
-        value = JS("datum => datum.y")
+        key = tooltip_key_default()
       )
     )
   )
@@ -398,6 +377,8 @@ v_scale_datetime <- function(vc,
 #' @param labels,labels_tooltip The format to be applied on numeric in the labels/tooltip. Either:
 #'   * A single character indicating the D3 format.
 #'   * A `JS` function, such as [format_num_d3()].
+#'
+#'   By default, values in tooltip are rounded to 2 decimals (3 significant digits for values lower than 1).
 #' @param zero Force axis to start at 0.
 #' @param min Minimum value on the axis.
 #' @param max Maximum value on the axis.
@@ -599,13 +580,13 @@ v_scale_continuous <- function(vc,
     dimension = list(
       content = list_(
         key = tooltip_key_default(),
-        value = label_format_num(labels_tooltip, aesthetic)
+        value = label_format_num(labels_tooltip, aesthetic, round = TRUE)
       )
     ),
     mark = list(
       content = list_(
         key = tooltip_key_default(),
-        value = label_format_num(labels_tooltip, aesthetic)
+        value = label_format_num(labels_tooltip, aesthetic, round = TRUE)
       )
     )
   )

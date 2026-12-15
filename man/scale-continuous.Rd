@@ -81,7 +81,9 @@ v_scale_y_log(
 \itemize{
 \item A single character indicating the D3 format.
 \item A \code{JS} function, such as \code{\link[=format_num_d3]{format_num_d3()}}.
-}}
+}
+
+By default, values in tooltip are rounded to 2 decimals (3 significant digits for values lower than 1).}
 
 \item{zero}{Force axis to start at 0.}
 

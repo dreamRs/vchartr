@@ -6,3 +6,166 @@ template:
     base_font: {google: "Poppins"}
     primary: "#112446"
 
+navbar:
+  structure:
+    left: [intro, reference, charts, customization, features, news]
+    right: [search, github]
+  components:
+    charts:
+      text: Chart types
+      menu:
+      - text: Gallery
+        href: articles/charts.html
+      - text: -------
+      - text: Bar charts
+        href: articles/bar.html
+      - text: Line and area charts
+        href: articles/line.html
+      - text: Scatter plots
+        href: articles/scatter.html
+      - text: Pie and donut charts
+        href: articles/pie.html
+      - text: Distributions
+        href: articles/distribution.html
+      - text: Hierarchical data
+        href: articles/hierarchical.html
+      - text: Flows and sets
+        href: articles/flows.html
+      - text: Other charts
+        href: articles/other-charts.html
+      - text: Maps
+        href: articles/maps.html
+    customization:
+      text: Customization
+      menu:
+      - text: Axes and scales
+        href: articles/axes.html
+      - text: Colors, legends and themes
+        href: articles/colors-legends.html
+      - text: Titles, labels and tooltips
+        href: articles/labels-tooltips.html
+      - text: Annotations
+        href: articles/annotations.html
+      - text: Using VChart options
+        href: articles/specs.html
+    features:
+      text: Features
+      menu:
+      - text: Facets
+        href: articles/facets.html
+      - text: Animation and filters
+        href: articles/player-select.html
+      - text: Interactions and Shiny
+        href: articles/interactions.html
+      - text: Large datasets
+        href: articles/large-data.html
+
+articles:
+- title: Chart types
+  contents:
+  - articles/charts
+  - articles/bar
+  - articles/line
+  - articles/scatter
+  - articles/pie
+  - articles/distribution
+  - articles/hierarchical
+  - articles/flows
+  - articles/other-charts
+  - articles/maps
+- title: Customization
+  contents:
+  - articles/axes
+  - articles/colors-legends
+  - articles/labels-tooltips
+  - articles/annotations
+  - articles/specs
+- title: Features
+  contents:
+  - articles/facets
+  - articles/player-select
+  - articles/interactions
+  - articles/large-data
+
+reference:
+- title: Create a chart
+  contents:
+  - vchart
+  - vmap
+  - vchart-shiny
+  - vchartr-package
+- title: Chart types
+  desc: Layers to add to a chart created with `vchart()`.
+  contents:
+  - v_bar
+  - v_line
+  - v_area
+  - v_scatter
+  - v_smooth
+  - v_jitter
+  - v_hist
+  - v_boxplot
+  - v_pie
+  - v_radar
+  - v_heatmap
+  - v_waterfall
+  - v_treemap
+  - v_sunburst
+  - v_circlepacking
+  - v_sankey
+  - v_venn
+  - v_wordcloud
+  - v_gauge
+  - v_progress
+- title: Scales
+  desc: Configure axes, colors and sizes according to data.
+  contents:
+  - scale-continuous
+  - scale-discrete
+  - scale-date
+  - scale-color-manual
+  - scale-gradient
+  - v_scale_size
+- title: Chart options
+  contents:
+  - v_labs
+  - v_specs
+  - v_specs_axes
+  - v_specs_colors
+  - v_specs_legend
+  - v_specs_tooltip
+  - v_specs_crosshair
+  - v_specs_indicator
+  - v_specs_datazoom
+  - v_specs_player
+  - v_specs_custom_mark
+  - v_theme
+- title: Annotations
+  contents:
+  - mark-line
+  - mark-area
+- title: Facets
+  contents:
+  - v_facet_wrap
+- title: Formatting
+  desc: Format numbers and dates in labels and tooltips.
+  contents:
+  - format_num_d3
+  - format-date
+- title: Events
+  contents:
+  - v_event
+- title: Datasets
+  contents:
+  - co2_emissions
+  - co2_world
+  - countries_gdp
+  - eco2mix
+  - eco2mix_long
+  - electricity_mix
+  - energy_sankey
+  - meteo_paris
+  - temperatures
+  - top_cran_downloads
+  - top_generation
+  - world_electricity

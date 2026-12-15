@@ -26,6 +26,8 @@
 
 ## Bug fixes
 
+* `v_boxplot()` displays boxes again: with VChart 2, boxplot series need a discrete x-axis and a `yField`. Outliers are now drawn by VChart (`args_outliers` gives options for outliers points), boxes are dodged when using `color` aesthetic, and tooltip shows readable statistics.
+* Date / datetime axes hide overlapping labels.
 * Widget re-rendering (e.g. in Shiny) re-uses the same container instead of adding a new one each time, and no longer duplicates `select` menus. Events registered with `v_event()` are no longer duplicated. Widget is resized with its container.
 * `v_scale_color_discrete()` / `v_scale_fill_discrete()` / `v_specs_colors()`: colors now replace the default palette set by layers (they were ignored).
 * `v_smooth()` no longer removes the default mapping of the chart, following layers can use it.
@@ -45,6 +47,7 @@
 
 ## Other
 
+* Documentation website: articles reorganized by categories (chart types, customization, features), new articles for distributions, hierarchical data, flows and sets, other charts, maps, axes and scales, colors and legends, labels and tooltips, annotations, VChart options, facets, animation and filters, interactions and Shiny, large datasets.
 * Added unit tests with {testthat}.
 * 'jsonlite' moved from Suggests to Imports.
 * Removed unused import of '@visactor/vchart-theme'.

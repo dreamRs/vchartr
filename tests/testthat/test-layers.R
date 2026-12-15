@@ -433,17 +433,37 @@ test_that("v_gauge() and v_progress()", {
   expect_identical(vc$x$specs$data[[1]]$values$y, "Progress")
 })
 
-test_that("v_boxplot() with outliers", {
+test_that("v_boxplot() creates a boxPlot serie on a band axis", {
   vc <- vchart(mpg) %>% v_boxplot(aes(class, hwy))
-  types <- vapply(vc$x$specs$series, `[[`, character(1), "type")
-  expect_identical(types, c("scatter", "boxPlot"))
-  box <- vc$x$specs$data[[2]]$values
-  expect_identical(nrow(box), length(unique(mpg$class)))
-  # list columns are removed before serialization
-  expect_false(any(vapply(box, is.list, logical(1))))
+  expect_length(vc$x$specs$series, 1)
+  serie <- vc$x$specs$series[[1]]
+  expect_identical(serie$type, "boxPlot")
+  expect_identical(serie$xField, "x")
+  # regression: yField is required by VChart to draw boxes
+  expect_identical(serie$yField, c("ymax", "middle", "lower", "upper", "ymin"))
+  expect_identical(serie$outliersField, "outliers")
+  expect_identical(get_axis(vc, "bottom")$type, "band")
+  box <- vc$x$specs$data[[1]]$values
+  expect_identical(box$x, sort(unique(mpg$class)))
+  expect_type(box$outliers, "list")
+  expect_true(any(lengths(box$outliers) > 0))
+  # list column: sent by rows
+  expect_s3_class(vchartr:::encode_data_frames(box), "data.frame")
 
   vc <- vchart(mpg) %>% v_boxplot(aes(class, hwy), outliers = FALSE)
-  expect_length(vc$x$specs$series, 1)
+  expect_null(vc$x$specs$series[[1]]$outliersField)
+  expect_false("outliers" %in% names(vc$x$specs$data[[1]]$values))
+})
+
+test_that("v_boxplot() with color", {
+  dat <- data.frame(x = rep(c("a", "b"), each = 20), y = rnorm(40), g = c("u", "v", NA, "u"))
+  vc <- vchart(dat) %>% v_boxplot(aes(x, y, color = g), args_outliers = list(style = list(fill = "red")))
+  serie <- vc$x$specs$series[[1]]
+  expect_identical(serie$xField, c("x", "colour"))
+  expect_identical(serie$seriesField, "colour")
+  expect_identical(serie$outlier$style$fill, "red")
+  expect_setequal(unique(vc$x$specs$data[[1]]$values$colour), c("u", "v", "NA"))
+  expect_match(serie$tooltip$mark$content[[1]]$key, "Max")
 })
 
 test_that("several layers can be combined", {
@@ -526,7 +546,7 @@ test_that("discrete labels with quotes are escaped", {
   fun <- get_axis(vc, "bottom")$label$formatMethod
   expect_match(fun, '["A \\"B\\"","Children\'s"]', fixed = TRUE)
   vc <- vchart(dat) %>% v_boxplot(aes(x, y))
-  expect_match(get_axis(vc, "bottom")$label$formatMethod, "Children's", fixed = TRUE)
+  expect_true("Children's" %in% vc$x$specs$data[[1]]$values$x)
 })
 
 

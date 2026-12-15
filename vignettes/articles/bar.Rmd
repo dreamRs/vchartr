@@ -1,8 +1,8 @@
 ---
-title: "bar"
+title: "Bar charts"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{bar}
+  %\VignetteIndexEntry{Bar charts}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -14,7 +14,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-```{r setup}
+```{r setup, message = FALSE}
 library(vchartr)
 library(dplyr)
 ```
@@ -247,4 +247,11 @@ electricity_mix %>%
     style = list(shape = list(shapeType = "circle"))
   )
 ```
+
+
+## See also
+
+* [Colors, legends and themes](colors-legends.html) to customize colors.
+* [Titles, labels and tooltips](labels-tooltips.html) to display values on bars.
+* [Animation and filters](player-select.html) to animate bars over time.
 

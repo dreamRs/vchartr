@@ -1,8 +1,8 @@
 ---
-title: "pie"
+title: "Pie and donut charts"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{pie}
+  %\VignetteIndexEntry{Pie and donut charts}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -14,7 +14,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-```{r setup}
+```{r setup, message = FALSE}
 library(vchartr)
 library(dplyr)
 ```

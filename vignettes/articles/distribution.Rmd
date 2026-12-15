@@ -1,0 +1,152 @@
+---
+title: "Distributions"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(vchartr)
+data("penguins", package = "palmerpenguins")
+data("mpg", package = "ggplot2")
+```
+
+Several functions help to visualize the distribution of a variable: `v_hist()`, `v_boxplot()`, `v_jitter()` and `v_smooth()`. Statistics (bins, quartiles, jittered positions, smoothed values) are computed in R with {ggplot2}, then displayed with VChart.
+
+
+## Histogram
+
+Create an histogram with `v_hist()`, by default 30 bins are used:
+
+```{r hist}
+vchart(penguins) %>%
+  v_hist(aes(flipper_length_mm))
+```
+
+Control the number of bins with `bins` or their width with `binwidth`, and customize bars style:
+
+```{r hist-bins}
+vchart(penguins) %>%
+  v_hist(
+    aes(flipper_length_mm),
+    binwidth = 2,
+    bar = list(
+      style = list(
+        fill = "#5E81AC",
+        stroke = "white",
+        lineWidth = 1
+      )
+    )
+  ) %>%
+  v_labs(x = "Flipper length (mm)", y = "Count")
+```
+
+Use `fill` aesthetic to compare groups, bars can be stacked with `stack = TRUE`:
+
+```{r hist-fill}
+vchart(penguins) %>%
+  v_hist(
+    aes(flipper_length_mm, fill = species),
+    bar = list(style = list(fillOpacity = 0.6))
+  )
+```
+
+```{r hist-stack}
+vchart(penguins) %>%
+  v_hist(aes(flipper_length_mm, fill = species), stack = TRUE)
+```
+
+An histogram is a layer like others, it can be combined with lines or annotations:
+
+```{r hist-combine}
+flipper <- na.omit(penguins$flipper_length_mm)
+dens <- density(flipper)
+
+vchart(penguins) %>%
+  v_hist(
+    aes(flipper_length_mm),
+    yField = "density", # display density instead of count
+    name = "Histogram"
+  ) %>%
+  v_line(
+    aes(x, y),
+    data = data.frame(x = dens$x, y = dens$y),
+    name = "Density"
+  ) %>%
+  v_mark_vline(x = mean(flipper), .label.text = "Mean") %>%
+  v_scale_y_continuous(labels = ".3f")
+```
+
+
+## Boxplot
+
+Create boxplots with `v_boxplot()`, outliers are displayed as points:
+
+```{r boxplot}
+vchart(penguins) %>%
+  v_boxplot(aes(species, flipper_length_mm))
+```
+
+Use `color` aesthetic to display boxplots by group:
+
+```{r boxplot-color}
+vchart(penguins) %>%
+  v_boxplot(aes(species, flipper_length_mm, color = sex))
+```
+
+Hide outliers with `outliers = FALSE`, and customize boxes:
+
+```{r boxplot-style}
+vchart(mpg) %>%
+  v_boxplot(
+    aes(class, hwy),
+    outliers = FALSE,
+    boxPlot = list(
+      style = list(
+        fill = "#A3BE8C",
+        stroke = "#4C566A"
+      )
+    )
+  ) %>%
+  v_labs(x = NULL, y = "Highway miles per gallon")
+```
+
+
+## Jittered points
+
+`v_jitter()` adds a small amount of random variation to the location of each point, useful to show all observations in a discrete category:
+
+```{r jitter}
+vchart(penguins) %>%
+  v_jitter(aes(species, bill_length_mm, color = species))
+```
+
+Control the amount of jittering with `width` and `height`:
+
+```{r jitter-width}
+vchart(mpg) %>%
+  v_jitter(aes(cyl, hwy), width = 0.25)
+```
+
+
+## Smoothed conditional means
+
+`v_smooth()` displays a smoothed line with a confidence interval, using the same methods as `ggplot2::geom_smooth()`:
+
+```{r smooth}
+vchart(mpg, aes(displ, hwy)) %>%
+  v_scatter() %>%
+  v_smooth()
+```
+
+Use a linear model and one line per group:
+
+```{r smooth-lm}
+vchart(penguins, aes(bill_length_mm, bill_depth_mm, color = species)) %>%
+  v_scatter() %>%
+  v_smooth(method = "lm", se = FALSE)
+```

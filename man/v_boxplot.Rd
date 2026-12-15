@@ -30,7 +30,8 @@ a \code{data.frame}, it will be coerced to with \code{as.data.frame}.}
 
 \item{outliers}{Display or not outliers.}
 
-\item{args_outliers}{Arguments passed to \code{\link[=v_scatter]{v_scatter()}}.}
+\item{args_outliers}{Options for outliers points, e.g. \code{list(style = list(fill = "firebrick"))},
+see \href{https://www.visactor.io/vchart/option/boxPlotChart#outlier}{online documentation}.}
 
 \item{data_id, serie_id}{ID for the data/serie, can be used to further customize the chart with \code{\link[=v_specs]{v_specs()}}.}
 }
@@ -39,6 +40,10 @@ A \code{\link[=vchart]{vchart()}} \code{htmlwidget} object.
 }
 \description{
 Create a BoxPlot
+}
+\details{
+Statistics are computed in R with \code{\link[ggplot2:geom_boxplot]{ggplot2::geom_boxplot()}}.
+Boxplots are displayed on a discrete x-axis, use \code{color} aesthetic to compare groups.
 }
 \examples{
 

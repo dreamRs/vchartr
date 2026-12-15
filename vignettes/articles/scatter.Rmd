@@ -1,8 +1,8 @@
 ---
-title: "scatter"
+title: "Scatter plots"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{scatter}
+  %\VignetteIndexEntry{Scatter plots}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -21,6 +21,8 @@ library(palmerpenguins)
 
 
 ## Scatter chart
+
+Create a scatter plot with `v_scatter()`, `color` and `shape` aesthetics can be used to differentiate groups:
 
 ```{r scatter}
 vchart(penguins, height = 600) %>% 
@@ -101,4 +103,63 @@ vchart(penguins, height = 600) %>%
     )
   )
 ```
+
+
+## Continuous color
+
+When `color` aesthetic is a numeric variable, a gradient is used, customize it with `v_scale_colour_gradient()`:
+
+```{r scatter-gradient}
+vchart(penguins) %>%
+  v_scatter(aes(bill_length_mm, bill_depth_mm, color = body_mass_g)) %>%
+  v_scale_colour_gradient(
+    name = "Body mass (g)",
+    low = "#FEE391",
+    high = "#993404"
+  )
+```
+
+
+## Bubble chart
+
+Use `size` aesthetic to map a variable to the size of points, and `v_scale_size()` to control the range of sizes:
+
+```{r bubble}
+subset(co2_emissions, year == 2022) %>%
+  vchart() %>%
+  v_scatter(
+    aes(co2_per_capita, co2_per_gdp, size = co2),
+    point = list(style = list(fillOpacity = 0.7))
+  ) %>%
+  v_scale_size(range = c(10, 60), name = "Total CO₂") %>%
+  v_scale_x_continuous(name = "CO₂ per capita (tonnes)") %>%
+  v_scale_y_continuous(name = "CO₂ per GDP (kg per $)", labels = ".2f")
+```
+
+
+## Points style
+
+Customize points with the `point` argument:
+
+```{r points-style}
+vchart(penguins) %>%
+  v_scatter(
+    aes(flipper_length_mm, body_mass_g),
+    point = list(
+      style = list(
+        size = 6,
+        fill = "#88C0D0",
+        stroke = "#2E3440",
+        lineWidth = 1,
+        symbolType = "diamond"
+      )
+    )
+  )
+```
+
+
+## See also
+
+* [Distributions](distribution.html) for jittered points and smoothed lines.
+* [Large datasets](large-data.html) to display many points.
 

@@ -142,6 +142,11 @@ v_scale_date <- function(vc,
   # keep first and last labels inside the axis
   if (is.null(label$flush))
     label$flush <- TRUE
+  # hide overlapping labels
+  if (is.null(label$autoHide))
+    label$autoHide <- TRUE
+  if (is.null(label$autoHideSeparation))
+    label$autoHideSeparation <- 10
 
   grid <- NULL
 
@@ -321,6 +326,11 @@ v_scale_datetime <- function(vc,
   # keep first and last labels inside the axis
   if (is.null(label$flush))
     label$flush <- TRUE
+  # hide overlapping labels
+  if (is.null(label$autoHide))
+    label$autoHide <- TRUE
+  if (is.null(label$autoHideSeparation))
+    label$autoHideSeparation <- 10
 
   grid <- NULL
 

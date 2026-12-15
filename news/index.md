@@ -177,6 +177,8 @@
 
 ### Other
 
+- Updated @visactor/vchart to 2.2.2
+  (<https://github.com/VisActor/VChart/releases>).
 - New article “Themes and appearance” on how to modify the appearance of
   a chart and create reusable themes, and more examples in
   [`v_theme()`](https://dreamrs.github.io/vchartr/reference/v_theme.md).
@@ -188,7 +190,7 @@
   datasets.
 - Added unit tests with {testthat}.
 - ‘jsonlite’ moved from Suggests to Imports.
-- Removed unused import of ‘@visactor/vchart-theme’.
+- Removed unused dependency ‘@visactor/vchart-theme’.
 
 ## vchartr 0.1.5
 

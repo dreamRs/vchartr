@@ -43,6 +43,14 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="vchartr-development-version">vchartr (development version)<a class="anchor" aria-label="anchor" href="#vchartr-development-version"></a></h2>
 <ul><li>
+<p>Date / datetime axes:</p>
+<ul><li>by default, ticks are calendar dates (start of hours, days, weeks, months, years, …) computed in the browser from the displayed range, so they’re updated when zooming with <code><a href="../reference/v_specs_datazoom.html">v_specs_datazoom()</a></code>. Timezone and daylight saving time are taken into account.</li>
+<li>
+<code>date_breaks</code> are used as exact tick positions (instead of generating a tick candidate for each day/second and filtering them).</li>
+<li>axis range fits data (no more extra space before first and after last value), and first/last labels are kept inside the axis.</li>
+</ul></li>
+<li><p>Tooltip: numeric values are rounded by default (2 decimals, or 3 significant digits for values lower than 1), use <code>labels_tooltip</code> in <code><a href="../reference/scale-continuous.html">v_scale_y_continuous()</a></code> to change it. Date scales no longer override tooltip values format.</p></li>
+<li>
 <p>Performance with large data:</p>
 <ul><li>data only used in R (raw data, mapping) is no longer sent to the browser, and data.frames are sent by columns then converted to rows in JavaScript: JSON is about 5 times smaller for a time series (e.g. 15 MB to 2.9 MB for 100 000 points) and generated 5 times faster.</li>
 <li>

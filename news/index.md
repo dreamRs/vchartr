@@ -2,6 +2,23 @@
 
 ## vchartr (development version)
 
+- Date / datetime axes:
+
+  - by default, ticks are calendar dates (start of hours, days, weeks,
+    months, years, …) computed in the browser from the displayed range,
+    so they’re updated when zooming with
+    [`v_specs_datazoom()`](https://dreamrs.github.io/vchartr/reference/v_specs_datazoom.md).
+    Timezone and daylight saving time are taken into account.
+  - `date_breaks` are used as exact tick positions (instead of
+    generating a tick candidate for each day/second and filtering them).
+  - axis range fits data (no more extra space before first and after
+    last value), and first/last labels are kept inside the axis.
+
+- Tooltip: numeric values are rounded by default (2 decimals, or 3
+  significant digits for values lower than 1), use `labels_tooltip` in
+  [`v_scale_y_continuous()`](https://dreamrs.github.io/vchartr/reference/scale-continuous.md)
+  to change it. Date scales no longer override tooltip values format.
+
 - Performance with large data:
 
   - data only used in R (raw data, mapping) is no longer sent to the

@@ -1,5 +1,7 @@
 # vchartr (development version)
 
+* `v_scale_color_discrete()` / `v_scale_fill_discrete()` / `v_specs_colors()`: colors now replace the default palette set by layers (they were ignored).
+* Added unit tests with {testthat}.
 * Shiny: clicking on a chart element sends its data to `input$<outputId>_click`.
 * Widget re-rendering (e.g. in Shiny) re-uses the same container instead of adding a new one each time, and no longer duplicates `select` menus.
 * Events registered with `v_event()` are no longer duplicated when the chart is re-rendered.

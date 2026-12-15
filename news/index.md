@@ -82,6 +82,12 @@
 
 ### Bug fixes
 
+- [`v_theme()`](https://dreamrs.github.io/vchartr/reference/v_theme.md):
+  `.colorPalette` now applies to charts using `fill` / `color`
+  aesthetics (the default palette set by layers took precedence), and
+  calling
+  [`v_theme()`](https://dreamrs.github.io/vchartr/reference/v_theme.md)
+  several times replaces the palette instead of keeping the first one.
 - [`v_boxplot()`](https://dreamrs.github.io/vchartr/reference/v_boxplot.md)
   displays boxes again: with VChart 2, boxplot series need a discrete
   x-axis and a `yField`. Outliers are now drawn by VChart
@@ -163,6 +169,9 @@
 
 ### Other
 
+- New article “Themes and appearance” on how to modify the appearance of
+  a chart and create reusable themes, and more examples in
+  [`v_theme()`](https://dreamrs.github.io/vchartr/reference/v_theme.md).
 - Documentation website: articles reorganized by categories (chart
   types, customization, features), new articles for distributions,
   hierarchical data, flows and sets, other charts, maps, axes and

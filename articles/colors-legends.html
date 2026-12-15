@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Colors, legends and themes • vchartr</title>
+<title>Colors and legends • vchartr</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/Poppins-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Colors, legends and themes">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Colors and legends">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -51,7 +51,8 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-customization" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Customization</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-customization">
 <li><a class="dropdown-item" href="../articles/axes.html">Axes and scales</a></li>
-    <li><a class="dropdown-item" href="../articles/colors-legends.html">Colors, legends and themes</a></li>
+    <li><a class="dropdown-item" href="../articles/colors-legends.html">Colors and legends</a></li>
+    <li><a class="dropdown-item" href="../articles/themes.html">Themes and appearance</a></li>
     <li><a class="dropdown-item" href="../articles/labels-tooltips.html">Titles, labels and tooltips</a></li>
     <li><a class="dropdown-item" href="../articles/annotations.html">Annotations</a></li>
     <li><a class="dropdown-item" href="../articles/specs.html">Using VChart options</a></li>
@@ -85,7 +86,7 @@
 <script src="colors-legends_files/htmlwidgets-1.6.4/htmlwidgets.js"></script><script src="colors-legends_files/vchart-binding-0.2.0/vchart.js"></script><div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Colors, legends and themes</h1>
+      <h1>Colors and legends</h1>
             
       
 
@@ -216,34 +217,9 @@ item (the default behavior), or highlight it on hover with
 <div class="section level2">
 <h2 id="themes">Themes<a class="anchor" aria-label="anchor" href="#themes"></a>
 </h2>
-<p><code><a href="../reference/v_theme.html">v_theme()</a></code> modifies the default theme of the chart: color
-palette, background, font colors, …</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/vchart.html">vchart</a></span><span class="op">(</span><span class="va">mix</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/v_bar.html">v_bar</a></span><span class="op">(</span><span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span><span class="va">country</span>, <span class="va">generation</span>, fill <span class="op">=</span> <span class="va">source</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/v_theme.html">v_theme</a></span><span class="op">(</span></span>
-<span>    .backgroundColor <span class="op">=</span> <span class="st">"#2E3440"</span>,</span>
-<span>    .primaryFontColor <span class="op">=</span> <span class="st">"#ECEFF4"</span>,</span>
-<span>    .secondaryFontColor <span class="op">=</span> <span class="st">"#D8DEE9"</span>,</span>
-<span>    .axisLabelFontColor <span class="op">=</span> <span class="st">"#D8DEE9"</span>,</span>
-<span>    .axisGridColor <span class="op">=</span> <span class="st">"#4C566A"</span>,</span>
-<span>    .colorPalette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#88C0D0"</span>, <span class="st">"#81A1C1"</span>, <span class="st">"#5E81AC"</span>, <span class="st">"#BF616A"</span>, <span class="st">"#D08770"</span>, <span class="st">"#EBCB8B"</span>, <span class="st">"#A3BE8C"</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div>
-<div class="vchart html-widget html-fill-item" id="htmlwidget-3f27c09be0c60bb52829" style="width:100%;height:400px;"></div>
-<script type="application/json" data-for="htmlwidget-3f27c09be0c60bb52829">{"x":{"specs":{"type":"common","data":[{"id":"data_81566982","values":{"__vchartr_columns__":{"x":["Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea"],"y":[51.72,61.56,29.37,95.73999999999999,137.29,3.41,431.28,19.48,3.7,14.51,8.75,180.49,10.86,20.13,6.87,38.16,76,169.23,17.19,135.35,202.66],"fill":["solar","solar","solar","wind","wind","wind","hydro","hydro","hydro","nuclear","nuclear","nuclear","oil","oil","oil","gas","gas","gas","coal","coal","coal"]}}}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_2f4ad922","dataId":"data_81566982","seriesField":"fill","stack":false,"percent":false,"direction":"vertical","xField":["x","fill"],"yField":"y","name":"generation"}],"color":["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7","#999999"],"legends":[{"visible":true}],"theme":{"colorScheme":{"default":{"palette":{"backgroundColor":"#2E3440","primaryFontColor":"#ECEFF4","secondaryFontColor":"#D8DEE9","axisLabelFontColor":"#D8DEE9","axisGridColor":"#4C566A"},"dataScheme":[{"scheme":["#88C0D0","#81A1C1","#5E81AC","#BF616A","#D08770","#EBCB8B","#A3BE8C"]}]}}}}},"evals":[],"jsHooks":[]}</script><p>Any option of the theme can be modified, see <a href="https://www.visactor.io/vchart/guide/tutorial_docs/Theme/Theme_Config_Rule" class="external-link">VChart
-theme documentation</a>:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/vchart.html">vchart</a></span><span class="op">(</span><span class="va">mix</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/v_bar.html">v_bar</a></span><span class="op">(</span><span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span><span class="va">country</span>, <span class="va">generation</span>, fill <span class="op">=</span> <span class="va">source</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/v_theme.html">v_theme</a></span><span class="op">(</span></span>
-<span>    component <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>      axis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>        grid <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>style <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>stroke <span class="op">=</span> <span class="st">"#BF616A"</span>, lineDash <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
-<span>      <span class="op">)</span></span>
-<span>    <span class="op">)</span></span>
-<span>  <span class="op">)</span></span></code></pre></div>
-<div class="vchart html-widget html-fill-item" id="htmlwidget-416566eb193bf50d04e6" style="width:100%;height:400px;"></div>
-<script type="application/json" data-for="htmlwidget-416566eb193bf50d04e6">{"x":{"specs":{"type":"common","data":[{"id":"data_e6859592","values":{"__vchartr_columns__":{"x":["Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea"],"y":[51.72,61.56,29.37,95.73999999999999,137.29,3.41,431.28,19.48,3.7,14.51,8.75,180.49,10.86,20.13,6.87,38.16,76,169.23,17.19,135.35,202.66],"fill":["solar","solar","solar","wind","wind","wind","hydro","hydro","hydro","nuclear","nuclear","nuclear","oil","oil","oil","gas","gas","gas","coal","coal","coal"]}}}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_25c3e940","dataId":"data_e6859592","seriesField":"fill","stack":false,"percent":false,"direction":"vertical","xField":["x","fill"],"yField":"y","name":"generation"}],"color":["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7","#999999"],"legends":[{"visible":true}],"theme":{"component":{"axis":{"grid":{"style":{"stroke":"#BF616A","lineDash":[2,2]}}}}}}},"evals":[],"jsHooks":[]}</script>
+<p>To modify the appearance of a chart (fonts, backgrounds, axes, …) or
+to set a default color palette, see <a href="themes.html">Themes and
+appearance</a>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

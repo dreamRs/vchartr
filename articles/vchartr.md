@@ -177,9 +177,11 @@ cover:
   charts](https://dreamrs.github.io/vchartr/articles/other-charts.html)
   and [maps](https://dreamrs.github.io/vchartr/articles/maps.html).
 - **Customization**: [axes and
-  scales](https://dreamrs.github.io/vchartr/articles/axes.html),
-  [colors, legends and
-  themes](https://dreamrs.github.io/vchartr/articles/colors-legends.html),
+  scales](https://dreamrs.github.io/vchartr/articles/axes.html), [colors
+  and
+  legends](https://dreamrs.github.io/vchartr/articles/colors-legends.html),
+  [themes and
+  appearance](https://dreamrs.github.io/vchartr/articles/themes.html),
   [titles, labels and
   tooltips](https://dreamrs.github.io/vchartr/articles/labels-tooltips.html),
   [annotations](https://dreamrs.github.io/vchartr/articles/annotations.html)

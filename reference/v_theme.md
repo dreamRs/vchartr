@@ -175,7 +175,11 @@ v_theme(
 
 - ...:
 
-  Other parameters.
+  Other theme options, e.g. `fontFamily`, `token` (font sizes),
+  `background`, `padding`, `component` (axes, legend, tooltip, title,
+  ...) or `markByName` (style of bars, lines, points, ...). See
+  `vignette("themes")` online article and [VChart theme
+  documentation](https://www.visactor.io/vchart/guide/tutorial_docs/Theme/Theme_Config_Rule).
 
 ## Value
 
@@ -210,7 +214,7 @@ chart %>%
     .colorPalette = palette.colors(n = 8, palette = "Okabe-Ito")[-1]
   )
 
-{"x":{"specs":{"type":"common","data":[{"id":"data_a457a156","values":{"__vchartr_columns__":{"x":["Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea"],"y":[51.72,61.56,29.37,95.73999999999999,137.29,3.41,431.28,19.48,3.7,14.51,8.75,180.49,10.86,20.13,6.87,38.16,76,169.23,17.19,135.35,202.66],"fill":["solar","solar","solar","wind","wind","wind","hydro","hydro","hydro","nuclear","nuclear","nuclear","oil","oil","oil","gas","gas","gas","coal","coal","coal"]}}}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_705dd9fb","dataId":"data_a457a156","seriesField":"fill","stack":false,"percent":false,"direction":"vertical","xField":["x","fill"],"yField":"y","name":"generation"}],"color":["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7","#999999"],"legends":[{"visible":true}],"theme":{"colorScheme":{"default":{"dataScheme":[{"scheme":["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7"]}]}}}}},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"common","data":[{"id":"data_a457a156","values":{"__vchartr_columns__":{"x":["Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea"],"y":[51.72,61.56,29.37,95.73999999999999,137.29,3.41,431.28,19.48,3.7,14.51,8.75,180.49,10.86,20.13,6.87,38.16,76,169.23,17.19,135.35,202.66],"fill":["solar","solar","solar","wind","wind","wind","hydro","hydro","hydro","nuclear","nuclear","nuclear","oil","oil","oil","gas","gas","gas","coal","coal","coal"]}}}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_705dd9fb","dataId":"data_a457a156","seriesField":"fill","stack":false,"percent":false,"direction":"vertical","xField":["x","fill"],"yField":"y","name":"generation"}],"legends":[{"visible":true}],"theme":{"colorScheme":{"default":{"dataScheme":[{"scheme":["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7"]}]}}}}},"evals":[],"jsHooks":[]}
 # Axis grid color
 chart %>%
   v_theme(.axisGridColor = "red")
@@ -232,4 +236,57 @@ chart %>%
 
 {"x":{"specs":{"type":"common","data":[{"id":"data_a457a156","values":{"__vchartr_columns__":{"x":["Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea"],"y":[51.72,61.56,29.37,95.73999999999999,137.29,3.41,431.28,19.48,3.7,14.51,8.75,180.49,10.86,20.13,6.87,38.16,76,169.23,17.19,135.35,202.66],"fill":["solar","solar","solar","wind","wind","wind","hydro","hydro","hydro","nuclear","nuclear","nuclear","oil","oil","oil","gas","gas","gas","coal","coal","coal"]}}}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_705dd9fb","dataId":"data_a457a156","seriesField":"fill","stack":false,"percent":false,"direction":"vertical","xField":["x","fill"],"yField":"y","name":"generation"}],"color":["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7","#999999"],"legends":[{"visible":true}],"theme":{"component":{"axis":{"grid":{"style":{"stroke":"red"}}}}}}},"evals":[],"jsHooks":[]}# see https://www.unpkg.com/@visactor/vchart-theme@1.11.6/public/light.json
 # for all possibilities
+
+
+# Change fonts
+chart %>%
+  v_theme(
+    fontFamily = "Georgia, serif",
+    token = list(l5FontSize = 13)
+  )
+
+{"x":{"specs":{"type":"common","data":[{"id":"data_a457a156","values":{"__vchartr_columns__":{"x":["Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea"],"y":[51.72,61.56,29.37,95.73999999999999,137.29,3.41,431.28,19.48,3.7,14.51,8.75,180.49,10.86,20.13,6.87,38.16,76,169.23,17.19,135.35,202.66],"fill":["solar","solar","solar","wind","wind","wind","hydro","hydro","hydro","nuclear","nuclear","nuclear","oil","oil","oil","gas","gas","gas","coal","coal","coal"]}}}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_705dd9fb","dataId":"data_a457a156","seriesField":"fill","stack":false,"percent":false,"direction":"vertical","xField":["x","fill"],"yField":"y","name":"generation"}],"color":["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7","#999999"],"legends":[{"visible":true}],"theme":{"fontFamily":"Georgia, serif","token":{"l5FontSize":13}}}},"evals":[],"jsHooks":[]}
+# Style axes, legend and tooltip
+chart %>%
+  v_theme(
+    component = list(
+      axis = list(
+        domainLine = list(visible = FALSE),
+        grid = list(style = list(lineDash = list(2, 2)))
+      ),
+      discreteLegend = list(
+        orient = "top",
+        item = list(shape = list(style = list(symbolType = "circle")))
+      ),
+      tooltip = list(
+        panel = list(backgroundColor = "#2E3440"),
+        titleLabel = list(fontColor = "#ECEFF4"),
+        keyLabel = list(fontColor = "#D8DEE9"),
+        valueLabel = list(fontColor = "#EBCB8B")
+      )
+    )
+  )
+
+{"x":{"specs":{"type":"common","data":[{"id":"data_a457a156","values":{"__vchartr_columns__":{"x":["Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea"],"y":[51.72,61.56,29.37,95.73999999999999,137.29,3.41,431.28,19.48,3.7,14.51,8.75,180.49,10.86,20.13,6.87,38.16,76,169.23,17.19,135.35,202.66],"fill":["solar","solar","solar","wind","wind","wind","hydro","hydro","hydro","nuclear","nuclear","nuclear","oil","oil","oil","gas","gas","gas","coal","coal","coal"]}}}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_705dd9fb","dataId":"data_a457a156","seriesField":"fill","stack":false,"percent":false,"direction":"vertical","xField":["x","fill"],"yField":"y","name":"generation"}],"color":["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7","#999999"],"legends":[{"visible":true}],"theme":{"component":{"axis":{"domainLine":{"visible":false},"grid":{"style":{"lineDash":[2,2]}}},"discreteLegend":{"orient":"top","item":{"shape":{"style":{"symbolType":"circle"}}}},"tooltip":{"panel":{"backgroundColor":"#2E3440"},"titleLabel":{"fontColor":"#ECEFF4"},"keyLabel":{"fontColor":"#D8DEE9"},"valueLabel":{"fontColor":"#EBCB8B"}}}}}},"evals":[],"jsHooks":[]}
+# Style of bars
+chart %>%
+  v_theme(
+    markByName = list(
+      bar = list(style = list(cornerRadius = 5))
+    )
+  )
+
+{"x":{"specs":{"type":"common","data":[{"id":"data_a457a156","values":{"__vchartr_columns__":{"x":["Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea"],"y":[51.72,61.56,29.37,95.73999999999999,137.29,3.41,431.28,19.48,3.7,14.51,8.75,180.49,10.86,20.13,6.87,38.16,76,169.23,17.19,135.35,202.66],"fill":["solar","solar","solar","wind","wind","wind","hydro","hydro","hydro","nuclear","nuclear","nuclear","oil","oil","oil","gas","gas","gas","coal","coal","coal"]}}}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_705dd9fb","dataId":"data_a457a156","seriesField":"fill","stack":false,"percent":false,"direction":"vertical","xField":["x","fill"],"yField":"y","name":"generation"}],"color":["#E69F00","#56B4E9","#009E73","#F0E442","#0072B2","#D55E00","#CC79A7","#999999"],"legends":[{"visible":true}],"theme":{"markByName":{"bar":{"style":{"cornerRadius":5}}}}}},"evals":[],"jsHooks":[]}
+# Create a reusable theme
+my_theme <- function(vc) {
+  v_theme(
+    vc,
+    .colorPalette = c("#264653", "#2A9D8F", "#8AB17D", "#E9C46A", "#F4A261", "#E76F51", "#9C6644"),
+    .backgroundColor = "#FAF7F0",
+    fontFamily = "Georgia, serif"
+  )
+}
+chart %>% my_theme()
+
+{"x":{"specs":{"type":"common","data":[{"id":"data_a457a156","values":{"__vchartr_columns__":{"x":["Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea","Brazil","Germany","South Korea"],"y":[51.72,61.56,29.37,95.73999999999999,137.29,3.41,431.28,19.48,3.7,14.51,8.75,180.49,10.86,20.13,6.87,38.16,76,169.23,17.19,135.35,202.66],"fill":["solar","solar","solar","wind","wind","wind","hydro","hydro","hydro","nuclear","nuclear","nuclear","oil","oil","oil","gas","gas","gas","coal","coal","coal"]}}}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_705dd9fb","dataId":"data_a457a156","seriesField":"fill","stack":false,"percent":false,"direction":"vertical","xField":["x","fill"],"yField":"y","name":"generation"}],"legends":[{"visible":true}],"theme":{"fontFamily":"Georgia, serif","colorScheme":{"default":{"palette":{"backgroundColor":"#FAF7F0"},"dataScheme":[{"scheme":["#264653","#2A9D8F","#8AB17D","#E9C46A","#F4A261","#E76F51","#9C6644"]}]}}}}},"evals":[],"jsHooks":[]}
 ```

@@ -34,7 +34,8 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-customization" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Customization</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-customization"><li><a class="dropdown-item" href="../articles/axes.html">Axes and scales</a></li>
-    <li><a class="dropdown-item" href="../articles/colors-legends.html">Colors, legends and themes</a></li>
+    <li><a class="dropdown-item" href="../articles/colors-legends.html">Colors and legends</a></li>
+    <li><a class="dropdown-item" href="../articles/themes.html">Themes and appearance</a></li>
     <li><a class="dropdown-item" href="../articles/labels-tooltips.html">Titles, labels and tooltips</a></li>
     <li><a class="dropdown-item" href="../articles/annotations.html">Annotations</a></li>
     <li><a class="dropdown-item" href="../articles/specs.html">Using VChart options</a></li>
@@ -98,6 +99,8 @@
 <div class="section level3">
 <h3 id="bug-fixes-0-2-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-2-0"></a></h3>
 <ul><li>
+<code><a href="../reference/v_theme.html">v_theme()</a></code>: <code>.colorPalette</code> now applies to charts using <code>fill</code> / <code>color</code> aesthetics (the default palette set by layers took precedence), and calling <code><a href="../reference/v_theme.html">v_theme()</a></code> several times replaces the palette instead of keeping the first one.</li>
+<li>
 <code><a href="../reference/v_boxplot.html">v_boxplot()</a></code> displays boxes again: with VChart 2, boxplot series need a discrete x-axis and a <code>yField</code>. Outliers are now drawn by VChart (<code>args_outliers</code> gives options for outliers points), boxes are dodged when using <code>color</code> aesthetic, and tooltip shows readable statistics.</li>
 <li>Date / datetime axes hide overlapping labels.</li>
 <li>Widget re-rendering (e.g. in Shiny) re-uses the same container instead of adding a new one each time, and no longer duplicates <code>select</code> menus. Events registered with <code><a href="../reference/v_event.html">v_event()</a></code> are no longer duplicated. Widget is resized with its container.</li>
@@ -131,7 +134,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="other-0-2-0">Other<a class="anchor" aria-label="anchor" href="#other-0-2-0"></a></h3>
-<ul><li>Documentation website: articles reorganized by categories (chart types, customization, features), new articles for distributions, hierarchical data, flows and sets, other charts, maps, axes and scales, colors and legends, labels and tooltips, annotations, VChart options, facets, animation and filters, interactions and Shiny, large datasets.</li>
+<ul><li>New article “Themes and appearance” on how to modify the appearance of a chart and create reusable themes, and more examples in <code><a href="../reference/v_theme.html">v_theme()</a></code>.</li>
+<li>Documentation website: articles reorganized by categories (chart types, customization, features), new articles for distributions, hierarchical data, flows and sets, other charts, maps, axes and scales, colors and legends, labels and tooltips, annotations, VChart options, facets, animation and filters, interactions and Shiny, large datasets.</li>
 <li>Added unit tests with {testthat}.</li>
 <li>‘jsonlite’ moved from Suggests to Imports.</li>
 <li>Removed unused import of ‘@visactor/vchart-theme’.</li>

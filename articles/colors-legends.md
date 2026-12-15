@@ -1,4 +1,4 @@
-# Colors, legends and themes
+# Colors and legends
 
 ``` r
 
@@ -147,36 +147,6 @@ vchart(mix) %>%
 
 ## Themes
 
-[`v_theme()`](https://dreamrs.github.io/vchartr/reference/v_theme.md)
-modifies the default theme of the chart: color palette, background, font
-colors, …
-
-``` r
-
-vchart(mix) %>%
-  v_bar(aes(country, generation, fill = source)) %>%
-  v_theme(
-    .backgroundColor = "#2E3440",
-    .primaryFontColor = "#ECEFF4",
-    .secondaryFontColor = "#D8DEE9",
-    .axisLabelFontColor = "#D8DEE9",
-    .axisGridColor = "#4C566A",
-    .colorPalette = c("#88C0D0", "#81A1C1", "#5E81AC", "#BF616A", "#D08770", "#EBCB8B", "#A3BE8C")
-  )
-```
-
-Any option of the theme can be modified, see [VChart theme
-documentation](https://www.visactor.io/vchart/guide/tutorial_docs/Theme/Theme_Config_Rule):
-
-``` r
-
-vchart(mix) %>%
-  v_bar(aes(country, generation, fill = source)) %>%
-  v_theme(
-    component = list(
-      axis = list(
-        grid = list(style = list(stroke = "#BF616A", lineDash = list(2, 2)))
-      )
-    )
-  )
-```
+To modify the appearance of a chart (fonts, backgrounds, axes, …) or to
+set a default color palette, see [Themes and
+appearance](https://dreamrs.github.io/vchartr/articles/themes.md).

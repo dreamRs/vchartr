@@ -173,13 +173,46 @@ test_that("v_smooth() keeps default mapping for following layers", {
 
 # v_hist ------------------------------------------------------------------
 
-test_that("v_hist() computes bins", {
+test_that("v_hist() computes bins and adds a bar serie", {
   vc <- vchart(mpg) %>% v_hist(aes(hwy), bins = 10)
-  expect_identical(vc$x$specs$type, "histogram")
-  expect_identical(vc$x$specs$xField, "xmin")
-  expect_identical(vc$x$specs$x2Field, "xmax")
-  expect_identical(nrow(vc$x$specs$data[[1]]$values), 10L)
-  expect_identical(sum(vc$x$specs$data[[1]]$values$count), nrow(mpg) * 1)
+  expect_identical(vc$x$specs$type, "common")
+  serie <- vc$x$specs$series[[1]]
+  expect_identical(serie$type, "bar")
+  expect_identical(serie$xField, "xmin")
+  expect_identical(serie$x2Field, "xmax")
+  expect_identical(serie$yField, "count")
+  expect_identical(serie$tooltip$mark$title$value, "Count")
+  values <- vc$x$specs$data[[1]]$values
+  expect_identical(nrow(values), 10L)
+  expect_identical(sum(values$count), nrow(mpg) * 1)
+  # only needed variables are kept
+  expect_named(values, c("xmin", "xmax", "count", "density", "ncount", "ndensity"))
+  expect_identical(get_axis(vc, "bottom")$type, "linear")
+  expect_identical(get_axis(vc, "left")$type, "linear")
+  expect_identical(vc$x$specs$crosshair$xField$line$type, "rect")
+})
+
+test_that("v_hist() with fill", {
+  vc <- vchart(mpg) %>% v_hist(aes(hwy, fill = drv), stack = TRUE)
+  serie <- vc$x$specs$series[[1]]
+  expect_identical(serie$seriesField, "fill")
+  expect_true(serie$stack)
+  expect_true("fill" %in% names(vc$x$specs$data[[1]]$values))
+  expect_true(vc$x$specs$legends[[1]]$visible)
+})
+
+test_that("v_hist() can be combined with other layers", {
+  dens <- density(mpg$hwy)
+  vc <- vchart(mpg) %>%
+    v_hist(aes(hwy), yField = "density") %>%
+    v_line(aes(x, y), data = data.frame(x = dens$x, y = dens$y)) %>%
+    v_mark_vline(x = mean(mpg$hwy))
+  expect_identical(vc$x$specs$type, "common")
+  types <- vapply(vc$x$specs$series, `[[`, character(1), "type")
+  expect_identical(types, c("bar", "line"))
+  expect_identical(vc$x$specs$series[[1]]$yField, "density")
+  expect_length(vc$x$specs$data, 2)
+  expect_length(vc$x$specs$markLine, 1)
 })
 
 

@@ -46,6 +46,9 @@ A \code{\link[=vchart]{vchart()}} \code{htmlwidget} object.
 \description{
 Create a Gauge Chart
 }
+\details{
+This function creates a dedicated gauge chart, it can't be combined with other layers.
+}
 \examples{
 
 library(vchartr)

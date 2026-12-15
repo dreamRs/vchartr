@@ -41,3 +41,11 @@ vchart(penguins) %>%
     Gentoo = "#b34df2"
   ))
 
+
+# Combine with other layers
+vchart(penguins) %>%
+  v_hist(aes(flipper_length_mm), name = "Flipper length") %>%
+  v_mark_vline(
+    x = mean(penguins$flipper_length_mm, na.rm = TRUE),
+    .label.text = "Mean"
+  )

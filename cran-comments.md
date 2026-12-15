@@ -7,7 +7,7 @@
 
 0 errors | 0 warnings | 0 note
 
-Updated JavaScript dependencies.
+This release fixes several bugs, improves performance with large data and adds unit tests.
 Thanks,
 
 Victor

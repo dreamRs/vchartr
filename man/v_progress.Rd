@@ -34,6 +34,9 @@ A \code{\link[=vchart]{vchart()}} \code{htmlwidget} object.
 \description{
 Create a Progress Chart
 }
+\details{
+This function creates a dedicated progress chart, it can't be combined with other layers.
+}
 \examples{
 
 library(vchartr)

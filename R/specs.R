@@ -117,6 +117,13 @@ v_specs <- function(vc, ..., serie_id = NULL, drop_nulls = FALSE) {
 #'     subtitle = "A subtitle to be placed under the title"
 #'   )
 v_labs <- function(vc, title = NULL, subtitle = NULL, x = NULL, y = NULL) {
+  if (identical(vc$x$specs$layout$type, "grid") && is.null(vc$x$specs$title) &&
+      (!is.null(title) || !is.null(subtitle))) {
+    warning(
+      "v_labs(): title can't be placed in a faceted chart, use v_labs() before v_facet_wrap().",
+      call. = FALSE
+    )
+  }
   vc <- .vchart_specs(
     vc,
     "title",
@@ -310,14 +317,13 @@ v_specs_axes <- function(vc,
   if (isTRUE(remove)) {
     if (length(index) > 0)
       vc$x$specs$axes[index] <- NULL
+  } else if (length(index) < 1) {
+    vc$x$specs$axes[[length(vc$x$specs$axes) + 1]] <- dropNulls(list(orient = position, ...))
   } else {
-    if (length(index) < 1)
-      index <- length(vc$x$specs$axes) + 1
-    if (index > length(vc$x$specs$axes)) {
-      vc$x$specs$axes[[index]] <- dropNulls(list(orient = position, ...))
-    } else {
-      vc$x$specs$axes[[index]] <- modifyList(
-        x = vc$x$specs$axes[[index]],
+    # several axes can have the same position (e.g. with facets)
+    for (i in index) {
+      vc$x$specs$axes[[i]] <- modifyList(
+        x = vc$x$specs$axes[[i]],
         val = dropNulls(list(orient = position, ...)),
         keep.null = TRUE
       )
@@ -463,7 +469,7 @@ v_specs_datazoom <- function(vc,
                              ...,
                              brush = TRUE) {
   stopifnot(
-    "'vc' must be a chart constructed with vline()" = inherits(vc, "vchart")
+    "'vc' must be a chart constructed with vchart()" = inherits(vc, "vchart")
   )
   vc <- v_specs(
     vc = vc,

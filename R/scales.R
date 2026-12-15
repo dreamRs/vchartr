@@ -280,6 +280,12 @@ v_scale_datetime <- function(vc,
     "left" = "y"
   )
 
+  # use timezone of the data if none provided
+  if (is.null(tz))
+    tz <- vc$x$tz
+  if (!is.null(tz) && identical(aesthetic, "x"))
+    vc$x$tz <- tz
+
   x <- get_aes_data(extract_data(vc), aesthetic)
 
   if (is.null(date_labels))

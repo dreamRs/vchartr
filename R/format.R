@@ -18,12 +18,11 @@
 format_num_d3 <- function(format, prefix = "", suffix = "", locale = "en-US") {
   check_locale_d3(locale)
   path <- system.file(file.path("d3-format-locale", paste0(locale, ".json")), package = "vchartr")
-  if (path != "") {
-    locale <- paste(readLines(con = path, encoding = "UTF-8"), collapse = "")
-  }
+  locale <- paste(readLines(con = path, encoding = "UTF-8", warn = FALSE), collapse = "")
+  # locale and formatter are created once, not each time the function is called
   JS(sprintf(
-    "function(value) {var locale = d3_format_locale(JSON.parse('%s')); return '%s' + locale.format('%s')(value) + '%s';}",
-    locale, prefix, format, suffix
+    "(function() {var fmt = d3_format_locale(%s).format(%s); return function(value) {return %s + fmt(value) + %s;};})()",
+    locale, js_string(format), js_string(prefix), js_string(suffix)
   ))
 }
 
@@ -32,13 +31,13 @@ label_format_num <- function(fmt, aesthetic) {
   if (is.null(fmt)) {
     fun <- JS(
       "value => {",
-      # "console.log(value);",
+      "if (value === null || typeof value !== 'object') return value;",
       sprintf(
         "if (value.hasOwnProperty('%1$s')) return value.%1$s;",
         aesthetic
       ),
       sprintf(
-        "if (value.hasOwnProperty('%1$smin') & value.hasOwnProperty('%1$smax')) return value.%1$smin + ' - ' + value.%1$smax;",
+        "if (value.hasOwnProperty('%1$smin') && value.hasOwnProperty('%1$smax')) return value.%1$smin + ' - ' + value.%1$smax;",
         aesthetic
       ),
       "return value;",
@@ -52,19 +51,21 @@ label_format_num <- function(fmt, aesthetic) {
   if (!inherits(fmt, "JS_EVAL"))
     fmt <- format_num_d3(fmt)
   JS(
-    "function(value) {",
+    "(function() {",
     sprintf("const fun = %s;", fmt),
-    # sprintf("var num = value.hasOwnProperty('%1$s') ? value.%1$s : value;", aesthetic),
+    "return function(value) {",
+    "if (value === null || typeof value !== 'object') return fun(value);",
     sprintf(
       "if (value.hasOwnProperty('%1$s')) return fun(value.%1$s);",
       aesthetic
     ),
     sprintf(
-      "if (value.hasOwnProperty('%1$smin') & value.hasOwnProperty('%1$smax')) return fun(value.%1$smin) + ' - ' + fun(value.%1$smax);",
+      "if (value.hasOwnProperty('%1$smin') && value.hasOwnProperty('%1$smax')) return fun(value.%1$smin) + ' - ' + fun(value.%1$smax);",
       aesthetic
     ),
     "return fun(value);",
-    "}"
+    "};",
+    "})()"
   )
 }
 
@@ -100,8 +101,8 @@ check_locale_d3 <- function(x, path = "d3-format-locale") {
 #' @example examples/format-dates.R
 format_date_dayjs <- function(format, prefix = "", suffix = "", locale = "en") {
   JS(sprintf(
-    "function(value) {return '%s' + dayjs(value).locale('%s').format('%s') + '%s';}",
-    prefix, locale, format, suffix
+    "function(value) {return %s + dayjs(value).locale(%s).format(%s) + %s;}",
+    js_string(prefix), js_string(locale), js_string(format), js_string(suffix)
   ))
 }
 
@@ -112,8 +113,8 @@ format_datetime_dayjs <- function(format, prefix = "", suffix = "", locale = "en
   if (is.null(tz))
     return(format_date_dayjs(format, prefix, suffix, locale))
   JS(sprintf(
-    "function(value) {return '%s' + dayjs(value).tz('%s').locale('%s').format('%s') + '%s';}",
-    prefix, tz, locale, format, suffix
+    "function(value) {return %s + dayjs(value).tz(%s).locale(%s).format(%s) + %s;}",
+    js_string(prefix), js_string(tz), js_string(locale), js_string(format), js_string(suffix)
   ))
 }
 
@@ -127,15 +128,17 @@ label_format_date <- function(format) {
   if (!inherits(format, "JS_EVAL"))
     format <- format_date_dayjs(format)
   JS(
-    "function(value) {",
-    "var num = value.hasOwnProperty('x') ? value.x : value;",
+    "(function() {",
+    sprintf("const fun = %s;", format),
+    "return function(value) {",
+    "var num = (value !== null && typeof value === 'object' && value.hasOwnProperty('x')) ? value.x : value;",
     "var utc = new Date(num * 3600 * 24 * 1000);",
     "var date = new Date(0);",
     "date.setFullYear(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate());",
     "date.setHours(0, 0, 0, 0);",
-    sprintf("const fun = %s;", format),
     "return fun(date);",
-    "}"
+    "};",
+    "})()"
   )
 }
 
@@ -149,12 +152,14 @@ label_format_datetime <- function(format, tz = NULL) {
   if (!inherits(format, "JS_EVAL"))
     format <- format_datetime_dayjs(format, tz = tz)
   JS(
-    "function(value) {",
-    "var num = value.hasOwnProperty('x') ? value.x : value;",
-    "var date = new Date(num * 1000);",
+    "(function() {",
     sprintf("const fun = %s;", format),
+    "return function(value) {",
+    "var num = (value !== null && typeof value === 'object' && value.hasOwnProperty('x')) ? value.x : value;",
+    "var date = new Date(num * 1000);",
     "return fun(date);",
-    "}"
+    "};",
+    "})()"
   )
 }
 

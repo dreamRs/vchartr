@@ -14,6 +14,7 @@ RoxygenNote: 7.3.3
 Imports: 
     ggplot2,
     htmlwidgets,
+    jsonlite,
     magrittr,
     rlang,
     scales
@@ -21,7 +22,6 @@ Suggests:
     bslib,
     knitr,
     geojsonio,
-    jsonlite,
     palmerpenguins,
     rmarkdown,
     sf,

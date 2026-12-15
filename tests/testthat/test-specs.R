@@ -136,3 +136,17 @@ test_that("v_theme()", {
   expect_identical(theme$colorScheme$default$palette$backgroundColor, "#000")
   expect_identical(theme$colorScheme$default$palette$primaryFontColor, "#FFF")
 })
+
+test_that("v_specs_datazoom() checks input", {
+  expect_error(v_specs_datazoom(list()), "vchart()", fixed = TRUE)
+})
+
+test_that("v_specs_axes() modifies all axes with same position", {
+  vc <- vchart(ggplot2::mpg) %>%
+    v_scatter(aes(displ, hwy)) %>%
+    v_facet_wrap(vars(drv)) %>%
+    v_labs(x = "Displ")
+  axes_x <- Filter(function(x) identical(x$orient, "bottom"), vc$x$specs$axes)
+  expect_length(axes_x, 3)
+  expect_true(all(vapply(axes_x, function(x) identical(x$title$text, "Displ"), logical(1))))
+})

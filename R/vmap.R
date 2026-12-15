@@ -51,21 +51,21 @@ vmap <- function(data,
           "#1F9E89", "#35B779", "#6DCD59", "#B4DE2C", "#FDE725"
         )
       )
-      specs$legends <- list(
+      specs$legends <- list(list(
         visible = TRUE,
         type = "color",
         field = "fill"
-      )
+      ))
     } else if (is.character(mapdata$fill)) {
       specs$color <- list(
         type = "ordinal"
       )
-      specs$legends <- list(
+      specs$legends <- list(list(
         visible = TRUE,
         type = "discrete",
         field = "fill",
         scaleName = "color"
-      )
+      ))
     }
   }
   if (!is.null(projection))

@@ -1,5 +1,17 @@
 # vchartr (development version)
 
+* `v_sankey()`: serie name is now set, data can be a list with `nodes` and `links`, and options previously set on the chart (e.g. title) are kept.
+* `v_venn()`: data is correctly added when the chart already has data, and a clear error is raised if mapping is invalid.
+* `v_heatmap()` / `vmap()`: legend is added to existing legends instead of being merged into them.
+* `player` aesthetic is now supported in `v_line()`, `v_area()`, `v_radar()`, `v_heatmap()` and `v_waterfall()`, and `select` in `v_area()`, `v_scatter()`, `v_pie()`, `v_radar()`, `v_heatmap()` and `v_waterfall()`. Only the first frame/value is used as initial data.
+* `player` aesthetic in `v_treemap()`, `v_sunburst()` and `v_circlepacking()` now works.
+* Strings embedded in JavaScript code (labels of `v_jitter()` / `v_boxplot()`, `prefix`, `suffix`, formats, locale and timezone in `format_*()` functions) are escaped: quotes no longer break the chart.
+* `format_num_d3()` and labels formatters create the locale and formatter once instead of at each call, and handle `null` values.
+* Timezone of `POSIXct` data is used by default to format labels with `v_line()` / `v_area()` and `v_scale_x_datetime()`.
+* `v_facet_wrap()`: chart title is placed above facets, grid layout is computed correctly when axes are hidden, and an explicit error is raised for layers using their own data (e.g. `v_smooth()`, `v_hist()`) instead of misplacing data.
+* `v_specs_axes()` (and so `v_labs()` and scales functions) modify all axes with the same position, e.g. after `v_facet_wrap()`.
+* `v_labs()` warns if a title is added after `v_facet_wrap()`.
+* 'jsonlite' moved from Suggests to Imports.
 * `v_scale_color_discrete()` / `v_scale_fill_discrete()` / `v_specs_colors()`: colors now replace the default palette set by layers (they were ignored).
 * Added unit tests with {testthat}.
 * Shiny: clicking on a chart element sends its data to `input$<outputId>_click`.

@@ -42,7 +42,15 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="vchartr-development-version">vchartr (development version)<a class="anchor" aria-label="anchor" href="#vchartr-development-version"></a></h2>
-<ul><li><p><code><a href="../reference/v_sankey.html">v_sankey()</a></code>: serie name is now set, data can be a list with <code>nodes</code> and <code>links</code>, and options previously set on the chart (e.g. title) are kept.</p></li>
+<ul><li>
+<p>Performance with large data:</p>
+<ul><li>data only used in R (raw data, mapping) is no longer sent to the browser, and data.frames are sent by columns then converted to rows in JavaScript: JSON is about 5 times smaller for a time series (e.g. 15 MB to 2.9 MB for 100 000 points) and generated 5 times faster.</li>
+<li>
+<code><a href="../reference/v_line.html">v_line()</a></code> / <code><a href="../reference/v_area.html">v_area()</a></code> use LTTB sampling (<code>sampling = "lttb"</code>) when data has more than 10 000 rows (configurable with <code>options(vchartr.sampling.threshold = ...)</code>, disable with <code>sampling = NULL</code>).</li>
+<li>Breaks filters in scales use a <code>Set</code> created once instead of searching in an array at each call.</li>
+</ul></li>
+<li><p>Removed unused import of ‘@visactor/vchart-theme’.</p></li>
+<li><p><code><a href="../reference/v_sankey.html">v_sankey()</a></code>: serie name is now set, data can be a list with <code>nodes</code> and <code>links</code>, and options previously set on the chart (e.g. title) are kept.</p></li>
 <li><p><code><a href="../reference/v_venn.html">v_venn()</a></code>: data is correctly added when the chart already has data, and a clear error is raised if mapping is invalid.</p></li>
 <li><p><code><a href="../reference/v_heatmap.html">v_heatmap()</a></code> / <code><a href="../reference/vmap.html">vmap()</a></code>: legend is added to existing legends instead of being merged into them.</p></li>
 <li><p><code>player</code> aesthetic is now supported in <code><a href="../reference/v_line.html">v_line()</a></code>, <code><a href="../reference/v_area.html">v_area()</a></code>, <code><a href="../reference/v_radar.html">v_radar()</a></code>, <code><a href="../reference/v_heatmap.html">v_heatmap()</a></code> and <code><a href="../reference/v_waterfall.html">v_waterfall()</a></code>, and <code>select</code> in <code><a href="../reference/v_area.html">v_area()</a></code>, <code><a href="../reference/v_scatter.html">v_scatter()</a></code>, <code><a href="../reference/v_pie.html">v_pie()</a></code>, <code><a href="../reference/v_radar.html">v_radar()</a></code>, <code><a href="../reference/v_heatmap.html">v_heatmap()</a></code> and <code><a href="../reference/v_waterfall.html">v_waterfall()</a></code>. Only the first frame/value is used as initial data.</p></li>

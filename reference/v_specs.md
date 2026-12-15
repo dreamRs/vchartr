@@ -54,5 +54,5 @@ vchart(table(Class = mpg$class)) %>%
     color = list("firebrick")
   )
 
-{"x":{"specs":{"type":"common","data":[{"id":"data_760d335c","values":[{"x":"2seater","y":5},{"x":"compact","y":47},{"x":"midsize","y":41},{"x":"minivan","y":11},{"x":"pickup","y":33},{"x":"subcompact","y":35},{"x":"suv","y":62}]}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_5b13cfdc","dataId":"data_760d335c","stack":false,"percent":false,"direction":"vertical","xField":"x","yField":"y","name":"Freq"}],"label":{"visible":true},"color":["firebrick"]},"data":[5,47,41,11,33,35,62],"mapping":null,"type":"bar"},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"common","data":[{"id":"data_760d335c","values":{"__vchartr_columns__":{"x":["2seater","compact","midsize","minivan","pickup","subcompact","suv"],"y":[5,47,41,11,33,35,62]}}}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_5b13cfdc","dataId":"data_760d335c","stack":false,"percent":false,"direction":"vertical","xField":"x","yField":"y","name":"Freq"}],"label":{"visible":true},"color":["firebrick"]}},"evals":[],"jsHooks":[]}
 ```

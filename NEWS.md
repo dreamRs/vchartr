@@ -49,11 +49,12 @@
 
 ## Other
 
+* Updated @visactor/vchart to 2.2.2 (https://github.com/VisActor/VChart/releases).
 * New article "Themes and appearance" on how to modify the appearance of a chart and create reusable themes, and more examples in `v_theme()`.
 * Documentation website: articles reorganized by categories (chart types, customization, features), new articles for distributions, hierarchical data, flows and sets, other charts, maps, axes and scales, colors and legends, labels and tooltips, annotations, VChart options, facets, animation and filters, interactions and Shiny, large datasets.
 * Added unit tests with {testthat}.
 * 'jsonlite' moved from Suggests to Imports.
-* Removed unused import of '@visactor/vchart-theme'.
+* Removed unused dependency '@visactor/vchart-theme'.
 
 
 # vchartr 0.1.5

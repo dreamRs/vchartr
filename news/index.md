@@ -2,6 +2,16 @@
 
 ## vchartr (development version)
 
+- [`v_scale_color_discrete()`](https://dreamrs.github.io/vchartr/reference/scale-color-manual.md)
+  /
+  [`v_scale_fill_discrete()`](https://dreamrs.github.io/vchartr/reference/scale-color-manual.md)
+  /
+  [`v_specs_colors()`](https://dreamrs.github.io/vchartr/reference/v_specs_colors.md):
+  colors now replace the default palette set by layers (they were
+  ignored).
+
+- Added unit tests with {testthat}.
+
 - Shiny: clicking on a chart element sends its data to
   `input$<outputId>_click`.
 

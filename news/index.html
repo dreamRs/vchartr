@@ -42,7 +42,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="vchartr-development-version">vchartr (development version)<a class="anchor" aria-label="anchor" href="#vchartr-development-version"></a></h2>
-<ul><li><p>Shiny: clicking on a chart element sends its data to <code>input$&lt;outputId&gt;_click</code>.</p></li>
+<ul><li><p><code><a href="../reference/scale-color-manual.html">v_scale_color_discrete()</a></code> / <code><a href="../reference/scale-color-manual.html">v_scale_fill_discrete()</a></code> / <code><a href="../reference/v_specs_colors.html">v_specs_colors()</a></code>: colors now replace the default palette set by layers (they were ignored).</p></li>
+<li><p>Added unit tests with {testthat}.</p></li>
+<li><p>Shiny: clicking on a chart element sends its data to <code>input$&lt;outputId&gt;_click</code>.</p></li>
 <li><p>Widget re-rendering (e.g. in Shiny) re-uses the same container instead of adding a new one each time, and no longer duplicates <code>select</code> menus.</p></li>
 <li><p>Events registered with <code><a href="../reference/v_event.html">v_event()</a></code> are no longer duplicated when the chart is re-rendered.</p></li>
 <li><p>Widget is resized with its container.</p></li>

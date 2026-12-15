@@ -4,6 +4,14 @@
 
 ### New features
 
+- Global theme: use `options(vchartr.theme = ...)` to apply a theme to
+  all charts, either a function applying a theme (e.g. calling
+  [`v_theme()`](https://dreamrs.github.io/vchartr/reference/v_theme.md))
+  or a list of arguments for
+  [`v_theme()`](https://dreamrs.github.io/vchartr/reference/v_theme.md).
+  Options set with
+  [`v_theme()`](https://dreamrs.github.io/vchartr/reference/v_theme.md)
+  on a chart take precedence.
 - Shiny: clicking on a chart element sends its data to
   `input$<outputId>_click`.
 - [`v_hist()`](https://dreamrs.github.io/vchartr/reference/v_hist.md)

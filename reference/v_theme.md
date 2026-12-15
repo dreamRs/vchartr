@@ -186,6 +186,27 @@ v_theme(
 A [`vchart()`](https://dreamrs.github.io/vchartr/reference/vchart.md)
 `htmlwidget` object.
 
+## Global theme
+
+To apply a theme to all charts (for example in a report or a Shiny
+application), use option `vchartr.theme`, either with a function
+applying a theme to a chart, or with a list of arguments for
+`v_theme()`:
+
+    my_theme <- function(vc) {
+      v_theme(vc, .backgroundColor = "#FAF7F0", fontFamily = "Georgia, serif")
+    }
+    options(vchartr.theme = my_theme)
+
+    # or
+    options(vchartr.theme = list(.backgroundColor = "#FAF7F0", fontFamily = "Georgia, serif"))
+
+The global theme is applied when the chart is rendered. Options set with
+`v_theme()` on a chart take precedence over the global theme. Only the
+theme is used from the function, other options it may set on the chart
+are ignored. Use `options(vchartr.theme = NULL)` to remove the global
+theme.
+
 ## Examples
 
 ``` r

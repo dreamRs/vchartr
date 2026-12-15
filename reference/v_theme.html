@@ -249,6 +249,25 @@ See <code>vignette("themes")</code> online article and
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <code><a href="vchart.html">vchart()</a></code> <code>htmlwidget</code> object.</p>
     </div>
+    <div class="section level2">
+    <h2 id="global-theme">Global theme<a class="anchor" aria-label="anchor" href="#global-theme"></a></h2>
+
+
+<p>To apply a theme to all charts (for example in a report or a Shiny application),
+use option <code>vchartr.theme</code>, either with a function applying a theme to a chart,
+or with a list of arguments for <code>v_theme()</code>:</p>
+<p></p><div class="sourceCode r"><pre><code><span><span class="va">my_theme</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">vc</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="../reference/v_theme.html">v_theme</a></span><span class="op">(</span><span class="va">vc</span>, .backgroundColor <span class="op">=</span> <span class="st">"#FAF7F0"</span>, fontFamily <span class="op">=</span> <span class="st">"Georgia, serif"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>vchartr.theme <span class="op">=</span> <span class="va">my_theme</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># or</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>vchartr.theme <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>.backgroundColor <span class="op">=</span> <span class="st">"#FAF7F0"</span>, fontFamily <span class="op">=</span> <span class="st">"Georgia, serif"</span><span class="op">)</span><span class="op">)</span></span></code></pre><p></p></div>
+<p>The global theme is applied when the chart is rendered.
+Options set with <code>v_theme()</code> on a chart take precedence over the global theme.
+Only the theme is used from the function, other options it may set on the chart are ignored.
+Use <code>options(vchartr.theme = NULL)</code> to remove the global theme.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>

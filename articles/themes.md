@@ -331,3 +331,56 @@ chart %>%
   theme_dark() %>%
   v_theme(.colorPalette = c("#BF616A", "#D08770", "#EBCB8B", "#A3BE8C", "#B48EAD", "#88C0D0", "#5E81AC"))
 ```
+
+## Global theme
+
+To apply a theme to all charts, for example in a report, a Quarto
+document or a Shiny application, set it with option `vchartr.theme`. The
+option accepts a theme function like the ones above, or a list of
+arguments for
+[`v_theme()`](https://dreamrs.github.io/vchartr/reference/v_theme.md):
+
+``` r
+
+options(vchartr.theme = theme_minimal)
+```
+
+All charts now use this theme, without calling
+[`theme_minimal()`](https://ggplot2.tidyverse.org/reference/ggtheme.html):
+
+``` r
+
+vchart(top_generation) %>%
+  v_bar(aes(country, electricity_generation)) %>%
+  v_labs(title = "Top electricity-generating countries")
+```
+
+``` r
+
+vchart(eco2mix_long) %>%
+  v_area(aes(date, production, fill = source), stack = TRUE) %>%
+  v_labs(title = "Electricity generation in France")
+```
+
+Options set with
+[`v_theme()`](https://dreamrs.github.io/vchartr/reference/v_theme.md) on
+a chart take precedence over the global theme:
+
+``` r
+
+vchart(top_generation) %>%
+  v_bar(aes(country, electricity_generation)) %>%
+  v_theme(.backgroundColor = "#FAF7F0")
+```
+
+The global theme is applied when a chart is rendered, only the theme is
+used: other options that the function may set on a chart are ignored.
+Remove the global theme with:
+
+``` r
+
+options(vchartr.theme = NULL)
+```
+
+In a Shiny application, set the option at the top of `app.R` (or in
+`global.R`) to apply the theme to all charts of the application.

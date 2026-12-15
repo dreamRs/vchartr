@@ -1,0 +1,106 @@
+---
+title: "Facets"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(vchartr)
+data("mpg", package = "ggplot2")
+```
+
+`v_facet_wrap()` splits a chart into a matrix of panels, one for each value of one or more variables, like `ggplot2::facet_wrap()`.
+
+
+## Basic usage
+
+Use `vars()` to supply faceting variables:
+
+```{r facet}
+vchart(mpg, height = 600) %>%
+  v_scatter(aes(displ, hwy)) %>%
+  v_facet_wrap(vars(class))
+```
+
+
+## Rows and columns
+
+Control the number of rows and columns with `nrow` and `ncol`:
+
+```{r facet-ncol}
+vchart(mpg) %>%
+  v_scatter(aes(displ, hwy)) %>%
+  v_facet_wrap(vars(drv), ncol = 3)
+```
+
+
+## Several variables and labels
+
+Facet by multiple variables, and control how labels are printed with `labeller`:
+
+```{r facet-labeller}
+vchart(mpg, height = 600) %>%
+  v_scatter(aes(displ, hwy)) %>%
+  v_facet_wrap(vars(cyl, drv), labeller = ggplot2::label_both)
+```
+
+Change the order of the panels by changing the levels of the underlying factor:
+
+```{r facet-order}
+mpg$class2 <- reorder(mpg$class, mpg$displ)
+vchart(mpg) %>%
+  v_scatter(aes(displ, hwy)) %>%
+  v_facet_wrap(vars(class2), ncol = 4)
+```
+
+
+## Scales
+
+By default, the same scales are used for all panels. Allow scales to vary across panels with `scales`:
+
+```{r facet-free}
+vchart(mpg, height = 600) %>%
+  v_scatter(aes(displ, hwy)) %>%
+  v_facet_wrap(vars(class), scales = "free")
+```
+
+
+## Other charts
+
+Facets work with other chart types, for example lines and bars:
+
+```{r facet-line}
+subset(co2_emissions, country %in% c("China", "India", "United States", "Germany")) %>%
+  vchart() %>%
+  v_line(aes(year, co2_per_capita)) %>%
+  v_facet_wrap(vars(country), ncol = 2, scales = "free_y")
+```
+
+```{r facet-bar}
+vchart(electricity_mix) %>%
+  v_bar(aes(source, generation)) %>%
+  v_facet_wrap(vars(country), ncol = 5)
+```
+
+
+## Title
+
+Add a title with `v_labs()` before `v_facet_wrap()` so that it's placed above the panels:
+
+```{r facet-title}
+vchart(mpg) %>%
+  v_scatter(aes(displ, hwy)) %>%
+  v_labs(title = "Highway miles per gallon by engine displacement") %>%
+  v_facet_wrap(vars(drv), ncol = 3)
+```
+
+
+## Limitations
+
+* All layers must use the data of the chart: layers using their own data or computing statistics (`v_hist()`, `v_smooth()`, `v_boxplot()`) are not supported yet with facets.
+* Legends are not placed in the grid of panels and may overlap them, hide them with `v_specs_legend(visible = FALSE)` if needed.

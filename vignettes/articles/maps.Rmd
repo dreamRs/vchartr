@@ -1,0 +1,86 @@
+---
+title: "Maps"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = rlang::is_installed(c("sf", "geojsonio"))
+)
+```
+
+Maps are created with `vmap()` from an `sf` object. Packages {sf} and {geojsonio} are required.
+
+```{r setup}
+library(vchartr)
+library(sf)
+```
+
+The `co2_world` dataset contains countries polygons with their CO₂ emissions:
+
+```{r data}
+co2_world
+```
+
+
+## Basic map
+
+```{r map}
+vmap(co2_world)
+```
+
+
+## Choropleth map
+
+Use `name` aesthetic to identify areas, and `fill` aesthetic to color them:
+
+```{r choropleth}
+vmap(co2_world, aes(name = name, fill = co2_per_capita))
+```
+
+
+## Projection and colors
+
+Change the projection with `projection`, and colors with `v_specs_colors()`:
+
+```{r projection}
+vmap(
+  co2_world,
+  aes(name = name, fill = co2_per_capita),
+  projection = "equalEarth"
+) %>%
+  v_specs_colors(
+    range = c(
+      "#FFFFE5", "#FFF7BC", "#FEE391",
+      "#FEC44F", "#FE9929", "#EC7014",
+      "#CC4C02", "#993404", "#662506"
+    )
+  ) %>%
+  v_specs_legend(
+    orient = "bottom",
+    type = "color",
+    field = "fill"
+  ) %>%
+  v_labs(title = "CO₂ emissions per capita (tonnes)")
+```
+
+
+## Discrete data
+
+The `fill` aesthetic can also be a discrete variable:
+
+```{r discrete}
+vmap(
+  co2_world[!is.na(co2_world$co2_per_capita), ],
+  aes(
+    name = name,
+    fill = ifelse(co2_per_capita >= 2.3, "Above", "Under")
+  )
+) %>%
+  v_specs(
+    area = list(
+      style = list(stroke = "#FFFFFF")
+    )
+  )
+```

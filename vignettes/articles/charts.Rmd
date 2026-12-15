@@ -1,10 +1,5 @@
 ---
-title: "charts"
-output: rmarkdown::html_vignette
-vignette: >
-  %\VignetteIndexEntry{charts}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
+title: "Gallery"
 ---
 
 ```{r, include = FALSE}
@@ -16,17 +11,22 @@ knitr::opts_chunk$set(
 
 ```{r setup}
 library(vchartr)
+data("penguins", package = "palmerpenguins")
 ```
 
+An overview of all chart types available in {vchartr}. Each section links to an article with more examples.
 
-## Bar Chart
 
-Create bar charts with `v_bar()`:
+# Basic charts
+
+## Bar chart
+
+Create bar charts with `v_bar()`, see [Bar charts](bar.html):
 
 ```{r bar}
-electricity_mix %>% 
-  subset(country %in% c("France", "South Korea")) %>% 
-  vchart() %>% 
+electricity_mix %>%
+  subset(country %in% c("France", "South Korea")) %>%
+  vchart() %>%
   v_bar(aes(country, generation, fill = source)) %>%
   v_scale_color_manual(c(
     "oil" = "#80549f",
@@ -39,136 +39,91 @@ electricity_mix %>%
   ))
 ```
 
+## Line chart
 
-
-## Line Chart
-
-Create line charts with `v_line()`:
+Create line charts with `v_line()`, see [Line and area charts](line.html):
 
 ```{r line}
-vchart(eco2mix) %>% 
-  v_line(aes(date, solar)) %>% 
+vchart(eco2mix) %>%
+  v_line(aes(date, solar)) %>%
   v_specs_datazoom()
 ```
 
-
-
-## Area Chart
+## Area chart
 
 Create area charts with `v_area()`:
 
 ```{r area}
 vchart(eco2mix_long) %>%
-  v_area(aes(date, production, fill = source), stack = TRUE) %>% 
+  v_area(aes(date, production, fill = source), stack = TRUE) %>%
   v_scale_y_continuous(min = -2000)
 ```
 
-
-Create area range charts with `v_area()` and providing `ymin` and `ymax` aesthetics:
+Create area range charts with `v_area()` and `ymin` / `ymax` aesthetics:
 
 ```{r area_range}
 vchart(temperatures, aes(date)) %>%
   v_area(aes(ymin = low, ymax = high))
 ```
 
+## Scatter chart
 
+Create scatter charts with `v_scatter()`, see [Scatter plots](scatter.html):
 
-## Pie Chart
+```{r scatter}
+vchart(penguins) %>%
+  v_scatter(aes(x = flipper_length_mm, y = body_mass_g, color = species))
+```
 
-Create pie or donut charts with `v_pie()`:
+## Pie chart
+
+Create pie or donut charts with `v_pie()`, see [Pie and donut charts](pie.html):
 
 ```{r pie}
 subset(world_electricity, year == 2023 & type == "total") %>%
-  vchart() %>% 
+  vchart() %>%
   v_pie(aes(x = source, y = generation))
 ```
 
 
+# Distributions
 
-## Histogram Chart
+See [Distributions](distribution.html).
 
-Create histograms with `v_hist()`:
+## Histogram
 
 ```{r hist}
-vchart(palmerpenguins::penguins) %>%
-  v_hist(
-    aes(flipper_length_mm),
-    bar = list(
-      style = list(
-        stroke = "white",
-        line_width = 1,
-        fill = "forestgreen"
-      )
-    )
-  )
+vchart(penguins) %>%
+  v_hist(aes(flipper_length_mm, fill = species), stack = TRUE)
 ```
-
-
-
-## Scatter Chart
-
-Create scatter charts with `v_scatter()`:
-
-```{r scatter}
-vchart(palmerpenguins::penguins) %>%
-  v_scatter(
-    aes(x = flipper_length_mm, y = body_mass_g, color = species)
-  )
-```
-
-
-
-## Smooth Chart
-
-Create smooth charts with `v_smooth()`:
-
-```{r smooth}
-vchart(palmerpenguins::penguins) %>%
-  v_smooth(
-    aes(x = flipper_length_mm, y = body_mass_g, color = species)
-  )
-```
-
-
 
 ## Boxplot
 
-Create boxplots with ``v_boxplot()`:
-
 ```{r boxplot}
-vchart(palmerpenguins::penguins) %>%
-  v_boxplot(
-    aes(x = species, y = body_mass_g)
-  )
+vchart(penguins) %>%
+  v_boxplot(aes(x = species, y = body_mass_g))
 ```
-
-
 
 ## Jittered points
 
-Create jittered points chart with `v_jitter()`:
-
 ```{r jitter}
-vchart(palmerpenguins::penguins) %>%  
+vchart(penguins) %>%
   v_jitter(aes(species, bill_length_mm))
 ```
 
+## Smoothed lines
 
-
-## Heatmap
-
-Create heatmaps with `v_heatmap()`:
-
-```{r heatmap}
-vchart(co2_emissions) %>%
-  v_heatmap(aes(x = year, y = country, fill = co2_per_capita))
+```{r smooth}
+vchart(penguins) %>%
+  v_smooth(aes(x = flipper_length_mm, y = body_mass_g, color = species))
 ```
 
 
+# Hierarchical data
+
+See [Hierarchical data](hierarchical.html).
 
 ## Treemap
-
-Create treemaps with `v_treemap()`:
 
 ```{r treemap}
 vchart(countries_gdp) %>%
@@ -180,11 +135,19 @@ vchart(countries_gdp) %>%
   )
 ```
 
+## Sunburst
 
+```{r sunburst}
+vchart(countries_gdp) %>%
+  v_sunburst(
+    aes(lvl1 = REGION_UN, lvl2 = SUBREGION, lvl3 = ADMIN, value = GDP_MD),
+    gap = 10,
+    labelAutoVisible = list(enable = TRUE),
+    labelLayout = list(align = "center", rotate = "radial")
+  )
+```
 
-## Circlepacking
-
-Create circlepacking charts with `v_circlepacking()`:
+## Circle packing
 
 ```{r circlepacking}
 vchart(countries_gdp) %>%
@@ -194,77 +157,85 @@ vchart(countries_gdp) %>%
 ```
 
 
+# Flows and sets
 
-## Sankey Chart
+See [Flows and sets](flows.html).
 
-Create sankey charts with `v_sankey()`:
+## Sankey chart
 
 ```{r sankey}
 vchart(energy_sankey) %>%
   v_sankey(aes(target, source, value = value))
 ```
 
+## Venn diagram
+
+```{r venn}
+data.frame(
+  sets = c("A", "B", "C", "A,B", "A,C", "B,C", "A,B,C"),
+  value = c(8, 10, 12, 4, 4, 4, 2)
+) %>%
+  vchart() %>%
+  v_venn(aes(sets = sets, value = value))
+```
 
 
-## WordCloud
+# Other charts
 
-Create wordclouds with `v_wordcloud()`:
+See [Other charts](other-charts.html).
+
+## Heatmap
+
+```{r heatmap}
+vchart(co2_emissions) %>%
+  v_heatmap(aes(x = year, y = country, fill = co2_per_capita))
+```
+
+## Radar chart
+
+```{r radar}
+subset(electricity_mix, country %in% c("Germany", "Canada")) %>%
+  vchart() %>%
+  v_radar(aes(source, generation, color = country))
+```
+
+## Waterfall chart
+
+```{r waterfall}
+data.frame(
+  desc = c(
+    "Starting Cash", "Sales", "Refunds", "Payouts",
+    "Court Losses", "Court Wins", "Contracts", "End Cash"
+  ),
+  amount = c(2000, 3400, -1100, -100, -6600, 3800, 1400, 2800)
+) %>%
+  vchart() %>%
+  v_waterfall(aes(x = desc, y = amount))
+```
+
+## Wordcloud
 
 ```{r wordcloud}
 vchart(top_cran_downloads) %>%
   v_wordcloud(aes(word = package, count = count, color = package))
 ```
 
+## Gauge
 
+```{r gauge}
+vchart() %>%
+  v_gauge(aes("Completion", 0.8)) %>%
+  v_scale_y_continuous(labels = ".0%")
+```
 
-## Venn Diagram
+## Progress
 
-Create venn diagrams with `v_venn`:
-
-```{r venn}
-data.frame(
-  sets = c("A", "B", "C", "A,B", "A,C", "B,C", "A,B,C"),
-  value = c(8, 10, 12, 4, 4, 4, 2)
-) %>% 
-  vchart() %>% 
-  v_venn(aes(sets = sets, value = value))
+```{r progress}
+vchart() %>%
+  v_progress(aes(0.85, "Progress"))
 ```
 
 
+# Maps
 
-## Waterfall Chart
-
-Create waterfall charts with `v_waterfall`:
-
-```{r waterfall}
-data.frame(
-  desc = c("Starting Cash",
-           "Sales", "Refunds", "Payouts", "Court Losses",
-           "Court Wins", "Contracts", "End Cash"),
-  amount = c(2000, 3400, -1100, -100, -6600, 3800, 1400, 2800)
-) %>% 
-  vchart() %>% 
-  v_waterfall(aes(x = desc, y = amount))
-```
-
-
-
-## Sunburst Chart
-
-Create sunburst charts with `v_sunburst`:
-
-```{r sunburst}
-vchart(countries_gdp) %>%
-  v_sunburst(
-    aes(lvl1 = REGION_UN, lvl2 = SUBREGION, lvl3 = ADMIN, value = GDP_MD),
-    gap = 10,
-    labelAutoVisible = list(
-      enable = TRUE
-    ),
-    labelLayout = list(
-      align = "center",
-      rotate = "radial"
-    )
-  )
-```
-
+Create maps from `sf` objects with `vmap()`, see [Maps](maps.html).

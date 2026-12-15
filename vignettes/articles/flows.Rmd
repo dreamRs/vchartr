@@ -1,0 +1,100 @@
+---
+title: "Flows and sets"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(vchartr)
+```
+
+
+## Sankey chart
+
+A sankey chart displays flows between nodes. Data must have one row per link, with the source, the target and the value of the flow, as in `energy_sankey`:
+
+```{r sankey-data}
+head(energy_sankey)
+```
+
+The first aesthetic is the target and the second the source:
+
+```{r sankey}
+vchart(energy_sankey) %>%
+  v_sankey(aes(target, source, value = value))
+```
+
+Customize nodes and links:
+
+```{r sankey-options}
+vchart(energy_sankey) %>%
+  v_sankey(
+    aes(target, source, value = value),
+    nodeAlign = "left",
+    nodeGap = 8,
+    nodeWidth = 10,
+    minNodeHeight = 4,
+    link = list(
+      state = list(
+        hover = list(fillOpacity = 1)
+      )
+    )
+  ) %>%
+  v_labs(title = "Energy flows in the UK")
+```
+
+Data can also be a list with nodes and links. Links refer to nodes by their position (starting at 0):
+
+```{r sankey-list}
+nodes <- data.frame(name = c("Coal", "Gas", "Electricity", "Heat", "Losses"))
+links <- data.frame(
+  source = c(0, 1, 1, 2, 2),
+  target = c(2, 2, 3, 4, 3),
+  value = c(40, 30, 20, 25, 5)
+)
+
+vchart() %>%
+  v_sankey(data = list(nodes = nodes, links = links))
+```
+
+When data has a hierarchical structure, use `lvl*` aesthetics:
+
+```{r sankey-levels}
+vchart(as.data.frame(Titanic)) %>%
+  v_sankey(aes(lvl1 = Class, lvl2 = Sex, lvl3 = Survived, value = Freq))
+```
+
+
+## Venn diagram
+
+A Venn diagram shows all possible relations between sets. Data can contain the size of each set and of their intersections, intersections being defined with a separator (by default `","`):
+
+```{r venn}
+data.frame(
+  sets = c("A", "B", "C", "A,B", "A,C", "B,C", "A,B,C"),
+  value = c(8, 10, 12, 4, 4, 4, 2)
+) %>%
+  vchart() %>%
+  v_venn(aes(sets = sets, value = value))
+```
+
+Or data can be in long format, with one row per element and set: intersections are computed automatically:
+
+```{r venn-long}
+set.seed(20190708)
+genes <- paste0("gene", 1:1000)
+genes <- list(
+  A = sample(genes, 300),
+  B = sample(genes, 525),
+  C = sample(genes, 440)
+)
+head(stack(genes))
+
+vchart(stack(genes)) %>%
+  v_venn(aes(category = ind, values = values))
+```

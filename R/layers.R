@@ -1312,12 +1312,16 @@ v_progress <- function(vc,
 #' @inheritParams v_scatter
 #' @param ... Arguments passed to [JavaScript methods](https://www.visactor.io/vchart/option/boxPlotChart).
 #' @param outliers Display or not outliers.
-#' @param args_outliers Arguments passed to [v_scatter()].
+#' @param args_outliers Options for outliers points, e.g. `list(style = list(fill = "firebrick"))`,
+#'  see [online documentation](https://www.visactor.io/vchart/option/boxPlotChart#outlier).
+#'
+#' @details
+#' Statistics are computed in R with [ggplot2::geom_boxplot()].
+#'  Boxplots are displayed on a discrete x-axis, use `color` aesthetic to compare groups.
 #'
 #' @return A [vchart()] `htmlwidget` object.
 #' @export
 #'
-#' @importFrom rlang exec set_names
 #' @importFrom ggplot2 ggplot geom_boxplot scale_color_identity layer_data layer_scales
 #'
 #' @example examples/v_boxplot.R
@@ -1328,9 +1332,8 @@ v_boxplot <- function(vc,
                       ...,
                       outliers = TRUE,
                       args_outliers = NULL,
-                      serie_id = NULL,     
+                      serie_id = NULL,
                       data_id = NULL) {
-  args <- list(...)
   stopifnot(
     "\'vc\' must be a chart constructed with vchart()" = inherits(vc, "vchart")
   )
@@ -1340,85 +1343,56 @@ v_boxplot <- function(vc,
     geom_boxplot() +
     scale_color_identity()
   mapdata <- layer_data(p, i = 1L)
-  if (isTRUE(outliers)) {
-    outliers <- data.frame(
-      x = rep(mapdata$x, lengths(mapdata$outliers)),
-      y = unlist(mapdata$outliers),
-      colour = rep(mapdata$colour, lengths(mapdata$outliers))
-    )
-    mapping_outliers <- aes(!!sym("x"), !!sym("y"))
-    if (has_name(mapping, "colour"))
-      mapping_outliers <- c(mapping_outliers, aes(colour = !!sym("colour")))
-    args_outliers <- args_outliers %||% list()
-    args_outliers$vc <- vc
-    args_outliers$mapping <- mapping_outliers
-    args_outliers$data <- outliers
-    vc <- rlang::exec(v_scatter, !!!args_outliers)
+  pscales <- layer_scales(p)
+  # boxplots are displayed on a band axis: retrieve categories
+  if (inherits(pscales$x, "ScaleDiscrete")) {
+    mapdata$x <- as.character(pscales$x$get_limits()[round(as.numeric(mapdata$x))])
+  } else {
+    mapdata$x <- as.character(mapdata$x)
   }
-  mapdata <- dropColumns(mapdata)
+  vars <- c("x", "ymin", "lower", "middle", "upper", "ymax")
+  if (isTRUE(outliers))
+    vars <- c(vars, "outliers")
+  if (has_name(mapping, "colour")) {
+    mapdata$colour <- as.character(mapdata$colour)
+    mapdata$colour[is.na(mapdata$colour)] <- "NA"
+    vars <- c(vars, "colour")
+  }
+  mapdata <- mapdata[, vars, drop = FALSE]
+  if (isTRUE(outliers))
+    mapdata$outliers <- lapply(mapdata$outliers, as.numeric)
   vc$x$type <- c(vc$x$type, "boxplot")
   serie_id <- serie_id %||% genSerieId()
   data_id <- data_id %||% genDataId()
   vc <- .vchart_specs(
     vc, "data",
-    list(
-      list(
-        id = data_id,
-        values = mapdata
-      )
-    )
+    list(list(id = data_id, values = mapdata))
   )
-  boxPlot <- args$boxPlot %||% list()
-  # boxPlot$style$boxWidth <- boxPlot$style$boxWidth %||%
-  #   JS(sprintf("(datum, ctx) => { console.log(ctx); return ctx.getRegion().getLayoutRect().width / %s; }", max(c(6, nrow(mapdata) * 2))))
-  boxPlot$style$boxWidth <- boxPlot$style$boxWidth %||%
-    JS(sprintf("(datum, ctx) => { return ctx.valueToX(%s); }", mapdata$xmax[1] - mapdata$xmin[1]))
-  boxPlot$style$shaftWidth <- boxPlot$style$shaftWidth %||% 30
-  boxPlot$style$shaftShape <- boxPlot$style$shaftShape %||% "line"
-  boxPlot$style$lineWidth <- boxPlot$style$lineWidth %||% 1
   serie <- list_(
-    name = name,
+    type = "boxPlot",
     id = serie_id,
     dataId = data_id,
-    type = "boxPlot",
-    xField = "x",
+    name = name,
+    direction = "vertical",
+    xField = if (has_name(mapping, "colour")) c("x", "colour") else "x",
+    yField = c("ymax", "middle", "lower", "upper", "ymin"),
     minField = "ymin",
     q1Field = "lower",
     medianField = "middle",
     q3Field = "upper",
     maxField = "ymax",
+    outliersField = if (isTRUE(outliers)) "outliers",
+    outlier = args_outliers,
     seriesField = if (has_name(mapping, "colour")) "colour",
-    direction = "vertical",
-    boxPlot = boxPlot
+    tooltip = boxplot_tooltip()
   )
   serie <- modifyList(serie, list(...))
   vc <- .vchart_specs(vc, "series", list(serie))
-  pscales <- layer_scales(p)
-  vc <- v_scale_x_continuous(
-    vc,
-    zero = FALSE,
-    softMin = 0,
-    softMax = max(mapdata$x) + 1,
-    tick = list(
-      visible = TRUE,
-      tickStep = 1,
-      dataFilter = JS(sprintf(
-        "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
-        paste(mapdata$x, collapse = ", ")
-      ))
-    ),
-    labels = JS(
-      "function(value) {",
-      sprintf("var labels = %s;", js_array(pscales$x$get_limits())),
-      "return labels[value - 1];",
-      "}"
-    )
-  )
-  vc <- v_scale_y_continuous(
-    vc,
-    zero = FALSE,
-    range = set_names(as.list(pscales$y$get_limits()), c("min", "max"))
-  )
+  vc <- v_specs_axes(vc, position = "bottom", type = "band")
+  vc <- v_specs_axes(vc, position = "left", type = "linear", zero = FALSE)
+  if (has_name(mapping, "colour")) {
+    vc <- v_scale_color_discrete(vc, palette.colors(palette = "Okabe-Ito")[-1])
+  }
   return(vc)
 }
 
@@ -1677,3 +1651,24 @@ v_sunburst <- function(vc,
 }
 
 
+
+
+boxplot_tooltip <- function() {
+  stats <- c(ymax = "Max", upper = "Q3", middle = "Median", lower = "Q1", ymin = "Min")
+  content <- lapply(
+    X = names(stats),
+    FUN = function(field) {
+      list(
+        key = JS(sprintf(
+          "datum => (datum.colour !== undefined ? datum.colour + ' - ' : '') + %s",
+          js_string(stats[[field]])
+        )),
+        value = JS(sprintf("datum => datum[%s]", js_string(field)))
+      )
+    }
+  )
+  list(
+    mark = list(title = list(value = JS("datum => datum.x")), content = content),
+    dimension = list(title = list(value = JS("datum => datum.x")), content = content)
+  )
+}

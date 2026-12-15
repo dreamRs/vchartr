@@ -75,6 +75,7 @@ test_that("date axes use calendar ticks computed in browser by default", {
   # axis fits data
   expect_false(axis$nice)
   expect_true(axis$label$flush)
+  expect_true(axis$label$autoHide)
 
   dat <- data.frame(
     time = as.POSIXct("2024-01-01", tz = "Europe/Paris") + 3600 * 0:9,

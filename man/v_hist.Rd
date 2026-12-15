@@ -53,6 +53,10 @@ A \code{\link[=vchart]{vchart()}} \code{htmlwidget} object.
 \description{
 Create an Histogram
 }
+\details{
+Bins are computed in R with \code{\link[ggplot2:geom_histogram]{ggplot2::geom_histogram()}}, then displayed as a bar serie,
+so the histogram can be combined with other layers (e.g. \code{\link[=v_line]{v_line()}}, \code{\link[=v_mark_vline]{v_mark_vline()}}).
+}
 \examples{
 
 library(vchartr)
@@ -97,4 +101,12 @@ vchart(penguins) \%>\%
     Gentoo = "#b34df2"
   ))
 
+
+# Combine with other layers
+vchart(penguins) \%>\%
+  v_hist(aes(flipper_length_mm), name = "Flipper length") \%>\%
+  v_mark_vline(
+    x = mean(penguins$flipper_length_mm, na.rm = TRUE),
+    .label.text = "Mean"
+  )
 }

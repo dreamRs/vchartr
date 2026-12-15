@@ -368,6 +368,10 @@ v_area <- function(vc,
 #' @inheritParams ggplot2::stat_bin
 #' @param ... Additional properties for histogram bars.
 #'
+#' @details
+#' Bins are computed in R with [ggplot2::geom_histogram()], then displayed as a bar serie,
+#'  so the histogram can be combined with other layers (e.g. [v_line()], [v_mark_vline()]).
+#'
 #' @return A [vchart()] `htmlwidget` object.
 #' @export
 #'
@@ -394,15 +398,17 @@ v_hist <- function(vc,
   vc$x$type <- c(vc$x$type, "hist")
   serie_id <- serie_id %||% genSerieId()
   data_id <- data_id %||% genDataId()
-  vc <- v_specs(
-    vc = vc,
-    data = list(
-      list(
-        id = data_id,
-        values = mapdata
-      )
-    ),
-    type = "histogram",
+  # keep only computed variables used in the chart
+  vars <- intersect(c("xmin", "xmax", "count", "density", "ncount", "ndensity"), names(mapdata))
+  if (has_name(mapping, "fill"))
+    vars <- c(vars, "fill")
+  mapdata <- mapdata[, vars, drop = FALSE]
+  vc <- .vchart_specs(
+    vc, "data",
+    list(list(id = data_id, values = mapdata))
+  )
+  serie <- list_(
+    type = "bar",
     id = serie_id,
     dataId = data_id,
     name = name,
@@ -411,19 +417,12 @@ v_hist <- function(vc,
     yField = "count",
     seriesField = if (has_name(mapping, "fill")) "fill",
     stack = stack,
-    ...
-  )
-  vc <- v_specs_axes(vc, position = "left", type = "linear")
-  vc <- v_specs_axes(vc, position = "bottom", type = "linear", zero = FALSE)
-  vc <- .vchart_specs(
-    vc, "tooltip",
-    list(
-      visible = TRUE,
+    tooltip = list(
       mark = list(
         title = list(
           key = "title",
           value = if (!has_name(mapping, "fill")) {
-            "Count"
+            name %||% "Count"
           } else {
             JS("datum => datum[\'fill\']")
           }
@@ -437,6 +436,16 @@ v_hist <- function(vc,
       )
     )
   )
+  serie <- modifyList(serie, list(...))
+  vc <- .vchart_specs(vc, "series", list(serie))
+  vc <- v_specs_axes(vc, position = "left", type = "linear")
+  vc <- v_specs_axes(vc, position = "bottom", type = "linear", zero = FALSE)
+  if (is.null(vc$x$specs$crosshair)) {
+    # highlight hovered bin, as in VChart's histogram chart
+    vc$x$specs$crosshair <- list(
+      xField = list(visible = TRUE, line = list(visible = TRUE, type = "rect"))
+    )
+  }
   if (has_name(mapping, "fill")) {
     vc <- v_scale_fill_discrete(vc, palette.colors(palette = "Okabe-Ito")[-1])
   }
@@ -1170,6 +1179,9 @@ v_sankey <- function(vc,
 
 #' Create a Gauge Chart
 #'
+#' @details
+#' This function creates a dedicated gauge chart, it can't be combined with other layers.
+#'
 #' @inheritParams v_bar
 #' @param outerRadius Sector outer radius, with a numerical range of 0 - 1.
 #' @param innerRadius Sector inner radius, with a numerical range of 0 - 1.
@@ -1231,6 +1243,9 @@ v_gauge <- function(vc,
 
 
 #' Create a Progress Chart
+#'
+#' @details
+#' This function creates a dedicated progress chart, it can't be combined with other layers.
 #'
 #' @inheritParams v_bar
 #'

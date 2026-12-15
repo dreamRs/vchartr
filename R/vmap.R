@@ -85,6 +85,7 @@ vmap <- function(data,
     height = height,
     package = "vchartr",
     elementId = elementId,
+    preRenderHook = vchart_prerender,
     sizingPolicy = sizingPolicy(
       defaultWidth = "100%",
       defaultHeight = "100%",

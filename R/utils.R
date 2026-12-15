@@ -48,6 +48,12 @@ merge_args <- function(user, computed) {
   modifyList(user, computed)
 }
 
+# Use LTTB sampling for large datasets
+default_sampling <- function(mapdata) {
+  threshold <- getOption("vchartr.sampling.threshold", default = 10000)
+  if (NROW(mapdata) > threshold) "lttb"
+}
+
 # Add player or select menu to the chart if needed
 add_player_select <- function(vc, mapdata, data_id, ...) {
   if (has_player(mapdata)) {

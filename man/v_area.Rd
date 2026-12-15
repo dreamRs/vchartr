@@ -47,6 +47,12 @@ A \code{\link[=vchart]{vchart()}} \code{htmlwidget} object.
 \description{
 Create an Area Chart
 }
+\details{
+When data has more than 10 000 rows, lines are sampled in the browser with the
+Largest-Triangle-Three-Buckets algorithm (\code{sampling = "lttb"}) to render large time series faster.
+Use \code{sampling = NULL} to disable it, another method (\code{"min"}, \code{"max"}, \code{"sum"}, \code{"average"}),
+or change the threshold with \code{options(vchartr.sampling.threshold = ...)}.
+}
 \examples{
 
 library(vchartr)

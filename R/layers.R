@@ -101,6 +101,12 @@ v_bar <- function(vc,
 #'  see [online documentation](https://www.visactor.io/vchart/option/lineChart#line.style.curveType)
 #' @param point Options for showing points on lines or not.
 #'
+#' @details
+#' When data has more than 10 000 rows, lines are sampled in the browser with the
+#'  Largest-Triangle-Three-Buckets algorithm (`sampling = "lttb"`) to render large time series faster.
+#'  Use `sampling = NULL` to disable it, another method (`"min"`, `"max"`, `"sum"`, `"average"`),
+#'  or change the threshold with `options(vchartr.sampling.threshold = ...)`.
+#'
 #' @return A [vchart()] `htmlwidget` object.
 #' @export
 #'
@@ -147,7 +153,8 @@ v_line <- function(vc,
     yField = "y",
     seriesField = if (has_name(mapping, "colour")) "colour",
     point = point,
-    line = line
+    line = line,
+    sampling = default_sampling(mapdata)
   )
   serie <- modifyList(serie, list(...))
   vc <- .vchart_specs(vc, "series", list(serie))
@@ -261,6 +268,8 @@ v_smooth <- function(vc,
 #'  see [online documentation](https://www.visactor.io/vchart/option/AreaChart#area.style.curveType).
 #' @param line Options for showing lines or not.
 #'
+#' @inherit v_line details
+#'
 #' @return A [vchart()] `htmlwidget` object.
 #' @export
 #'
@@ -328,7 +337,8 @@ v_area <- function(vc,
     stack = isTRUE(stack),
     point = point,
     line = line,
-    area = area
+    area = area,
+    sampling = default_sampling(mapdata)
   )
   serie <- modifyList(serie, list(...))
   vc <- .vchart_specs(vc, "series", list(serie))
@@ -1378,7 +1388,7 @@ v_boxplot <- function(vc,
       visible = TRUE,
       tickStep = 1,
       dataFilter = JS(sprintf(
-        "axisData => axisData.filter((x) => {var values = [%s]; return values.includes(x.rawValue);})",
+        "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
         paste(mapdata$x, collapse = ", ")
       ))
     ),

@@ -128,7 +128,7 @@ v_scale_date <- function(vc,
       visible = TRUE,
       tickStep = 1,
       dataFilter = JS(sprintf(
-        "axisData => axisData.filter((x) => {var values = [%s]; return values.includes(x.rawValue);})",
+        "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
         paste(dates_ticks, collapse = ", ")
       ))
     )
@@ -137,7 +137,7 @@ v_scale_date <- function(vc,
   label <- args$label %||% list()
   if (length(dates_ticks) > 0) {
     label$dataFilter <- JS(sprintf(
-      "axisData => axisData.filter((x) => {var values = [%s]; return values.includes(x.rawValue);})",
+      "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
       paste(dates_ticks, collapse = ", ")
     ))
   }
@@ -148,7 +148,7 @@ v_scale_date <- function(vc,
   grid <- if (length(dates_ticks) > 0) {
     list(
       style = JS(sprintf(
-        "(value, index, datum) => {var values = [%s]; return {visible: values.includes(value)};}",
+        "(function() {var values = new Set([%s]); return (value, index, datum) => ({visible: values.has(value)});})()",
         paste(dates_ticks, collapse = ", ")
       ))
     )
@@ -319,7 +319,7 @@ v_scale_datetime <- function(vc,
       visible = TRUE,
       tickStep = 1,
       dataFilter = JS(sprintf(
-        "axisData => axisData.filter((x) => {var values = [%s]; return values.includes(x.rawValue);})",
+        "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
         paste(dates_ticks, collapse = ", ")
       ))
     )
@@ -328,7 +328,7 @@ v_scale_datetime <- function(vc,
   label <- args$label %||% list()
   if (length(dates_ticks) > 0) {
     label$dataFilter <- JS(sprintf(
-      "axisData => axisData.filter((x) => {var values = [%s]; return values.includes(x.rawValue);})",
+      "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
       paste(dates_ticks, collapse = ", ")
     ))
   }
@@ -339,7 +339,7 @@ v_scale_datetime <- function(vc,
   grid <- if (length(dates_ticks) > 0) {
     list(
       style = JS(sprintf(
-        "(value, index, datum) => {var values = [%s]; return {visible: values.includes(value)};}",
+        "(function() {var values = new Set([%s]); return (value, index, datum) => ({visible: values.has(value)});})()",
         paste(dates_ticks, collapse = ", ")
       ))
     )
@@ -542,7 +542,7 @@ v_scale_continuous <- function(vc,
         visible = TRUE,
         tickStep = 1,
         dataFilter = JS(sprintf(
-          "axisData => axisData.filter((x) => {var values = [%s]; return values.includes(x.rawValue);})",
+          "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
           paste(breaks_ticks, collapse = ", ")
         ))
       )
@@ -552,7 +552,7 @@ v_scale_continuous <- function(vc,
   label <- args$label %||% list()
   if (length(breaks_ticks) > 0) {
     label$dataFilter <- JS(sprintf(
-      "axisData => axisData.filter((x) => {var values = [%s]; return values.includes(x.rawValue);})",
+      "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
       paste(breaks_ticks, collapse = ", ")
     ))
   }
@@ -563,7 +563,7 @@ v_scale_continuous <- function(vc,
   grid <- if (length(breaks_ticks) > 0) {
     list(
       style = JS(sprintf(
-        "(value, index, datum) => {var values = [%s]; return {visible: values.includes(value)};}",
+        "(function() {var values = new Set([%s]); return (value, index, datum) => ({visible: values.has(value)});})()",
         paste(breaks_ticks, collapse = ", ")
       ))
     )

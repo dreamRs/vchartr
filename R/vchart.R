@@ -46,6 +46,7 @@ vchart <- function(data = NULL,
     height = height,
     package = "vchartr",
     elementId = elementId,
+    preRenderHook = vchart_prerender,
     sizingPolicy = sizingPolicy(
       defaultWidth = "100%",
       defaultHeight = "100%",
@@ -63,3 +64,47 @@ vchart <- function(data = NULL,
 }
 
 
+
+
+
+# Prepare widget before it's serialized to JSON:
+#  * remove elements only used in R (raw data, mapping, ...)
+#  * send data.frames by columns (smaller JSON), they are converted back to rows in JS
+vchart_prerender <- function(widget) {
+  widget$x$data <- NULL
+  widget$x$mapping <- NULL
+  widget$x$mapdata <- NULL
+  widget$x$type <- NULL
+  widget$x$tz <- NULL
+  widget$x <- encode_data_frames(widget$x)
+  return(widget)
+}
+
+encode_data_frames <- function(x) {
+  if (is.data.frame(x)) {
+    is_plain <- vapply(
+      X = x,
+      FUN = function(col) {
+        !is.array(col) && !inherits(col, c("Date", "POSIXt", "difftime")) &&
+          (is.numeric(col) || is.character(col) || is.logical(col) || is.factor(col))
+      },
+      FUN.VALUE = logical(1)
+    )
+    if (!all(is_plain))
+      return(x) # serialized by rows as before
+    columns <- lapply(x, function(col) {
+      if (is.factor(col))
+        col <- as.character(col)
+      attributes(col) <- NULL
+      I(col) # keep arrays even with one element
+    })
+    return(list(`__vchartr_columns__` = columns))
+  }
+  if (is.list(x) && !inherits(x, "JS_EVAL")) {
+    attrs <- attributes(x)
+    x[] <- lapply(x, encode_data_frames)
+    attributes(x) <- attrs
+    return(x)
+  }
+  return(x)
+}

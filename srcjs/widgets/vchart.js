@@ -1,6 +1,5 @@
 import "widgets";
 import VChart from "@visactor/vchart";
-import { allThemeMap } from "@visactor/vchart-theme";
 
 import { registerVennChart } from '@visactor/vchart';
 registerVennChart();
@@ -161,6 +160,48 @@ import {format as d3_format, formatLocale as d3_format_locale} from "d3-format";
 
 export { d3_format, d3_format_locale, dayjs };
 
+// Data frames are sent by columns from R to reduce JSON size,
+// convert them back to an array of rows (missing values are kept as null, as before)
+function columnsToRows(columns) {
+  const keys = Object.keys(columns);
+  if (keys.length === 0) {
+    return [];
+  }
+  const n = columns[keys[0]].length;
+  const rows = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const row = {};
+    for (let k = 0; k < keys.length; k++) {
+      row[keys[k]] = columns[keys[k]][i];
+    }
+    rows[i] = row;
+  }
+  return rows;
+}
+
+function decodeDataFrames(x) {
+  if (Array.isArray(x)) {
+    for (let i = 0; i < x.length; i++) {
+      if (x[i] !== null && typeof x[i] === "object") {
+        x[i] = decodeDataFrames(x[i]);
+      }
+    }
+    return x;
+  }
+  if (x !== null && typeof x === "object") {
+    if (x.hasOwnProperty("__vchartr_columns__")) {
+      return columnsToRows(x.__vchartr_columns__);
+    }
+    Object.keys(x).forEach(key => {
+      const value = x[key];
+      if (value !== null && typeof value === "object") {
+        x[key] = decodeDataFrames(value);
+      }
+    });
+  }
+  return x;
+}
+
 // Remove VChart internal fields (e.g. __VCHART_DEFAULT_DATA_KEY) from a datum
 function cleanDatum(datum) {
   if (Array.isArray(datum)) {
@@ -232,6 +273,8 @@ HTMLWidgets.widget({
     return {
 
       renderValue: function(x) {
+
+        x = decodeDataFrames(x);
 
         if (x.hasOwnProperty("map")) {
           VChart.registerMap(x.map.name, x.map.topojson, {

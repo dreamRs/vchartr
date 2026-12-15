@@ -1,5 +1,10 @@
 # vchartr (development version)
 
+* Performance with large data:
+  - data only used in R (raw data, mapping) is no longer sent to the browser, and data.frames are sent by columns then converted to rows in JavaScript: JSON is about 5 times smaller for a time series (e.g. 15 MB to 2.9 MB for 100 000 points) and generated 5 times faster.
+  - `v_line()` / `v_area()` use LTTB sampling (`sampling = "lttb"`) when data has more than 10 000 rows (configurable with `options(vchartr.sampling.threshold = ...)`, disable with `sampling = NULL`).
+  - Breaks filters in scales use a `Set` created once instead of searching in an array at each call.
+* Removed unused import of '@visactor/vchart-theme'.
 * `v_sankey()`: serie name is now set, data can be a list with `nodes` and `links`, and options previously set on the chart (e.g. title) are kept.
 * `v_venn()`: data is correctly added when the chart already has data, and a clear error is raised if mapping is invalid.
 * `v_heatmap()` / `vmap()`: legend is added to existing legends instead of being merged into them.

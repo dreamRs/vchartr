@@ -513,3 +513,26 @@ test_that("timezone of POSIXct is used for labels", {
   vc <- v_scale_x_datetime(vc, tz = "UTC")
   expect_match(get_axis(vc, "bottom")$label$formatMethod, 'tz("UTC")', fixed = TRUE)
 })
+
+
+# sampling ----------------------------------------------------------------
+
+test_that("LTTB sampling is used for large data", {
+  small <- dates_df(100)
+  large <- data.frame(x = seq_len(20000), y = rnorm(20000))
+  vc <- vchart(small) %>% v_line(aes(date, value))
+  expect_null(vc$x$specs$series[[1]]$sampling)
+  vc <- vchart(large) %>% v_line(aes(x, y))
+  expect_identical(vc$x$specs$series[[1]]$sampling, "lttb")
+  vc <- vchart(large) %>% v_area(aes(x, y))
+  expect_identical(vc$x$specs$series[[1]]$sampling, "lttb")
+  # can be disabled or changed
+  vc <- vchart(large) %>% v_line(aes(x, y), sampling = NULL)
+  expect_false("sampling" %in% names(vc$x$specs$series[[1]]))
+  vc <- vchart(large) %>% v_line(aes(x, y), sampling = "max")
+  expect_identical(vc$x$specs$series[[1]]$sampling, "max")
+  withr_threshold <- options(vchartr.sampling.threshold = 50)
+  on.exit(options(withr_threshold))
+  vc <- vchart(small) %>% v_line(aes(date, value))
+  expect_identical(vc$x$specs$series[[1]]$sampling, "lttb")
+})

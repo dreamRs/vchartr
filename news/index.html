@@ -64,7 +64,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0" id="vchartr-020">vchartr 0.2.0<a class="anchor" aria-label="anchor" href="#vchartr-020"></a></h2>
-<div class="section level3">
+<ul><li>Copyright holders of the bundled JavaScript libraries (VisActor/Bytedance and dependencies) are now declared in <code>DESCRIPTION</code>, with full license notices in <code>inst/COPYRIGHTS</code> (generated with <code>npm run copyrights</code>).</li>
+</ul><div class="section level3">
 <h3 id="new-features-0-2-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-2-0"></a></h3>
 <ul><li>Global theme: use <code>options(vchartr.theme = ...)</code> to apply a theme to all charts, either a function applying a theme (e.g. calling <code><a href="../reference/v_theme.html">v_theme()</a></code>) or a list of arguments for <code><a href="../reference/v_theme.html">v_theme()</a></code>. Options set with <code><a href="../reference/v_theme.html">v_theme()</a></code> on a chart take precedence.</li>
 <li>Shiny: clicking on a chart element sends its data to <code>input$&lt;outputId&gt;_click</code>.</li>

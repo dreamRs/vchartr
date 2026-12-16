@@ -1,5 +1,7 @@
 # vchartr 0.2.0
 
+* Copyright holders of the bundled JavaScript libraries (VisActor/Bytedance and dependencies) are now declared in `DESCRIPTION`, with full license notices in `inst/COPYRIGHTS` (generated with `npm run copyrights`).
+
 ## New features
 
 * Global theme: use `options(vchartr.theme = ...)` to apply a theme to all charts, either a function applying a theme (e.g. calling `v_theme()`) or a list of arguments for `v_theme()`. Options set with `v_theme()` on a chart take precedence.

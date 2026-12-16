@@ -3,11 +3,24 @@ Title: Interactive Charts with the 'JavaScript' 'VChart' Library
 Version: 0.2.0
 Authors@R: c(
   person("Victor", "Perrier", email = "victor.perrier@dreamrs.fr", role = c("aut", "cre")),
-  person("Fanny", "Meyer", role = "aut"))
+  person("Fanny", "Meyer", role = "aut"),
+  person("Bytedance, Inc. and its affiliates", role = "cph",
+         comment = "VisActor libraries: VChart, VRender, VUtil"),
+  person("Mike", "Bostock", role = "cph",
+         comment = "d3-array, d3-dsv, d3-format, d3-geo, d3-hexbin, d3-hierarchy, topojson"),
+  person("Tom", "MacWright", role = "cph",
+         comment = "simple-statistics, geojson-flatten"),
+  person("Turf Authors", role = "cph", comment = "Turf"),
+  person("Mapbox", role = "cph", comment = "pbf, geobuf"),
+  person("iamkun", role = "cph", comment = "Day.js"),
+  person("Brian", "Voelker", role = "cph", comment = "Slim Select"),
+  person(family = "Authors of the bundled JavaScript libraries", role = "cph",
+         comment = "see inst/COPYRIGHTS"))
 Description: Provides an 'htmlwidgets' interface to 'VChart.js'. 
       'VChart', more than just a cross-platform charting library, but also an expressive data storyteller.
       'VChart' examples and documentation are available here: <https://www.visactor.io/vchart>.
 License: MIT + file LICENSE
+Copyright: See file inst/COPYRIGHTS for the bundled JavaScript libraries.
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3

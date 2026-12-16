@@ -23,7 +23,6 @@ License: MIT + file LICENSE
 Copyright: See file inst/COPYRIGHTS for the bundled JavaScript libraries.
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Imports: 
     ggplot2,
     htmlwidgets,
@@ -47,3 +46,4 @@ LazyData: true
 URL: https://dreamrs.github.io/vchartr/
 Config/testthat/edition: 3
 Config/Needs/website: dplyr
+Config/roxygen2/version: 8.1.1

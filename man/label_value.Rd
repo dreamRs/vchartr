@@ -18,6 +18,6 @@ on separate lines.}
 Labels to be used in a facetted chart.
 }
 \description{
-See \code{\link[ggplot2:labellers]{ggplot2::label_value()}} for details.
+See \code{\link[ggplot2:label_value]{ggplot2::label_value()}} for details.
 }
 \keyword{internal}

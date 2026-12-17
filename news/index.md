@@ -2,6 +2,8 @@
 
 ## vchartr 0.2.0
 
+CRAN release: 2026-12-16
+
 - Copyright holders of the bundled JavaScript libraries
   (VisActor/Bytedance and dependencies) are now declared in
   `DESCRIPTION`, with full license notices in `inst/COPYRIGHTS`

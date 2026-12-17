@@ -8,6 +8,13 @@
 #' @param mapping Default list of aesthetic mappings to use for chart, only used if `data` is a `data.frame`.
 #' @param ... Additional parameters.
 #' @inheritParams htmlwidgets::createWidget
+#' @param lazy Draw the chart only when it gets close to the visible part
+#'  of the page, instead of when the page is loaded. Useful when a page
+#'  contains many charts (long report, Shiny tab with lots of charts):
+#'  the page is displayed faster, and charts are drawn while scrolling.
+#'  Charts in a hidden container (e.g. an inactive tab) are drawn when
+#'  the container is shown. Default value can be changed for all charts with
+#'  `options("vchartr.lazy" = TRUE)`.
 #'
 #' @note
 #' This function allow you to use JavaScript function `VChart` directly,
@@ -25,7 +32,8 @@ vchart <- function(data = NULL,
                    ...,
                    width = NULL,
                    height = NULL,
-                   elementId = NULL) {
+                   elementId = NULL,
+                   lazy = getOption("vchartr.lazy", default = FALSE)) {
   if (inherits(data, c("data.frame", "table")) | is.null(data)) {
     x <- list(
       specs = list(type = "common"),
@@ -38,6 +46,7 @@ vchart <- function(data = NULL,
       specs = list(data = data, ...)
     )
   }
+  x$lazy <- isTRUE(lazy)
   attr(x, "TOJSON_ARGS") <- list(dataframe = "rows")
   createWidget(
     name = "vchart",

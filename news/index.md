@@ -1,5 +1,15 @@
 # Changelog
 
+## vchartr 0.2.0.9000
+
+- [`vchart()`](https://dreamrs.github.io/vchartr/reference/vchart.md)
+  and [`vmap()`](https://dreamrs.github.io/vchartr/reference/vmap.md):
+  new argument `lazy` to draw the chart only when it gets close to the
+  visible part of the page, useful when a page contains many charts (the
+  page is displayed faster, charts are drawn while scrolling, and charts
+  in hidden tabs are drawn when the tab is shown). Default value can be
+  set for all charts with `options(vchartr.lazy = TRUE)`.
+
 ## vchartr 0.2.0
 
 CRAN release: 2026-12-16

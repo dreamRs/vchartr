@@ -70,7 +70,7 @@ data.frame(
   vchart() %>% 
   v_venn(aes(sets = sets, value = value))
 
-{"x":{"specs":{"type":"common","data":[{"id":"data_70eb912e","values":[{"sets":["A"],"value":5},{"sets":["B"],"value":10},{"sets":["A","B"],"value":4}]}],"series":[{"type":"venn","id":"serie_dd80f41f","dataId":"data_70eb912e","categoryField":"sets","valueField":"value"}]}},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"common","data":[{"id":"data_70eb912e","values":[{"sets":["A"],"value":5},{"sets":["B"],"value":10},{"sets":["A","B"],"value":4}]}],"series":[{"type":"venn","id":"serie_dd80f41f","dataId":"data_70eb912e","categoryField":"sets","valueField":"value"}]},"lazy":false},"evals":[],"jsHooks":[]}
 # with more sets 
 data.frame(
   sets = c("A", "B", "C", "A,B", "A,C", "B,C", "A,B,C"),
@@ -79,7 +79,7 @@ data.frame(
   vchart() %>% 
   v_venn(aes(sets = sets, value = value))
 
-{"x":{"specs":{"type":"common","data":[{"id":"data_7a36640d","values":[{"sets":["A"],"value":8},{"sets":["B"],"value":10},{"sets":["C"],"value":12},{"sets":["A","B"],"value":4},{"sets":["A","C"],"value":4},{"sets":["B","C"],"value":4},{"sets":["A","B","C"],"value":2}]}],"series":[{"type":"venn","id":"serie_cbddc560","dataId":"data_7a36640d","categoryField":"sets","valueField":"value"}]}},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"common","data":[{"id":"data_7a36640d","values":[{"sets":["A"],"value":8},{"sets":["B"],"value":10},{"sets":["C"],"value":12},{"sets":["A","B"],"value":4},{"sets":["A","C"],"value":4},{"sets":["B","C"],"value":4},{"sets":["A","B","C"],"value":2}]}],"series":[{"type":"venn","id":"serie_cbddc560","dataId":"data_7a36640d","categoryField":"sets","valueField":"value"}]},"lazy":false},"evals":[],"jsHooks":[]}
 
 # More complex example
 set.seed(20190708)
@@ -94,5 +94,5 @@ genes <- list(
 vchart(stack(genes)) %>% 
   v_venn(aes(category = ind, values = values))
 
-{"x":{"specs":{"type":"common","data":[{"id":"data_4129347e","values":[{"sets":["A"],"value":300,"length":1},{"sets":["B"],"value":525,"length":1},{"sets":["C"],"value":440,"length":1},{"sets":["D"],"value":350,"length":1},{"sets":["A","B"],"value":92,"length":2},{"sets":["A","C"],"value":62,"length":2},{"sets":["A","D"],"value":70,"length":2},{"sets":["B","C"],"value":216,"length":2},{"sets":["B","D"],"value":132,"length":2},{"sets":["C","D"],"value":74,"length":2},{"sets":["A","B","C"],"value":120,"length":3},{"sets":["A","B","D"],"value":123,"length":3},{"sets":["A","C","D"],"value":99,"length":3},{"sets":["B","C","D"],"value":168,"length":3},{"sets":["A","B","C","D"],"value":96,"length":4}]}],"series":[{"type":"venn","id":"serie_b7d75616","dataId":"data_4129347e","categoryField":"sets","valueField":"value"}]}},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"common","data":[{"id":"data_4129347e","values":[{"sets":["A"],"value":300,"length":1},{"sets":["B"],"value":525,"length":1},{"sets":["C"],"value":440,"length":1},{"sets":["D"],"value":350,"length":1},{"sets":["A","B"],"value":92,"length":2},{"sets":["A","C"],"value":62,"length":2},{"sets":["A","D"],"value":70,"length":2},{"sets":["B","C"],"value":216,"length":2},{"sets":["B","D"],"value":132,"length":2},{"sets":["C","D"],"value":74,"length":2},{"sets":["A","B","C"],"value":120,"length":3},{"sets":["A","B","D"],"value":123,"length":3},{"sets":["A","C","D"],"value":99,"length":3},{"sets":["B","C","D"],"value":168,"length":3},{"sets":["A","B","C","D"],"value":96,"length":4}]}],"series":[{"type":"venn","id":"serie_b7d75616","dataId":"data_4129347e","categoryField":"sets","valueField":"value"}]},"lazy":false},"evals":[],"jsHooks":[]}
 ```

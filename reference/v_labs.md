@@ -45,5 +45,5 @@ vchart(table(Class = mpg$class), aes(Class, Freq)) %>%
     subtitle = "A subtitle to be placed under the title"
   )
 
-{"x":{"specs":{"type":"common","data":[{"id":"data_15006b73","values":{"__vchartr_columns__":{"x":["2seater","compact","midsize","minivan","pickup","subcompact","suv"],"y":[5,47,41,11,33,35,62]}}}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_8dde22a1","dataId":"data_15006b73","stack":false,"percent":false,"direction":"vertical","xField":"x","yField":"y","name":"Freq"}],"title":{"text":"Title for the chart","subtext":"A subtitle to be placed under the title"}}},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"common","data":[{"id":"data_15006b73","values":{"__vchartr_columns__":{"x":["2seater","compact","midsize","minivan","pickup","subcompact","suv"],"y":[5,47,41,11,33,35,62]}}}],"axes":[{"orient":"left","type":"linear"},{"orient":"bottom","type":"band"}],"series":[{"type":"bar","id":"serie_8dde22a1","dataId":"data_15006b73","stack":false,"percent":false,"direction":"vertical","xField":"x","yField":"y","name":"Freq"}],"title":{"text":"Title for the chart","subtext":"A subtitle to be placed under the title"}},"lazy":false},"evals":[],"jsHooks":[]}
 ```

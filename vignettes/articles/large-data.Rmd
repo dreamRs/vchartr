@@ -56,6 +56,20 @@ options(vchartr.sampling.threshold = 50000)
 ```
 
 
+## Many charts on a page
+
+When a page contains many charts (a long report, a Shiny tab with lots of charts), use `lazy = TRUE` to draw each chart only when it gets close to the visible part of the page: the page is displayed faster, and charts are drawn while scrolling. Charts in a hidden container (for example an inactive tab) are drawn when the container is shown. All remaining charts are drawn before the page is printed.
+
+```{r lazy, eval=FALSE}
+vchart(mtcars, lazy = TRUE) %>%
+  v_scatter(aes(wt, mpg))
+
+# or for all charts
+options(vchartr.lazy = TRUE)
+```
+
+Note that tools taking a screenshot of a whole page without scrolling it (like {webshot2}) only capture charts close to the top of the page.
+
 ## Tips
 
 * Only keep the variables needed: aesthetics are evaluated before data is sent, so unused columns are not included, but aggregating data in R (for example by hour instead of by minute) is always more efficient.

@@ -19,7 +19,8 @@ vmap <- function(data,
                  projection = NULL,
                  width = NULL, 
                  height = NULL, 
-                 elementId = NULL) {
+                 elementId = NULL,
+                 lazy = getOption("vchartr.lazy", default = FALSE)) {
   rlang::check_installed("geojsonio", reason = "to use `vmap()`.")
   specs <- list(type = "map", map = "mymap", ...)
   if (!is.null(mapping)) {
@@ -76,7 +77,8 @@ vmap <- function(data,
     map = list(
       name = "mymap",
       topojson = topojson
-    )
+    ),
+    lazy = isTRUE(lazy)
   )
   widget <- createWidget(
     name = "vchart",

@@ -1,3 +1,7 @@
+# vchartr 0.2.0.9000
+
+* `vchart()` and `vmap()`: new argument `lazy` to draw the chart only when it gets close to the visible part of the page, useful when a page contains many charts (the page is displayed faster, charts are drawn while scrolling, and charts in hidden tabs are drawn when the tab is shown). Default value can be set for all charts with `options(vchartr.lazy = TRUE)`.
+
 # vchartr 0.2.0
 
 * Copyright holders of the bundled JavaScript libraries (VisActor/Bytedance and dependencies) are now declared in `DESCRIPTION`, with full license notices in `inst/COPYRIGHTS` (generated with `npm run copyrights`).

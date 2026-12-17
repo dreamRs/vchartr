@@ -86,3 +86,28 @@ test_that("data.frames with dates or list columns are still sent by rows", {
   x <- vchartr:::encode_data_frames(data.frame(f = factor(c("a", "b"))))
   expect_identical(unclass(x$`__vchartr_columns__`$f), c("a", "b"))
 })
+
+
+test_that("lazy rendering option works", {
+  vc <- vchart()
+  expect_false(vc$x$lazy)
+
+  vc <- vchart(lazy = TRUE)
+  expect_true(vc$x$lazy)
+
+  # list of options
+  vc <- vchart(list(list(values = list(list(x = 1, y = 2)))), type = "bar", lazy = TRUE)
+  expect_true(vc$x$lazy)
+  expect_null(vc$x$specs$lazy)
+
+  # default value for all charts
+  op <- options(vchartr.lazy = TRUE)
+  on.exit(options(op))
+  vc <- vchart(mtcars) %>% v_scatter(aes(wt, mpg))
+  expect_true(vc$x$lazy)
+
+  # kept after facets and serialization
+  vc <- vc %>% v_facet_wrap(vars(cyl))
+  built <- htmlwidgets:::toJSON(vchartr:::vchart_prerender(vc)$x)
+  expect_true(jsonlite::fromJSON(built)$lazy)
+})

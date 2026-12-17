@@ -159,6 +159,7 @@ import "dayjs/locale/nn";
 import {format as d3_format, formatLocale as d3_format_locale} from "d3-format";
 
 import { timeTicks as vchartr_time_ticks } from "../modules/time-ticks.js";
+import * as lazy from "../modules/lazy.js";
 
 export { d3_format, d3_format_locale, dayjs, vchartr_time_ticks };
 
@@ -272,9 +273,22 @@ HTMLWidgets.widget({
       }
     }
 
-    return {
+    const widget = {
 
       renderValue: function(x) {
+        // Lazy rendering: draw the chart only when it gets close to the viewport
+        if (typeof vchart === "undefined" && x.lazy === true && lazy.isSupported()) {
+          lazy.whenVisible(el, () => {
+            widget.draw(x);
+          });
+          return;
+        }
+        lazy.cancel(el);
+        widget.draw(x);
+      },
+
+      // Draw the chart, or update it if it already exists
+      draw: function(x) {
 
         x = decodeDataFrames(x);
 
@@ -346,5 +360,7 @@ HTMLWidgets.widget({
       }
 
     };
+
+    return widget;
   }
 });

@@ -1,5 +1,8 @@
 # vchartr 0.2.0.9000
 
+* New `vchartProxy()` to update a chart in Shiny without re-rendering it, with `v_proxy_data()` (replace data), `v_proxy_specs()` (update options), `v_proxy_theme()` (change theme), `v_proxy_select()` (select elements) and `v_proxy_legend()` (select items in legend). Updates sent before a chart is drawn (e.g. with `lazy = TRUE`) are applied once the chart is drawn.
+* New Shiny inputs: `input$<outputId>_brush` (data selected with a brush), `input$<outputId>_datazoom` (range of a data zoom) and `input$<outputId>_legend` (items selected in legend).
+* New `v_specs_brush()` to select elements of a chart with the mouse.
 * `vchart()` and `vmap()`: new argument `lazy` to draw the chart only when it gets close to the visible part of the page, useful when a page contains many charts (the page is displayed faster, charts are drawn while scrolling, and charts in hidden tabs are drawn when the tab is shown). Default value can be set for all charts with `options(vchartr.lazy = TRUE)`.
 
 # vchartr 0.2.0

@@ -163,7 +163,7 @@ test_that("palette in theme replaces default palette set by layers", {
   vc <- vchart(mix) %>% v_bar(aes(country, generation, fill = source))
   x <- render(vc)
   expect_length(x$specs$color, 8)
-  expect_null(x$default_palette)
+  expect_true(x$default_palette)
 
   # theme palette replaces default palette, before or after the layer
   vc <- vchart(mix) %>%

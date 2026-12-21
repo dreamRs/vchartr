@@ -41,7 +41,21 @@ spanning several data points, e.g. a line),
 \item \code{serie_id}: the ID of the serie the element belongs to.
 }
 
+Other inputs are sent according to the components of the chart:
+\itemize{
+\item \verb{input$<outputId>_brush}: when an area is selected with a brush (see \code{\link[=v_specs_brush]{v_specs_brush()}}),
+a list with \code{data}, the data of the elements in the selected area
+(\code{NULL} when the selection is removed).
+\item \verb{input$<outputId>_datazoom}: when the range is changed with a data zoom
+(see \code{\link[=v_specs_datazoom]{v_specs_datazoom()}}), a list with \code{start} and \code{end} (position of the range,
+between 0 and 1) and \code{startValue} and \code{endValue} (values on the axis).
+\item \verb{input$<outputId>_legend}: when items are selected or unselected in a legend,
+the selected items.
+}
+
 Dates are sent as numbers (days since 1970-01-01 for \code{Date}, seconds for \code{POSIXct}).
+
+To update a chart without re-rendering it, see \code{\link[=vchartProxy]{vchartProxy()}}.
 }
 \examples{
 

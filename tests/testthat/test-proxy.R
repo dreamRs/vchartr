@@ -1,0 +1,113 @@
+
+# Fake Shiny session recording messages sent
+fake_session <- function(ns = "") {
+  env <- new.env()
+  env$messages <- list()
+  session <- list(
+    ns = function(id) if (is.null(id)) sub("-$", "", ns) else paste0(ns, id),
+    sendCustomMessage = function(type, message) {
+      env$messages[[length(env$messages) + 1]] <- list(type = type, message = message)
+    }
+  )
+  list(session = session, env = env)
+}
+
+last_message <- function(fake) {
+  msg <- fake$env$messages[[length(fake$env$messages)]]
+  expect_identical(msg$type, "vchartr-proxy")
+  msg$message
+}
+
+test_that("vchartProxy works", {
+  fake <- fake_session()
+  proxy <- vchartProxy("chart", session = fake$session)
+  expect_s3_class(proxy, "vchart_proxy")
+  expect_identical(proxy$id, "chart")
+
+  # in a module
+  fake <- fake_session(ns = "mod-")
+  proxy <- vchartProxy("chart", session = fake$session)
+  expect_identical(proxy$id, "mod-chart")
+  proxy <- vchartProxy("mod-chart", session = fake$session)
+  expect_identical(proxy$id, "mod-chart")
+
+  expect_error(vchartProxy("chart", session = NULL))
+  expect_error(v_proxy_specs(list(id = "chart"), title = list(text = "a")))
+})
+
+test_that("v_proxy_data works", {
+  fake <- fake_session()
+  proxy <- vchartProxy("chart", session = fake$session)
+  res <- v_proxy_data(proxy, mtcars, aes(wt, mpg, fill = factor(cyl)), data_id = "mydata")
+  expect_identical(res, proxy)
+  msg <- last_message(fake)
+  expect_identical(msg$id, "chart")
+  expect_identical(msg$method, "data")
+  expect_identical(msg$args$dataId, "mydata")
+  columns <- msg$args$values$`__vchartr_columns__`
+  expect_identical(names(columns), c("x", "y", "fill"))
+  expect_equal(as.numeric(columns$x), mtcars$wt)
+  expect_type(unclass(columns$fill), "character")
+
+  # without mapping, dates converted to numbers
+  df <- data.frame(x = as.Date("2024-01-01") + 0:1, y = 1:2)
+  v_proxy_data(proxy, df)
+  msg <- last_message(fake)
+  expect_null(msg$args$dataId)
+  columns <- msg$args$values$`__vchartr_columns__`
+  expect_equal(as.numeric(columns$x), as.numeric(df$x))
+})
+
+test_that("v_proxy_specs and v_proxy_theme work", {
+  fake <- fake_session()
+  proxy <- vchartProxy("chart", session = fake$session)
+
+  v_proxy_specs(proxy, title = list(text = "My title"))
+  msg <- last_message(fake)
+  expect_identical(msg$method, "specs")
+  expect_identical(msg$args$specs$title$text, "My title")
+
+  v_proxy_theme(proxy, .backgroundColor = "#000", .colorPalette = c("red", "blue"))
+  msg <- last_message(fake)
+  expect_identical(msg$method, "theme")
+  expect_identical(msg$args$theme$colorScheme$default$palette$backgroundColor, "#000")
+  expect_length(msg$args$theme$colorScheme$default$dataScheme[[1]]$scheme, 2)
+
+  v_proxy_theme(proxy)
+  msg <- last_message(fake)
+  expect_length(msg$args$theme, 0)
+})
+
+test_that("v_proxy_select and v_proxy_legend work", {
+  fake <- fake_session()
+  proxy <- vchartProxy("chart", session = fake$session)
+
+  v_proxy_select(proxy, x = c("a", "b"), fill = "c")
+  msg <- last_message(fake)
+  expect_identical(msg$method, "select")
+  columns <- msg$args$data$`__vchartr_columns__`
+  expect_equal(as.character(columns$x), c("a", "b"))
+  expect_equal(as.character(columns$fill), c("c", "c"))
+
+  v_proxy_select(proxy)
+  expect_null(last_message(fake)$args$data)
+  v_proxy_select(proxy, x = NULL)
+  expect_null(last_message(fake)$args$data)
+  expect_error(v_proxy_select(proxy, "a"))
+
+  v_proxy_legend(proxy, selected = "a", index = 2)
+  msg <- last_message(fake)
+  expect_identical(msg$method, "legend")
+  expect_equal(as.character(msg$args$selected), "a")
+  expect_equal(msg$args$index, 1)
+})
+
+test_that("v_specs_brush works", {
+  vc <- vchart(mtcars) %>%
+    v_scatter(aes(wt, mpg)) %>%
+    v_specs_brush(type = "x", removeOnClick = FALSE)
+  expect_identical(vc$x$specs$brush$brushType, "x")
+  expect_false(vc$x$specs$brush$removeOnClick)
+  expect_equal(vc$x$specs$brush$outOfBrush$fillOpacity, 0.2)
+  expect_error(v_specs_brush(vc, type = "circle"))
+})

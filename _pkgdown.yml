@@ -140,6 +140,7 @@ reference:
   - v_specs_crosshair
   - v_specs_indicator
   - v_specs_datazoom
+  - v_specs_brush
   - v_specs_player
   - v_specs_custom_mark
   - v_theme
@@ -158,6 +159,15 @@ reference:
 - title: Events
   contents:
   - v_event
+- title: Shiny proxy
+  desc: Update a chart in Shiny without re-rendering it.
+  contents:
+  - vchartProxy
+  - v_proxy_data
+  - v_proxy_specs
+  - v_proxy_theme
+  - v_proxy_select
+  - v_proxy_legend
 - title: Datasets
   contents:
   - co2_emissions

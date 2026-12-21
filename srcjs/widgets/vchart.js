@@ -223,6 +223,78 @@ function cleanDatum(datum) {
 }
 
 
+// Wait before sending a value to Shiny, for events fired continuously (e.g. while dragging)
+function debounce(fun, wait) {
+  let timeout = null;
+  return function(...args) {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => fun.apply(this, args), wait);
+  };
+}
+
+function hasDataScheme(theme) {
+  return theme !== null && typeof theme === "object" &&
+    theme.colorScheme && theme.colorScheme.default &&
+    typeof theme.colorScheme.default.dataScheme !== "undefined";
+}
+
+// Deep copy of a spec, keeping functions (e.g. formatters defined with JS())
+function cloneSpec(x) {
+  if (Array.isArray(x)) {
+    return x.map(cloneSpec);
+  }
+  if (x !== null && typeof x === "object" && Object.getPrototypeOf(x) === Object.prototype) {
+    const res = {};
+    Object.keys(x).forEach(key => {
+      res[key] = cloneSpec(x[key]);
+    });
+    return res;
+  }
+  return x;
+}
+
+function isPlainObject(x) {
+  return x !== null && typeof x === "object" && Object.getPrototypeOf(x) === Object.prototype;
+}
+
+// Merge options in a spec, as VChart does with updateSpec(spec, true):
+// objects are merged, elements of arrays are merged by position
+function mergeSpec(target, source) {
+  if (Array.isArray(target) && Array.isArray(source)) {
+    const res = target.slice();
+    source.forEach((value, i) => {
+      res[i] = i < target.length ? mergeSpec(target[i], value) : value;
+    });
+    return res;
+  }
+  if (isPlainObject(target) && isPlainObject(source)) {
+    const res = Object.assign({}, target);
+    Object.keys(source).forEach(key => {
+      res[key] = res.hasOwnProperty(key) ? mergeSpec(res[key], source[key]) : source[key];
+    });
+    return res;
+  }
+  return source;
+}
+
+// Proxy messages received before the widget is created
+const pendingMessages = {};
+
+if (HTMLWidgets.shinyMode) {
+  Shiny.addCustomMessageHandler("vchartr-proxy", msg => {
+    const widget = HTMLWidgets.find("#" + msg.id);
+    if (widget && typeof widget.proxy === "function") {
+      widget.proxy(msg.method, msg.args);
+    } else {
+      if (!pendingMessages.hasOwnProperty(msg.id)) {
+        pendingMessages[msg.id] = [];
+      }
+      pendingMessages[msg.id].push(msg);
+    }
+  });
+}
+
+
 HTMLWidgets.widget({
 
   name: "vchart",
@@ -235,6 +307,19 @@ HTMLWidgets.widget({
     let events = [];
     let select = null;
     let selectContainer = null;
+    // updates from proxies: applied one after the other, once the chart is drawn
+    let ready = Promise.resolve();
+    let pendingProxy = [];
+    // default palette set by layers, replaced by a palette set in theme
+    let defaultPalette = false;
+    let defaultColor = null;
+    // spec of the chart, as set from R and modified by proxies
+    // (vchart.getSpec() contains options from the theme, e.g. colors of texts)
+    let userSpec = null;
+    // theme set with v_proxy_theme()
+    let initialTheme = null;
+    let proxyTheme = null;
+    let proxyThemeCount = 0;
 
     // Containers are created once, then re-used when the widget is re-rendered
     el.style.display = "flex";
@@ -273,6 +358,84 @@ HTMLWidgets.widget({
       }
     }
 
+    function applyProxy(method, args) {
+      args = decodeDataFrames(args);
+      if (method === "data") {
+        const specData = [].concat(userSpec.data || []);
+        let id = args.dataId;
+        if (id === null || typeof id === "undefined") {
+          id = specData.length > 0 && specData[0] ? specData[0].id : null;
+        }
+        if (id === null || typeof id === "undefined") {
+          console.warn("vchartr: no data to update");
+          return null;
+        }
+        // keep the spec in sync, so data is not reverted by a later update of the spec
+        specData.forEach(d => {
+          if (d && d.id === id) {
+            d.values = args.values;
+          }
+        });
+        const values = cloneSpec(args.values);
+        // keep VChart spec in sync too (used internally on some updates)
+        [].concat(vchart.getSpec().data || []).forEach(d => {
+          if (d && d.id === id) {
+            d.values = values;
+          }
+        });
+        return vchart.updateData(id, values);
+      }
+      if (method === "specs") {
+        userSpec = mergeSpec(userSpec, args.specs);
+        return vchart.updateSpec(cloneSpec(userSpec));
+      }
+      if (method === "theme") {
+        // Theme is registered and set as current theme: updating spec.theme
+        // does not update the style of all components (e.g. title, legend)
+        let updateSpec = userSpec.hasOwnProperty("theme");
+        delete userSpec.theme;
+        if (defaultPalette) {
+          if (hasDataScheme(args.theme)) {
+            updateSpec = updateSpec || userSpec.hasOwnProperty("color");
+            delete userSpec.color;
+          } else if (defaultColor !== null && !userSpec.hasOwnProperty("color")) {
+            updateSpec = true;
+            userSpec.color = defaultColor;
+          }
+        }
+        const ThemeManager = VChart.ThemeManager;
+        const previousTheme = proxyTheme;
+        proxyThemeCount++;
+        proxyTheme = "vchartr_proxy_" + el.id + "_" + proxyThemeCount;
+        ThemeManager.registerTheme(proxyTheme, Object.assign({ type: "light" }, args.theme));
+        return (updateSpec ? vchart.updateSpec(cloneSpec(userSpec)) : Promise.resolve())
+          .then(() => vchart.setCurrentTheme(proxyTheme))
+          .then(() => {
+            if (previousTheme !== null) {
+              ThemeManager.removeTheme(previousTheme);
+            }
+          });
+      }
+      if (method === "select") {
+        if (args.data === null || args.data.length === 0) {
+          vchart.clearSelected();
+        } else {
+          vchart.setSelected(args.data);
+        }
+        return null;
+      }
+      if (method === "legend") {
+        vchart.setLegendSelectedDataByIndex(args.index, args.selected);
+        return null;
+      }
+      console.warn("vchartr: unknown proxy method " + method);
+      return null;
+    }
+
+    function sendInput(name, value, priority) {
+      Shiny.setInputValue(el.id + "_" + name, value, priority ? { priority: priority } : undefined);
+    }
+
     const widget = {
 
       renderValue: function(x) {
@@ -299,12 +462,36 @@ HTMLWidgets.widget({
           });
         }
 
+        defaultPalette = x.default_palette === true;
+        if (defaultPalette) {
+          defaultColor = x.default_color || x.specs.color || null;
+        }
+
+        userSpec = cloneSpec(x.specs);
+
         removeEvents();
         if (typeof vchart === "undefined") {
           vchart = new VChart(x.specs, { dom: chartContainer });
-          vchart.renderAsync();
+          initialTheme = vchart.getCurrentThemeName();
+          ready = vchart.renderAsync();
+          // apply updates received before the chart was drawn
+          if (pendingMessages.hasOwnProperty(el.id)) {
+            pendingMessages[el.id].forEach(msg => pendingProxy.push(msg));
+            delete pendingMessages[el.id];
+          }
+          pendingProxy.forEach(msg => widget.proxy(msg.method, msg.args));
+          pendingProxy = [];
         } else {
-          vchart.updateSpec(x.specs);
+          ready = vchart.updateSpec(x.specs);
+          // chart re-rendered: remove theme set with a proxy
+          if (proxyTheme !== null) {
+            const theme = proxyTheme;
+            proxyTheme = null;
+            ready = ready
+              .then(() => vchart.setCurrentTheme(initialTheme))
+              .then(() => VChart.ThemeManager.removeTheme(theme))
+              .catch(e => console.error(e));
+          }
         }
 
         if (x.hasOwnProperty("events")) {
@@ -327,6 +514,35 @@ HTMLWidgets.widget({
               },
               { priority: "event" }
             );
+          });
+
+          // Data selected with brush: input$<outputId>_brush
+          addEvent("brushEnd", null, params => {
+            const value = params.value || {};
+            sendInput("brush", {
+              data: cleanDatum(value.inBrushData || [])
+            });
+          });
+          addEvent("brushClear", null, () => {
+            sendInput("brush", null);
+          });
+
+          // Range displayed with data zoom: input$<outputId>_datazoom
+          addEvent("dataZoomChange", null, debounce(params => {
+            const value = params.value || {};
+            sendInput("datazoom", {
+              start: value.start,
+              end: value.end,
+              startValue: value.startValue,
+              endValue: value.endValue
+            });
+          }, 250));
+
+          // Items selected in legend: input$<outputId>_legend
+          addEvent("legendSelectedDataChange", null, params => {
+            if (params.model && typeof params.model.getSelectedData === "function") {
+              sendInput("legend", params.model.getSelectedData());
+            }
           });
         }
 
@@ -357,6 +573,17 @@ HTMLWidgets.widget({
 
       getChart: function() {
         return vchart;
+      },
+
+      // Updates from vchartProxy()
+      proxy: function(method, args) {
+        if (typeof vchart === "undefined") {
+          pendingProxy.push({ method: method, args: args });
+          return;
+        }
+        ready = ready
+          .then(() => applyProxy(method, args))
+          .catch(e => console.error(e));
       }
 
     };

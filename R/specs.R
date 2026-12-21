@@ -498,3 +498,45 @@ v_specs_datazoom <- function(vc,
 }
 
 
+
+
+#' Add brush to a chart
+#'
+#' Brush allows to select elements of a chart by drawing an area with the mouse.
+#'  In Shiny, the data of selected elements is available in `input$<outputId>_brush`
+#'  (see [vchart-shiny]).
+#'
+#' @param vc A chart created with [vchart()].
+#' @param type Type of brush: `"rect"` (select an area), `"x"` (select a range on horizontal axis),
+#'  `"y"` (select a range on vertical axis) or `"polygon"` (free selection).
+#' @param in_brush,out_of_brush Style for elements inside / outside of the selection.
+#' @param ... Additional parameters for brush property,
+#'  see [online documentation](https://www.visactor.io/vchart/option/commonChart#brush).
+#'
+#' @return A [vchart()] `htmlwidget` object.
+#' @export
+#'
+#' @example examples/brush.R
+v_specs_brush <- function(vc,
+                          type = c("rect", "x", "y", "polygon"),
+                          in_brush = NULL,
+                          out_of_brush = list(fillOpacity = 0.2, strokeOpacity = 0.2),
+                          ...) {
+  stopifnot(
+    "'vc' must be a chart constructed with vchart()" = inherits(vc, "vchart")
+  )
+  type <- match.arg(type)
+  v_specs(
+    vc = vc,
+    brush = modifyList(
+      list_(
+        brushType = type,
+        brushMode = "single",
+        removeOnClick = TRUE,
+        inBrush = in_brush,
+        outOfBrush = out_of_brush
+      ),
+      list(...)
+    )
+  )
+}

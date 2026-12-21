@@ -11,7 +11,19 @@
 #'     spanning several data points, e.g. a line),
 #'   * `serie_id`: the ID of the serie the element belongs to.
 #'
+#' Other inputs are sent according to the components of the chart:
+#'   * `input$<outputId>_brush`: when an area is selected with a brush (see [v_specs_brush()]),
+#'     a list with `data`, the data of the elements in the selected area
+#'     (`NULL` when the selection is removed).
+#'   * `input$<outputId>_datazoom`: when the range is changed with a data zoom
+#'     (see [v_specs_datazoom()]), a list with `start` and `end` (position of the range,
+#'     between 0 and 1) and `startValue` and `endValue` (values on the axis).
+#'   * `input$<outputId>_legend`: when items are selected or unselected in a legend,
+#'     the selected items.
+#'
 #' Dates are sent as numbers (days since 1970-01-01 for `Date`, seconds for `POSIXct`).
+#'
+#' To update a chart without re-rendering it, see [vchartProxy()].
 #'
 #' @inheritParams htmlwidgets::shinyWidgetOutput
 #' @inheritParams htmlwidgets::shinyRenderWidget

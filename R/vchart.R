@@ -88,9 +88,13 @@ vchart_prerender <- function(widget) {
   widget <- apply_global_theme(widget)
   # a palette defined in theme replaces the default palette set by layers
   theme_palette <- widget$x$specs$theme$colorScheme$default$dataScheme
-  if (isTRUE(widget$x$default_palette) && !is.null(theme_palette))
+  if (isTRUE(widget$x$default_palette) && !is.null(theme_palette)) {
+    # kept to restore the default palette if theme is changed with a proxy
+    widget$x$default_color <- widget$x$specs$color
     widget$x$specs$color <- NULL
-  widget$x$default_palette <- NULL
+  }
+  if (!isTRUE(widget$x$default_palette))
+    widget$x$default_palette <- NULL
   widget$x <- encode_data_frames(widget$x)
   return(widget)
 }

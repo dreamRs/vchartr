@@ -66,6 +66,11 @@
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_line.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_pie.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_progress.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/v_proxy_data.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/v_proxy_legend.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/v_proxy_select.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/v_proxy_specs.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/v_proxy_theme.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_radar.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_sankey.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_scale_size.html</loc></url>
@@ -73,6 +78,7 @@
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_smooth.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_specs.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_specs_axes.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/v_specs_brush.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_specs_colors.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_specs_crosshair.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_specs_custom_mark.html</loc></url>
@@ -90,6 +96,7 @@
 <url><loc>https://dreamrs.github.io/vchartr/reference/vars.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/vchart-shiny.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/vchart.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/vchartProxy.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/vchartr-package.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/vmap.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/world_electricity.html</loc></url>

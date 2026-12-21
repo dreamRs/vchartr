@@ -115,7 +115,16 @@ is useful if you want to save an expression in a variable.</p></dd>
 in <code>input$&lt;outputId&gt;_click</code>, a list with:</p><ul><li><p><code>data</code>: the data of the clicked element (or a list of data for elements
 spanning several data points, e.g. a line),</p></li>
 <li><p><code>serie_id</code>: the ID of the serie the element belongs to.</p></li>
+</ul><p>Other inputs are sent according to the components of the chart:</p><ul><li><p><code>input$&lt;outputId&gt;_brush</code>: when an area is selected with a brush (see <code><a href="v_specs_brush.html">v_specs_brush()</a></code>),
+a list with <code>data</code>, the data of the elements in the selected area
+(<code>NULL</code> when the selection is removed).</p></li>
+<li><p><code>input$&lt;outputId&gt;_datazoom</code>: when the range is changed with a data zoom
+(see <code><a href="v_specs_datazoom.html">v_specs_datazoom()</a></code>), a list with <code>start</code> and <code>end</code> (position of the range,
+between 0 and 1) and <code>startValue</code> and <code>endValue</code> (values on the axis).</p></li>
+<li><p><code>input$&lt;outputId&gt;_legend</code>: when items are selected or unselected in a legend,
+the selected items.</p></li>
 </ul><p>Dates are sent as numbers (days since 1970-01-01 for <code>Date</code>, seconds for <code>POSIXct</code>).</p>
+<p>To update a chart without re-rendering it, see <code><a href="vchartProxy.html">vchartProxy()</a></code>.</p>
     </div>
 
     <div class="section level2">

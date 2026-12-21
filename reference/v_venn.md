@@ -70,7 +70,7 @@ data.frame(
   vchart() %>% 
   v_venn(aes(sets = sets, value = value))
 
-{"x":{"specs":{"type":"common","data":[{"id":"data_70eb912e","values":[{"sets":["A"],"value":5},{"sets":["B"],"value":10},{"sets":["A","B"],"value":4}]}],"series":[{"type":"venn","id":"serie_dd80f41f","dataId":"data_70eb912e","categoryField":"sets","valueField":"value"}]},"lazy":false},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"common","data":[{"id":"data_8f07c8f2","values":[{"sets":["A"],"value":5},{"sets":["B"],"value":10},{"sets":["A","B"],"value":4}]}],"series":[{"type":"venn","id":"serie_492541c5","dataId":"data_8f07c8f2","categoryField":"sets","valueField":"value"}]},"lazy":false},"evals":[],"jsHooks":[]}
 # with more sets 
 data.frame(
   sets = c("A", "B", "C", "A,B", "A,C", "B,C", "A,B,C"),
@@ -79,7 +79,7 @@ data.frame(
   vchart() %>% 
   v_venn(aes(sets = sets, value = value))
 
-{"x":{"specs":{"type":"common","data":[{"id":"data_7a36640d","values":[{"sets":["A"],"value":8},{"sets":["B"],"value":10},{"sets":["C"],"value":12},{"sets":["A","B"],"value":4},{"sets":["A","C"],"value":4},{"sets":["B","C"],"value":4},{"sets":["A","B","C"],"value":2}]}],"series":[{"type":"venn","id":"serie_cbddc560","dataId":"data_7a36640d","categoryField":"sets","valueField":"value"}]},"lazy":false},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"common","data":[{"id":"data_27ff2fc1","values":[{"sets":["A"],"value":8},{"sets":["B"],"value":10},{"sets":["C"],"value":12},{"sets":["A","B"],"value":4},{"sets":["A","C"],"value":4},{"sets":["B","C"],"value":4},{"sets":["A","B","C"],"value":2}]}],"series":[{"type":"venn","id":"serie_cf9ff228","dataId":"data_27ff2fc1","categoryField":"sets","valueField":"value"}]},"lazy":false},"evals":[],"jsHooks":[]}
 
 # More complex example
 set.seed(20190708)

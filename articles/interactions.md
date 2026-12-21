@@ -152,3 +152,110 @@ Clicking on the bar for China returns:
 This can be used to filter other outputs, or to drill down in data. Note
 that dates are sent as numbers: days since 1970-01-01 for `Date`,
 seconds for `POSIXct`.
+
+### Brush, data zoom and legend
+
+Other inputs are available depending on the components of the chart:
+
+- `input$<outputId>_brush`: data of the elements selected with a brush.
+  Add a brush with
+  [`v_specs_brush()`](https://dreamrs.github.io/vchartr/reference/v_specs_brush.md),
+  use `type = "x"` to select a range on the horizontal axis, or
+  `type = "polygon"` for a free selection. The value is `NULL` when the
+  selection is removed.
+- `input$<outputId>_datazoom`: range displayed with a data zoom (see
+  [`v_specs_datazoom()`](https://dreamrs.github.io/vchartr/reference/v_specs_datazoom.md)),
+  with `start` and `end` (position between 0 and 1) and `startValue` and
+  `endValue` (values on the axis).
+- `input$<outputId>_legend`: items selected in the legend, when the user
+  clicks on it.
+
+``` r
+
+library(shiny)
+library(vchartr)
+
+ui <- fluidPage(
+  vchartOutput("chart"),
+  tableOutput("selected")
+)
+
+server <- function(input, output, session) {
+  output$chart <- renderVchart({
+    vchart(palmerpenguins::penguins) %>%
+      v_scatter(aes(bill_length_mm, bill_depth_mm, color = species)) %>%
+      v_specs_brush()
+  })
+  output$selected <- renderTable({
+    req(input$chart_brush)
+    do.call(rbind, lapply(input$chart_brush$data, as.data.frame))
+  })
+}
+
+shinyApp(ui, server)
+```
+
+### Update a chart with a proxy
+
+Re-rendering a chart sends all its options and data to the browser. To
+change only one aspect of a chart already displayed, use
+[`vchartProxy()`](https://dreamrs.github.io/vchartr/reference/vchartProxy.md)
+with one of these functions:
+
+- [`v_proxy_data()`](https://dreamrs.github.io/vchartr/reference/v_proxy_data.md):
+  replace data (use the `data_id` argument of layer functions to
+  identify the data to update).
+- [`v_proxy_specs()`](https://dreamrs.github.io/vchartr/reference/v_proxy_specs.md):
+  update options (title, axes, labels, …), merged with current options.
+- [`v_proxy_theme()`](https://dreamrs.github.io/vchartr/reference/v_proxy_theme.md):
+  change the theme, e.g. to switch to a dark mode.
+- [`v_proxy_select()`](https://dreamrs.github.io/vchartr/reference/v_proxy_select.md):
+  set elements in selected state.
+- [`v_proxy_legend()`](https://dreamrs.github.io/vchartr/reference/v_proxy_legend.md):
+  choose items selected in the legend.
+
+``` r
+
+library(shiny)
+library(vchartr)
+
+ui <- fluidPage(
+  actionButton("update", "Random data"),
+  checkboxInput("dark", "Dark mode"),
+  vchartOutput("chart")
+)
+
+server <- function(input, output, session) {
+  mix <- subset(electricity_mix, country == "France")
+
+  output$chart <- renderVchart({
+    vchart(mix) %>%
+      v_bar(aes(source, generation, fill = type), data_id = "mix")
+  })
+
+  observeEvent(input$update, {
+    mix$generation <- runif(nrow(mix), 0, 400)
+    vchartProxy("chart") %>%
+      v_proxy_data(mix, aes(source, generation, fill = type), data_id = "mix")
+  })
+
+  observeEvent(input$dark, {
+    if (input$dark) {
+      vchartProxy("chart") %>%
+        v_proxy_theme(.backgroundColor = "#1B1E23", .primaryFontColor = "#FDFDFD")
+    } else {
+      vchartProxy("chart") %>%
+        v_proxy_theme()
+    }
+  }, ignoreInit = TRUE)
+}
+
+shinyApp(ui, server)
+```
+
+Updates made with a proxy are animated and keep the state of the chart
+(zoom, selection, …). They are lost if the chart is re-rendered with
+[`renderVchart()`](https://dreamrs.github.io/vchartr/reference/vchart-shiny.md).
+See
+[`?vchartProxy`](https://dreamrs.github.io/vchartr/reference/vchartProxy.md)
+for a complete example.

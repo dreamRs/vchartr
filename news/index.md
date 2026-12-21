@@ -2,6 +2,26 @@
 
 ## vchartr 0.2.0.9000
 
+- New
+  [`vchartProxy()`](https://dreamrs.github.io/vchartr/reference/vchartProxy.md)
+  to update a chart in Shiny without re-rendering it, with
+  [`v_proxy_data()`](https://dreamrs.github.io/vchartr/reference/v_proxy_data.md)
+  (replace data),
+  [`v_proxy_specs()`](https://dreamrs.github.io/vchartr/reference/v_proxy_specs.md)
+  (update options),
+  [`v_proxy_theme()`](https://dreamrs.github.io/vchartr/reference/v_proxy_theme.md)
+  (change theme),
+  [`v_proxy_select()`](https://dreamrs.github.io/vchartr/reference/v_proxy_select.md)
+  (select elements) and
+  [`v_proxy_legend()`](https://dreamrs.github.io/vchartr/reference/v_proxy_legend.md)
+  (select items in legend). Updates sent before a chart is drawn
+  (e.g. with `lazy = TRUE`) are applied once the chart is drawn.
+- New Shiny inputs: `input$<outputId>_brush` (data selected with a
+  brush), `input$<outputId>_datazoom` (range of a data zoom) and
+  `input$<outputId>_legend` (items selected in legend).
+- New
+  [`v_specs_brush()`](https://dreamrs.github.io/vchartr/reference/v_specs_brush.md)
+  to select elements of a chart with the mouse.
 - [`vchart()`](https://dreamrs.github.io/vchartr/reference/vchart.md)
   and [`vmap()`](https://dreamrs.github.io/vchartr/reference/vmap.md):
   new argument `lazy` to draw the chart only when it gets close to the

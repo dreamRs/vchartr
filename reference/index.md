@@ -124,6 +124,9 @@ Configure axes, colors and sizes according to data.
 - [`v_specs_datazoom()`](https://dreamrs.github.io/vchartr/reference/v_specs_datazoom.md)
   : Add data zoom to a chart
 
+- [`v_specs_brush()`](https://dreamrs.github.io/vchartr/reference/v_specs_brush.md)
+  : Add brush to a chart
+
 - [`v_specs_player()`](https://dreamrs.github.io/vchartr/reference/v_specs_player.md)
   : Set player options
 
@@ -164,6 +167,23 @@ Format numbers and dates in labels and tooltips.
 
 - [`v_event()`](https://dreamrs.github.io/vchartr/reference/v_event.md)
   : VChart events
+
+## Shiny proxy
+
+Update a chart in Shiny without re-rendering it.
+
+- [`vchartProxy()`](https://dreamrs.github.io/vchartr/reference/vchartProxy.md)
+  : Proxy for vchart in Shiny
+- [`v_proxy_data()`](https://dreamrs.github.io/vchartr/reference/v_proxy_data.md)
+  : Update data of a chart with a proxy
+- [`v_proxy_specs()`](https://dreamrs.github.io/vchartr/reference/v_proxy_specs.md)
+  : Update options of a chart with a proxy
+- [`v_proxy_theme()`](https://dreamrs.github.io/vchartr/reference/v_proxy_theme.md)
+  : Update theme of a chart with a proxy
+- [`v_proxy_select()`](https://dreamrs.github.io/vchartr/reference/v_proxy_select.md)
+  : Select elements of a chart with a proxy
+- [`v_proxy_legend()`](https://dreamrs.github.io/vchartr/reference/v_proxy_legend.md)
+  : Set visible items of a legend with a proxy
 
 ## Datasets
 

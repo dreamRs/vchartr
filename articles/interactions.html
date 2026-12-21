@@ -229,6 +229,115 @@ modified in place (with an animation) instead of being redrawn:</p>
 Note that dates are sent as numbers: days since 1970-01-01 for
 <code>Date</code>, seconds for <code>POSIXct</code>.</p>
 </div>
+<div class="section level3">
+<h3 id="brush-data-zoom-and-legend">Brush, data zoom and legend<a class="anchor" aria-label="anchor" href="#brush-data-zoom-and-legend"></a>
+</h3>
+<p>Other inputs are available depending on the components of the
+chart:</p>
+<ul>
+<li>
+<code>input$&lt;outputId&gt;_brush</code>: data of the elements
+selected with a brush. Add a brush with <code><a href="../reference/v_specs_brush.html">v_specs_brush()</a></code>,
+use <code>type = "x"</code> to select a range on the horizontal axis, or
+<code>type = "polygon"</code> for a free selection. The value is
+<code>NULL</code> when the selection is removed.</li>
+<li>
+<code>input$&lt;outputId&gt;_datazoom</code>: range displayed with a
+data zoom (see <code><a href="../reference/v_specs_datazoom.html">v_specs_datazoom()</a></code>), with <code>start</code>
+and <code>end</code> (position between 0 and 1) and
+<code>startValue</code> and <code>endValue</code> (values on the
+axis).</li>
+<li>
+<code>input$&lt;outputId&gt;_legend</code>: items selected in the
+legend, when the user clicks on it.</li>
+</ul>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dreamrs.github.io/vchartr/">vchartr</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/vchart-shiny.html">vchartOutput</a></span><span class="op">(</span><span class="st">"chart"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/renderTable.html" class="external-link">tableOutput</a></span><span class="op">(</span><span class="st">"selected"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">output</span><span class="op">$</span><span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/vchart-shiny.html">renderVchart</a></span><span class="op">(</span><span class="op">{</span></span>
+<span>    <span class="fu"><a href="../reference/vchart.html">vchart</a></span><span class="op">(</span><span class="fu">palmerpenguins</span><span class="fu">::</span><span class="va"><a href="https://allisonhorst.github.io/palmerpenguins/reference/penguins.html" class="external-link">penguins</a></span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>      <span class="fu"><a href="../reference/v_scatter.html">v_scatter</a></span><span class="op">(</span><span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span><span class="va">bill_length_mm</span>, <span class="va">bill_depth_mm</span>, color <span class="op">=</span> <span class="va">species</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>      <span class="fu"><a href="../reference/v_specs_brush.html">v_specs_brush</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span>  <span class="va">output</span><span class="op">$</span><span class="va">selected</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/renderTable.html" class="external-link">renderTable</a></span><span class="op">(</span><span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/req.html" class="external-link">req</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">chart_brush</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">chart_brush</span><span class="op">$</span><span class="va">data</span>, <span class="va">as.data.frame</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="update-a-chart-with-a-proxy">Update a chart with a proxy<a class="anchor" aria-label="anchor" href="#update-a-chart-with-a-proxy"></a>
+</h3>
+<p>Re-rendering a chart sends all its options and data to the browser.
+To change only one aspect of a chart already displayed, use
+<code><a href="../reference/vchartProxy.html">vchartProxy()</a></code> with one of these functions:</p>
+<ul>
+<li>
+<code><a href="../reference/v_proxy_data.html">v_proxy_data()</a></code>: replace data (use the
+<code>data_id</code> argument of layer functions to identify the data to
+update).</li>
+<li>
+<code><a href="../reference/v_proxy_specs.html">v_proxy_specs()</a></code>: update options (title, axes, labels,
+…), merged with current options.</li>
+<li>
+<code><a href="../reference/v_proxy_theme.html">v_proxy_theme()</a></code>: change the theme, e.g. to switch to a
+dark mode.</li>
+<li>
+<code><a href="../reference/v_proxy_select.html">v_proxy_select()</a></code>: set elements in selected state.</li>
+<li>
+<code><a href="../reference/v_proxy_legend.html">v_proxy_legend()</a></code>: choose items selected in the
+legend.</li>
+</ul>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dreamrs.github.io/vchartr/">vchartr</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/actionButton.html" class="external-link">actionButton</a></span><span class="op">(</span><span class="st">"update"</span>, <span class="st">"Random data"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/checkboxInput.html" class="external-link">checkboxInput</a></span><span class="op">(</span><span class="st">"dark"</span>, <span class="st">"Dark mode"</span><span class="op">)</span>,</span>
+<span>  <span class="fu"><a href="../reference/vchart-shiny.html">vchartOutput</a></span><span class="op">(</span><span class="st">"chart"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">mix</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">electricity_mix</span>, <span class="va">country</span> <span class="op">==</span> <span class="st">"France"</span><span class="op">)</span></span>
+<span></span>
+<span>  <span class="va">output</span><span class="op">$</span><span class="va">chart</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/vchart-shiny.html">renderVchart</a></span><span class="op">(</span><span class="op">{</span></span>
+<span>    <span class="fu"><a href="../reference/vchart.html">vchart</a></span><span class="op">(</span><span class="va">mix</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>      <span class="fu"><a href="../reference/v_bar.html">v_bar</a></span><span class="op">(</span><span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span><span class="va">source</span>, <span class="va">generation</span>, fill <span class="op">=</span> <span class="va">type</span><span class="op">)</span>, data_id <span class="op">=</span> <span class="st">"mix"</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">update</span>, <span class="op">{</span></span>
+<span>    <span class="va">mix</span><span class="op">$</span><span class="va">generation</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">mix</span><span class="op">)</span>, <span class="fl">0</span>, <span class="fl">400</span><span class="op">)</span></span>
+<span>    <span class="fu"><a href="../reference/vchartProxy.html">vchartProxy</a></span><span class="op">(</span><span class="st">"chart"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>      <span class="fu"><a href="../reference/v_proxy_data.html">v_proxy_data</a></span><span class="op">(</span><span class="va">mix</span>, <span class="fu"><a href="../reference/aes.html">aes</a></span><span class="op">(</span><span class="va">source</span>, <span class="va">generation</span>, fill <span class="op">=</span> <span class="va">type</span><span class="op">)</span>, data_id <span class="op">=</span> <span class="st">"mix"</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span></span>
+<span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">dark</span>, <span class="op">{</span></span>
+<span>    <span class="kw">if</span> <span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">dark</span><span class="op">)</span> <span class="op">{</span></span>
+<span>      <span class="fu"><a href="../reference/vchartProxy.html">vchartProxy</a></span><span class="op">(</span><span class="st">"chart"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>        <span class="fu"><a href="../reference/v_proxy_theme.html">v_proxy_theme</a></span><span class="op">(</span>.backgroundColor <span class="op">=</span> <span class="st">"#1B1E23"</span>, .primaryFontColor <span class="op">=</span> <span class="st">"#FDFDFD"</span><span class="op">)</span></span>
+<span>    <span class="op">}</span> <span class="kw">else</span> <span class="op">{</span></span>
+<span>      <span class="fu"><a href="../reference/vchartProxy.html">vchartProxy</a></span><span class="op">(</span><span class="st">"chart"</span><span class="op">)</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
+<span>        <span class="fu"><a href="../reference/v_proxy_theme.html">v_proxy_theme</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>    <span class="op">}</span></span>
+<span>  <span class="op">}</span>, ignoreInit <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/shinyApp.html" class="external-link">shinyApp</a></span><span class="op">(</span><span class="va">ui</span>, <span class="va">server</span><span class="op">)</span></span></code></pre></div>
+<p>Updates made with a proxy are animated and keep the state of the
+chart (zoom, selection, …). They are lost if the chart is re-rendered
+with <code><a href="../reference/vchart-shiny.html">renderVchart()</a></code>. See <code><a href="../reference/vchartProxy.html">?vchartProxy</a></code> for a
+complete example.</p>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

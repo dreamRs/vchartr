@@ -90,13 +90,7 @@ v_scale_date <- function(vc,
 
   args <- list(...)
 
-  aesthetic <- switch(
-    position,
-    "bottom" = "x",
-    "top" = "x",
-    "right" = "y",
-    "left" = "y"
-  )
+  aesthetic <- position_aesthetics(vc, position)
 
   x <- get_aes_data(extract_data(vc), aesthetic)
   
@@ -174,17 +168,7 @@ v_scale_date <- function(vc,
   ))
   axis_args <- modifyList(axis_args, drop_args(args, c("tick", "label", "grid")))
   vc <- exec(v_specs_axes, vc = vc, position = position, !!!axis_args)
-  v_specs_tooltip(
-    vc = vc,
-    dimension = list(
-      title = list(
-        value = label_format_date(date_labels_tooltip)
-      ),
-      content = list(
-        key = tooltip_key_default()
-      )
-    )
-  )
+  tooltip_date(vc, aesthetic, label_format_date(date_labels_tooltip))
 }
 
 
@@ -268,18 +252,12 @@ v_scale_datetime <- function(vc,
 
   args <- list(...)
 
-  aesthetic <- switch(
-    position,
-    "bottom" = "x",
-    "top" = "x",
-    "right" = "y",
-    "left" = "y"
-  )
+  aesthetic <- position_aesthetics(vc, position)
 
   # use timezone of the data if none provided
   if (is.null(tz))
     tz <- vc$x$tz
-  if (!is.null(tz) && identical(aesthetic, "x"))
+  if (!is.null(tz) && identical(aesthetic[1], "x"))
     vc$x$tz <- tz
 
   x <- get_aes_data(extract_data(vc), aesthetic)
@@ -358,17 +336,7 @@ v_scale_datetime <- function(vc,
   ))
   axis_args <- modifyList(axis_args, drop_args(args, c("tick", "label", "grid")))
   vc <- exec(v_specs_axes, vc = vc, position = position, !!!axis_args)
-  v_specs_tooltip(
-    vc = vc,
-    dimension = list(
-      title = list(
-        value = label_format_datetime(date_labels_tooltip, tz = tz)
-      ),
-      content = list(
-        key = tooltip_key_default()
-      )
-    )
-  )
+  tooltip_date(vc, aesthetic, label_format_datetime(date_labels_tooltip, tz = tz))
 }
 
 
@@ -1031,3 +999,53 @@ v_scale_size <- function(vc,
   return(vc)
 }
 
+
+
+
+# Aesthetics displayed on the axis at a position:
+#  horizontal series (e.g. bars with direction = "horizontal") display `y` on bottom axis,
+#  ranges (`ymin`/`ymax`) are displayed on the same axis as `y`.
+position_aesthetics <- function(vc, position) {
+  aesthetic <- if (position %in% c("bottom", "top")) "x" else "y"
+  horizontal <- any(vapply(
+    X = vc$x$specs$series %||% list(),
+    FUN = function(serie) identical(serie$direction, "horizontal"),
+    FUN.VALUE = logical(1)
+  ))
+  if (horizontal)
+    aesthetic <- if (aesthetic == "x") "y" else "x"
+  c(aesthetic, paste0(aesthetic, c("min", "max")))
+}
+
+
+
+# Tooltip for a date axis:
+#  * dates in dimension (e.g. x axis of a line chart): format title of the tooltip
+#  * dates in values (e.g. Gantt chart): format values, as a range for `ymin`/`ymax`
+tooltip_date <- function(vc, aesthetic, format) {
+  if (identical(aesthetic[1], "x")) {
+    return(v_specs_tooltip(
+      vc = vc,
+      dimension = list(
+        title = list(value = format),
+        content = list(key = tooltip_key_default())
+      )
+    ))
+  }
+  value <- JS(
+    "(function() {",
+    sprintf("const fmt = %s;", format),
+    "return value => {",
+    "if (value === null || typeof value !== 'object') return fmt(value);",
+    "if (value.hasOwnProperty('ymin') && value.hasOwnProperty('ymax')) return fmt(value.ymin) + ' - ' + fmt(value.ymax);",
+    "if (value.hasOwnProperty('y')) return fmt(value.y);",
+    "return value;",
+    "};",
+    "})()"
+  )
+  v_specs_tooltip(
+    vc = vc,
+    dimension = list(content = list(key = tooltip_key_default(), value = value)),
+    mark = list(content = list(key = tooltip_key_default(), value = value))
+  )
+}

@@ -120,6 +120,9 @@ reference:
   - v_wordcloud
   - v_gauge
   - v_progress
+  - v_funnel
+  - v_rose
+  - v_liquid
 - title: Scales
   desc: Configure axes, colors and sizes according to data.
   contents:

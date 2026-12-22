@@ -253,8 +253,9 @@ server <- function(input, output, session) {
 shinyApp(ui, server)
 ```
 
-Updates made with a proxy are animated and keep the state of the chart
-(zoom, selection, …). They are lost if the chart is re-rendered with
+Updates made with a proxy are animated and keep the range displayed with
+a data zoom and the value chosen in the select menu (`select`
+aesthetic). They are lost if the chart is re-rendered with
 [`renderVchart()`](https://dreamrs.github.io/vchartr/reference/vchart-shiny.md).
 See
 [`?vchartProxy`](https://dreamrs.github.io/vchartr/reference/vchartProxy.md)

@@ -42,6 +42,10 @@
   page is displayed faster, charts are drawn while scrolling, and charts
   in hidden tabs are drawn when the tab is shown). Default value can be
   set for all charts with `options(vchartr.lazy = TRUE)`.
+- Shiny: charts removed from the page (e.g. with
+  [`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) or
+  [`removeUI()`](https://rdrr.io/pkg/shiny/man/insertUI.html)) are now
+  released, instead of staying in memory.
 
 ## vchartr 0.2.0
 

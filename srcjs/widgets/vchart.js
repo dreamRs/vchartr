@@ -283,16 +283,50 @@ const pendingMessages = {};
 
 if (HTMLWidgets.shinyMode) {
   Shiny.addCustomMessageHandler("vchartr-proxy", msg => {
-    const widget = HTMLWidgets.find("#" + msg.id);
+    // options defined with JS() in R
+    [].concat(msg.evals || []).forEach(member => {
+      HTMLWidgets.evaluateStringMember(msg.args, member);
+    });
+    const el = document.getElementById(msg.id);
+    const widget = el !== null ? HTMLWidgets.getInstance(el) : null;
     if (widget && typeof widget.proxy === "function") {
       widget.proxy(msg.method, msg.args);
     } else {
       if (!pendingMessages.hasOwnProperty(msg.id)) {
         pendingMessages[msg.id] = [];
       }
+      msg.received = Date.now();
       pendingMessages[msg.id].push(msg);
     }
   });
+
+  if (window.jQuery) {
+    // Once Shiny is idle, forget messages sent to charts that are not in the page:
+    // they must not be applied to a chart created later with the same ID.
+    // Wait a bit since Shiny can be idle just before the UI containing the chart is inserted.
+    const DELAY = 1000;
+    window.jQuery(document).on("shiny:idle", () => {
+      setTimeout(() => {
+        if (document.documentElement.classList.contains("shiny-busy")) {
+          return; // checked next time Shiny is idle
+        }
+        Object.keys(pendingMessages).forEach(id => {
+          const last = pendingMessages[id][pendingMessages[id].length - 1];
+          if (document.getElementById(id) === null && Date.now() - last.received >= DELAY) {
+            console.warn("vchartr: no chart with ID '" + id + "', update with proxy is ignored");
+            delete pendingMessages[id];
+          }
+        });
+      }, DELAY + 100);
+    });
+    // Event triggered when an element is removed from the page with jQuery (as Shiny does
+    // with renderUI(), removeUI(), modals, ...), but not when it's only moved
+    window.jQuery.event.special.vchartrRemoved = {
+      remove: handleObj => {
+        handleObj.handler();
+      }
+    };
+  }
 }
 
 
@@ -321,6 +355,8 @@ HTMLWidgets.widget({
     let initialTheme = null;
     let proxyTheme = null;
     let proxyThemeCount = 0;
+    // true once the element is removed from the page
+    let released = false;
 
     // Containers are created once, then re-used when the widget is re-rendered
     el.style.display = "flex";
@@ -359,7 +395,76 @@ HTMLWidgets.widget({
       }
     }
 
+    // Replace data in the spec of the chart, so data is not reverted
+    // by a later update of the spec. Returns false if there is no data with this ID.
+    function setSpecData(id, values) {
+      let found = false;
+      [].concat(userSpec.data || []).forEach(d => {
+        if (d && d.id === id) {
+          d.values = values;
+          found = true;
+        }
+      });
+      // keep VChart spec in sync too (used internally on some updates)
+      [].concat(vchart.getSpec().data || []).forEach(d => {
+        if (d && d.id === id) {
+          d.values = cloneSpec(values);
+        }
+      });
+      return found;
+    }
+
+    function getZooms() {
+      const chart = vchart.getChart();
+      return chart ? chart.getComponentsByType("dataZoom") : [];
+    }
+
+    // Update the chart with fun() and restore the range displayed with data zoom,
+    // which is lost or not in sync with the slider after an update
+    function keepZoom(fun) {
+      const ranges = getZooms().map(zoom => [zoom._start, zoom._end]);
+      return Promise.resolve(fun()).then(() => {
+        if (released) {
+          return;
+        }
+        getZooms().forEach((zoom, i) => {
+          const range = ranges[i];
+          if (range && typeof range[0] === "number" && (range[0] > 0 || range[1] < 1)) {
+            zoom.setStartAndEnd(range[0], range[1], ["percent", "percent"]);
+          }
+        });
+      });
+    }
+
+    // Free memory when the chart is removed from the page
+    function release() {
+      if (released) {
+        return;
+      }
+      released = true;
+      lazy.cancel(el);
+      removeSelect();
+      pendingProxy = [];
+      if (typeof vchart !== "undefined") {
+        removeEvents();
+        vchart.release();
+        vchart = undefined;
+      }
+      if (proxyTheme !== null) {
+        VChart.ThemeManager.removeTheme(proxyTheme);
+        proxyTheme = null;
+      }
+      userSpec = null;
+    }
+
+    if (HTMLWidgets.shinyMode && window.jQuery) {
+      window.jQuery(el).on("vchartrRemoved", release);
+    }
+
     function applyProxy(method, args) {
+      if (released) {
+        return null;
+      }
       args = decodeDataFrames(args);
       if (method === "data") {
         const specData = [].concat(userSpec.data || []);
@@ -371,24 +476,21 @@ HTMLWidgets.widget({
           console.warn("vchartr: no data to update");
           return null;
         }
-        // keep the spec in sync, so data is not reverted by a later update of the spec
-        specData.forEach(d => {
-          if (d && d.id === id) {
-            d.values = args.values;
-          }
-        });
-        const values = cloneSpec(args.values);
-        // keep VChart spec in sync too (used internally on some updates)
-        [].concat(vchart.getSpec().data || []).forEach(d => {
-          if (d && d.id === id) {
-            d.values = values;
-          }
-        });
-        return vchart.updateData(id, values);
+        if (!setSpecData(id, args.values)) {
+          console.warn(
+            "vchartr: no data with ID '" + id + "' in chart '" + el.id + "', available IDs: " +
+            specData.map(d => d.id).join(", ")
+          );
+          return null;
+        }
+        return keepZoom(() => vchart.updateData(id, cloneSpec(args.values)));
       }
       if (method === "specs") {
         userSpec = mergeSpec(userSpec, args.specs);
-        return vchart.updateSpec(cloneSpec(userSpec));
+        if (args.specs.hasOwnProperty("dataZoom")) {
+          return vchart.updateSpec(cloneSpec(userSpec));
+        }
+        return keepZoom(() => vchart.updateSpec(cloneSpec(userSpec)));
       }
       if (method === "theme") {
         // Theme is registered and set as current theme: updating spec.theme
@@ -409,8 +511,11 @@ HTMLWidgets.widget({
         proxyThemeCount++;
         proxyTheme = "vchartr_proxy_" + el.id + "_" + proxyThemeCount;
         ThemeManager.registerTheme(proxyTheme, Object.assign({ type: "light" }, args.theme));
-        return (updateSpec ? vchart.updateSpec(cloneSpec(userSpec)) : Promise.resolve())
-          .then(() => vchart.setCurrentTheme(proxyTheme))
+        const theme = proxyTheme;
+        return keepZoom(() =>
+          (updateSpec ? vchart.updateSpec(cloneSpec(userSpec)) : Promise.resolve())
+            .then(() => released ? null : vchart.setCurrentTheme(theme))
+        )
           .then(() => {
             if (previousTheme !== null) {
               ThemeManager.removeTheme(previousTheme);
@@ -434,12 +539,18 @@ HTMLWidgets.widget({
     }
 
     function sendInput(name, value, priority) {
+      if (released) {
+        return;
+      }
       Shiny.setInputValue(el.id + "_" + name, value, priority ? { priority: priority } : undefined);
     }
 
     const widget = {
 
       renderValue: function(x) {
+        if (released) {
+          return;
+        }
         // Lazy rendering: draw the chart only when it gets close to the viewport
         if (typeof vchart === "undefined" && x.lazy === true && lazy.isSupported()) {
           lazy.whenVisible(el, () => {
@@ -489,7 +600,7 @@ HTMLWidgets.widget({
             const theme = proxyTheme;
             proxyTheme = null;
             ready = ready
-              .then(() => vchart.setCurrentTheme(initialTheme))
+              .then(() => released ? null : vchart.setCurrentTheme(initialTheme))
               .then(() => VChart.ThemeManager.removeTheme(theme))
               .catch(e => console.error(e));
           }
@@ -557,7 +668,9 @@ HTMLWidgets.widget({
           selectConfig.events = {
             afterChange: newVal => {
               if (newVal.length > 0) {
-                vchart.updateData(x.select.dataId, x.select.data[newVal[0].value]);
+                const values = x.select.data[newVal[0].value];
+                setSpecData(x.select.dataId, values);
+                vchart.updateData(x.select.dataId, cloneSpec(values));
               }
             }
           };
@@ -578,6 +691,9 @@ HTMLWidgets.widget({
 
       // Updates from vchartProxy()
       proxy: function(method, args) {
+        if (released) {
+          return;
+        }
         if (typeof vchart === "undefined") {
           pendingProxy.push({ method: method, args: args });
           return;

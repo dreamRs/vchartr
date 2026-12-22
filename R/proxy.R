@@ -46,15 +46,39 @@ check_proxy <- function(proxy) {
 
 send_proxy <- function(proxy, method, args = list()) {
   check_proxy(proxy)
+  args <- encode_data_frames(prepare_proxy_data(args))
   proxy$session$sendCustomMessage(
     type = "vchartr-proxy",
     message = list(
       id = proxy$id,
       method = method,
-      args = encode_data_frames(args)
+      args = args,
+      # options defined with JS(), to evaluate in the browser
+      evals = if (method %in% c("specs", "theme")) htmlwidgets::JSEvals(args)
     )
   )
   invisible(proxy)
+}
+
+# Shiny doesn't serialize data.frames by rows as htmlwidgets does: make sure that all
+# columns can be sent by encode_data_frames(), dates are sent as when rendering the chart
+prepare_proxy_data <- function(x) {
+  if (is.data.frame(x)) {
+    x <- dropArrayColumns(dropListColumns(x))
+    x[] <- lapply(x, function(col) {
+      if (inherits(col, c("Date", "POSIXt"))) {
+        format(col)
+      } else if (inherits(col, "difftime")) {
+        as.numeric(col)
+      } else {
+        col
+      }
+    })
+    return(x)
+  }
+  if (is.list(x) && !inherits(x, "JS_EVAL"))
+    x[] <- lapply(x, prepare_proxy_data)
+  return(x)
 }
 
 
@@ -91,6 +115,7 @@ v_proxy_data <- function(proxy, data, mapping = NULL, data_id = NULL) {
   if (!is.null(mapping)) {
     data <- eval_mapping_(data, mapping)
   } else {
+    data <- dropColumns(data) # list and array columns can't be used in a chart
     data <- eval_mapping_(data, rlang::syms(stats::setNames(names(data), names(data))))
   }
   attributes(data) <- attributes(data)[c("names", "row.names", "class")]

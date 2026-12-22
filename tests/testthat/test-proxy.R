@@ -111,3 +111,38 @@ test_that("v_specs_brush works", {
   expect_equal(vc$x$specs$brush$outOfBrush$fillOpacity, 0.2)
   expect_error(v_specs_brush(vc, type = "circle"))
 })
+
+test_that("JS() options are evaluated with proxies", {
+  fake <- fake_session()
+  proxy <- vchartProxy("chart", session = fake$session)
+  v_proxy_specs(
+    proxy,
+    title = list(text = "a"),
+    axes = list(list(label = list(formatMethod = JS("v => v + 1"))))
+  )
+  msg <- last_message(fake)
+  expect_length(msg$evals, 1)
+  expect_match(msg$evals, "axes.*label\\.formatMethod$")
+
+  v_proxy_specs(proxy, title = list(text = "a"))
+  expect_length(last_message(fake)$evals, 0)
+})
+
+test_that("v_proxy_data sends all types of columns", {
+  fake <- fake_session()
+  proxy <- vchartProxy("chart", session = fake$session)
+  df <- data.frame(
+    x = c("a", "b"),
+    y = 1:2,
+    day = as.Date(c("2024-01-01", NA)),
+    time = as.POSIXct("2024-01-01 10:00:00", tz = "UTC") + 0:1
+  )
+  df$duration <- as.difftime(c(1, 2), units = "hours")
+  df$lst <- list(1, 2:3)
+  v_proxy_data(proxy, df)
+  columns <- last_message(fake)$args$values$`__vchartr_columns__`
+  expect_identical(names(columns), c("x", "y", "day", "time", "duration"))
+  expect_identical(as.character(columns$day), c("2024-01-01", NA))
+  expect_identical(as.character(columns$time), c("2024-01-01 10:00:00", "2024-01-01 10:00:01"))
+  expect_equal(as.numeric(columns$duration), c(1, 2))
+})

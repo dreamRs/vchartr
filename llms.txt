@@ -203,6 +203,12 @@ Layers to add to a chart created with
   : Create a Gauge Chart
 - [`v_progress()`](https://dreamrs.github.io/vchartr/reference/v_progress.md)
   : Create a Progress Chart
+- [`v_funnel()`](https://dreamrs.github.io/vchartr/reference/v_funnel.md)
+  : Create a Funnel Chart
+- [`v_rose()`](https://dreamrs.github.io/vchartr/reference/v_rose.md) :
+  Create a Rose Chart
+- [`v_liquid()`](https://dreamrs.github.io/vchartr/reference/v_liquid.md)
+  : Create a Liquid Chart
 
 ## Scales
 

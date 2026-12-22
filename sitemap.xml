@@ -58,12 +58,14 @@
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_circlepacking.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_event.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_facet_wrap.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/v_funnel.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_gauge.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_heatmap.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_hist.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_jitter.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_labs.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_line.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/v_liquid.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_pie.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_progress.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_proxy_data.html</loc></url>
@@ -72,6 +74,7 @@
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_proxy_specs.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_proxy_theme.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_radar.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/v_rose.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_sankey.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_scale_size.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_scatter.html</loc></url>

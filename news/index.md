@@ -2,6 +2,19 @@
 
 ## vchartr 0.2.0.9000
 
+- New chart types:
+  [`v_funnel()`](https://dreamrs.github.io/vchartr/reference/v_funnel.md)
+  (funnel chart, with optional conversion rates),
+  [`v_rose()`](https://dreamrs.github.io/vchartr/reference/v_rose.md)
+  (Nightingale rose chart) and
+  [`v_liquid()`](https://dreamrs.github.io/vchartr/reference/v_liquid.md)
+  (liquid gauge).
+- [`v_bar()`](https://dreamrs.github.io/vchartr/reference/v_bar.md):
+  aesthetics `ymin`/`ymax` draw bars between two values (range bar
+  chart); with dates and `direction = "horizontal"`, it creates a Gantt
+  chart.
+- Date scales on a value axis (e.g. dates in `ymin`/`ymax`, or
+  horizontal bars) use data of this axis and format values in tooltips.
 - New
   [`vchartProxy()`](https://dreamrs.github.io/vchartr/reference/vchartProxy.md)
   to update a chart in Shiny without re-rendering it, with

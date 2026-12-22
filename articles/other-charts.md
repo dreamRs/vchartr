@@ -159,3 +159,65 @@ data.frame(
     domainLine = list(visible = FALSE)
   )
 ```
+
+## Funnel
+
+[`v_funnel()`](https://dreamrs.github.io/vchartr/reference/v_funnel.md)
+creates a funnel chart, to show the progression between successive
+steps. Categories are displayed on the side and values inside the
+funnel:
+
+``` r
+
+conversion <- data.frame(
+  step = c("Visits", "Product page", "Add to cart", "Checkout", "Purchase"),
+  users = c(12000, 7400, 3100, 1800, 1250)
+)
+vchart(conversion) %>%
+  v_funnel(aes(step, users))
+```
+
+Use `transform = TRUE` to display conversion rates between steps:
+
+``` r
+
+vchart(conversion) %>%
+  v_funnel(aes(step, users), transform = TRUE)
+```
+
+## Rose chart
+
+[`v_rose()`](https://dreamrs.github.io/vchartr/reference/v_rose.md)
+creates a Nightingale rose chart, a bar chart in polar coordinates:
+
+``` r
+
+vchart(meteo_paris) %>%
+  v_rose(aes(month, precipitation), innerRadius = 0.2)
+```
+
+With a `fill` aesthetic, values are stacked:
+
+``` r
+
+subset(world_electricity, type == "detail" & year >= 2010) %>%
+  vchart() %>%
+  v_rose(aes(year, generation, fill = source))
+```
+
+## Liquid
+
+[`v_liquid()`](https://dreamrs.github.io/vchartr/reference/v_liquid.md)
+displays a value between 0 and 1 as a liquid level in a shape:
+
+``` r
+
+vchart() %>%
+  v_liquid(aes(y = 0.65))
+```
+
+``` r
+
+vchart() %>%
+  v_liquid(aes(y = 0.42), shape = "drop")
+```

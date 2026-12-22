@@ -48,6 +48,14 @@ vchart(eco2mix) %>%
   v_specs_datazoom()
 ```
 
+### Range bar chart
+
+``` r
+
+vchart(meteo_paris) %>%
+  v_bar(aes(month, ymin = temperature_min, ymax = temperature_max))
+```
+
 ### Area chart
 
 Create area charts with
@@ -269,6 +277,34 @@ vchart() %>%
 
 vchart() %>%
   v_progress(aes(0.85, "Progress"))
+```
+
+### Funnel
+
+``` r
+
+data.frame(
+  step = c("Visits", "Product page", "Add to cart", "Checkout", "Purchase"),
+  users = c(12000, 7400, 3100, 1800, 1250)
+) %>%
+  vchart() %>%
+  v_funnel(aes(step, users))
+```
+
+### Rose chart
+
+``` r
+
+vchart(meteo_paris) %>%
+  v_rose(aes(month, precipitation))
+```
+
+### Liquid
+
+``` r
+
+vchart() %>%
+  v_liquid(aes(y = 0.65))
 ```
 
 ## Maps

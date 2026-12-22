@@ -233,6 +233,40 @@ electricity_mix %>%
   )
 ```
 
+## Range Bar Chart
+
+Use aesthetics `ymin` and `ymax` instead of `y` to draw bars between two
+values:
+
+``` r
+
+vchart(meteo_paris) %>%
+  v_bar(aes(month, ymin = temperature_min, ymax = temperature_max), name = "Temperature") %>%
+  v_scale_y_continuous(labels = format_num_d3(".1f", suffix = "°C"))
+```
+
+## Gantt Chart
+
+With dates for `ymin` and `ymax` and horizontal bars, you get a Gantt
+chart:
+
+``` r
+
+tasks <- data.frame(
+  task = c("Specifications", "Development", "Tests", "Documentation", "Release"),
+  start = as.Date(c("2025-01-06", "2025-01-27", "2025-03-10", "2025-03-17", "2025-04-07")),
+  end = as.Date(c("2025-01-24", "2025-03-14", "2025-04-04", "2025-04-04", "2025-04-11")),
+  team = c("Product", "Dev", "QA", "Product", "Dev")
+)
+vchart(tasks) %>%
+  v_bar(
+    aes(task, ymin = start, ymax = end, fill = team),
+    direction = "horizontal"
+  ) %>%
+  v_scale_y_discrete(inverse = TRUE) %>%
+  v_scale_y_date(position = "bottom", date_labels = "MMM D")
+```
+
 ## See also
 
 - [Colors, legends and

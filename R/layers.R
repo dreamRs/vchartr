@@ -14,6 +14,11 @@
 #' @param data_specs Additional options for the data,
 #'  see [online documentation](https://visactor.io/vchart/option/commonChart#data(IDataType%7CIDataType%5B%5D).IDataValues).
 #'
+#' @details
+#' With aesthetics `ymin` and `ymax` (instead of `y`), bars are drawn between two values
+#'  (range column chart). Use dates for `ymin` and `ymax` with `direction = "horizontal"`
+#'  to create a Gantt chart.
+#'
 #' @return A [vchart()] `htmlwidget` object.
 #' @export
 #'
@@ -39,6 +44,9 @@ v_bar <- function(vc,
   mapping <- get_mapping(vc, mapping)
   mapdata <- eval_mapping_(data, mapping)
   vc$x$type <- c(vc$x$type, "bar")
+  is_range <- !has_name(mapping, "y") && all(has_name(mapping, c("ymin", "ymax")))
+  if (is_range & is.null(name))
+    name <- paste(rlang::as_label(mapping$ymin), rlang::as_label(mapping$ymax), sep = "/")
   serie_id <- serie_id %||% genSerieId()
   data_id <- data_id %||% genDataId()
   data <- modifyList(
@@ -50,21 +58,22 @@ v_bar <- function(vc,
   )
   vc <- .vchart_specs(vc, "data", list(data))
   serie <- list_(
-    type = "bar",
+    type = if (is_range) "rangeColumn" else "bar",
     id = serie_id,
     dataId = data_id,
     name = name,
     seriesField = if (has_name(mapping, "fill")) "fill",
-    stack = stack,
-    percent = percent,
+    stack = if (!is_range) stack,
+    percent = if (!is_range) percent,
     direction = direction
   )
+  value_field <- if (is_range) c("ymin", "ymax") else "y"
   if (direction == "horizontal") {
-    serie$xField <- "y"
+    serie$xField <- value_field
     serie$yField <- "x"
     if (has_name(mapping, "group"))
       serie$yField <- c("group", serie$yField)
-    if (has_name(mapping, "fill") & isFALSE(stack))
+    if (has_name(mapping, "fill") & isFALSE(stack) & !is_range)
       serie$yField <- c(serie$yField, "fill")
     if (is.null(name) & !is.null(mapping$x))
       serie$name <- rlang::as_label(mapping$x)
@@ -74,9 +83,9 @@ v_bar <- function(vc,
     serie$xField <- "x"
     if (has_name(mapping, "group"))
       serie$xField <- c("group", serie$xField)
-    if (has_name(mapping, "fill") & isFALSE(stack))
+    if (has_name(mapping, "fill") & isFALSE(stack) & !is_range)
       serie$xField <- c(serie$xField, "fill")
-    serie$yField <- "y"
+    serie$yField <- value_field
     if (is.null(name) & !is.null(mapping$y))
       serie$name <- rlang::as_label(mapping$y)
     vc <- v_specs_axes(vc, position = "left", type = "linear")
@@ -84,6 +93,14 @@ v_bar <- function(vc,
   }
   serie <- modifyList(serie, list(...))
   vc <- .vchart_specs(vc, "series", list(serie))
+  # dates on value axis (e.g. Gantt chart)
+  value_position <- if (direction == "horizontal") "bottom" else "left"
+  scale_y <- attr(mapdata, "scale_y")
+  if (identical(scale_y, "date")) {
+    vc <- v_scale_y_date(vc, position = value_position)
+  } else if (identical(scale_y, "datetime")) {
+    vc <- v_scale_y_datetime(vc, tz = attr(mapdata, "tz_y"), position = value_position)
+  }
   if (has_name(mapping, "fill")) {
     vc <- default_palette(vc)
   }
@@ -1671,4 +1688,232 @@ boxplot_tooltip <- function() {
     mark = list(title = list(value = JS("datum => datum.x")), content = content),
     dimension = list(title = list(value = JS("datum => datum.x")), content = content)
   )
+}
+
+
+
+
+#' Create a Funnel Chart
+#'
+#' @details
+#' This function creates a dedicated funnel chart, it can't be combined with other layers.
+#'
+#' @inheritParams v_bar
+#' @param shape Shape of the funnel's elements: `"trapezoid"` or `"rect"`.
+#' @param transform Display conversion between two consecutive levels
+#'  (ratio between values).
+#' @param label Labels' options for values displayed inside the funnel,
+#'  see [online documentation](https://www.visactor.io/vchart/option/funnelChart#label).
+#' @param outer_label Labels' options for categories displayed outside the funnel,
+#'  see [online documentation](https://www.visactor.io/vchart/option/funnelChart#outerLabel).
+#' @param orient Orientation of the funnel: `"top"` (default, largest level at the top),
+#'  `"bottom"`, `"left"` or `"right"`.
+#' @param ... Additional parameters for the funnel chart,
+#'  see [online documentation](https://www.visactor.io/vchart/option/funnelChart).
+#'
+#' @return A [vchart()] `htmlwidget` object.
+#' @export
+#'
+#' @example examples/v_funnel.R
+v_funnel <- function(vc,
+                     mapping = NULL,
+                     data = NULL,
+                     shape = c("trapezoid", "rect"),
+                     transform = FALSE,
+                     label = list(visible = TRUE),
+                     outer_label = list(visible = TRUE),
+                     orient = c("top", "bottom", "left", "right"),
+                     ...,
+                     serie_id = NULL,
+                     data_id = NULL) {
+  stopifnot(
+    "\'vc\' must be a chart constructed with vchart()" = inherits(vc, "vchart")
+  )
+  shape <- match.arg(shape)
+  orient <- match.arg(orient)
+  data <- get_data(vc, data)
+  mapping <- get_mapping(vc, mapping)
+  if (!all(has_name(mapping, c("x", "y"))))
+    stop("v_funnel() must have aesthetics `x` and `y`", call. = FALSE)
+  mapdata <- eval_mapping_(data, mapping, na_rm = TRUE)
+  vc$x$type <- "funnel"
+  serie_id <- serie_id %||% genSerieId()
+  data_id <- data_id %||% genDataId()
+  vc$x$specs$type <- "funnel"
+  vc <- .vchart_specs(
+    vc, "data",
+    list(list(id = data_id, values = filter_values(mapdata)))
+  )
+  vc <- v_specs(
+    vc,
+    id = serie_id,
+    dataId = data_id,
+    categoryField = "x",
+    valueField = "y",
+    seriesField = "x",
+    shape = shape,
+    isTransform = isTRUE(transform),
+    funnelOrient = orient,
+    label = modifyList(
+      list(
+        smartInvert = TRUE,
+        style = list(lineWidth = 0, text = JS("datum => datum.y"))
+      ),
+      label %||% list()
+    ),
+    outerLabel = modifyList(
+      list(
+        position = if (orient %in% c("top", "bottom")) "left" else "top",
+        style = list(text = JS("datum => datum.x"))
+      ),
+      outer_label %||% list()
+    ),
+    transformLabel = if (isTRUE(transform)) list(visible = TRUE),
+    ...
+  )
+  vc <- default_palette(vc)
+  # categories are already displayed with labels
+  vc <- v_specs_legend(vc, visible = FALSE)
+  vc <- add_player_select(vc, mapdata, data_id)
+  return(vc)
+}
+
+
+
+
+#' Create a Rose Chart
+#'
+#' Nightingale rose chart: a bar chart in polar coordinates.
+#'
+#' @details
+#' This function creates a dedicated rose chart, it can't be combined with other layers.
+#'
+#' @inheritParams v_bar
+#' @param stack Whether to stack the data or not (if `fill` aesthetic is provided).
+#' @param outerRadius,innerRadius Outer and inner radius of the chart, between 0 and 1.
+#' @param ... Additional parameters for the rose chart,
+#'  see [online documentation](https://www.visactor.io/vchart/option/roseChart).
+#'
+#' @return A [vchart()] `htmlwidget` object.
+#' @export
+#'
+#' @example examples/v_rose.R
+v_rose <- function(vc,
+                   mapping = NULL,
+                   data = NULL,
+                   stack = TRUE,
+                   outerRadius = 0.8,
+                   innerRadius = 0,
+                   ...,
+                   serie_id = NULL,
+                   data_id = NULL) {
+  stopifnot(
+    "\'vc\' must be a chart constructed with vchart()" = inherits(vc, "vchart")
+  )
+  data <- get_data(vc, data)
+  mapping <- get_mapping(vc, mapping)
+  if (!all(has_name(mapping, c("x", "y"))))
+    stop("v_rose() must have aesthetics `x` and `y`", call. = FALSE)
+  mapdata <- eval_mapping_(data, mapping, na_rm = TRUE)
+  vc$x$type <- "rose"
+  serie_id <- serie_id %||% genSerieId()
+  data_id <- data_id %||% genDataId()
+  vc$x$specs$type <- "rose"
+  vc <- .vchart_specs(
+    vc, "data",
+    list(list(id = data_id, values = filter_values(mapdata)))
+  )
+  has_fill <- has_name(mapping, "fill")
+  vc <- v_specs(
+    vc,
+    id = serie_id,
+    dataId = data_id,
+    categoryField = if (has_fill && !isTRUE(stack)) c("x", "fill") else "x",
+    valueField = "y",
+    seriesField = if (has_fill) "fill" else "x",
+    stack = has_fill && isTRUE(stack),
+    outerRadius = outerRadius,
+    innerRadius = innerRadius,
+    ...
+  )
+  vc <- default_palette(vc)
+  vc <- add_player_select(vc, mapdata, data_id)
+  return(vc)
+}
+
+
+
+
+#' Create a Liquid Chart
+#'
+#' Display a value between 0 and 1 as a liquid level in a shape.
+#'
+#' @details
+#' This function creates a dedicated liquid chart, it can't be combined with other layers.
+#'
+#' @inheritParams v_bar
+#' @param mapping Aesthetic `y`: the value to display, between 0 and 1.
+#' @param shape Shape containing the liquid, e.g. `"circle"`, `"rect"`, `"drop"`,
+#'  `"diamond"`, `"triangle"`, `"square"`, `"star"`.
+#' @param label Display the value in the center of the chart: `TRUE` (formatted as a percentage),
+#'  `FALSE` or a text.
+#' @param ... Additional parameters for the liquid chart,
+#'  see [online documentation](https://www.visactor.io/vchart/option/liquidChart).
+#'
+#' @return A [vchart()] `htmlwidget` object.
+#' @export
+#'
+#' @example examples/v_liquid.R
+v_liquid <- function(vc,
+                     mapping = NULL,
+                     data = NULL,
+                     shape = "circle",
+                     label = TRUE,
+                     ...,
+                     serie_id = NULL,
+                     data_id = NULL) {
+  stopifnot(
+    "\'vc\' must be a chart constructed with vchart()" = inherits(vc, "vchart")
+  )
+  data <- get_data(vc, data)
+  mapping <- get_mapping(vc, mapping)
+  if (!has_name(mapping, "y"))
+    stop("v_liquid() must have aesthetic `y`", call. = FALSE)
+  mapdata <- eval_mapping_(data, mapping, na_rm = TRUE)
+  if (nrow(mapdata) != 1)
+    warning("v_liquid() displays only one value, using the first one.", call. = FALSE)
+  value <- mapdata$y[1]
+  vc$x$type <- "liquid"
+  serie_id <- serie_id %||% genSerieId()
+  data_id <- data_id %||% genDataId()
+  vc$x$specs$type <- "liquid"
+  vc <- .vchart_specs(
+    vc, "data",
+    list(list(id = data_id, values = mapdata[1, , drop = FALSE]))
+  )
+  if (isTRUE(label)) {
+    label <- paste0(format(round(value * 100, 1)), "%")
+  }
+  indicator <- NULL
+  if (is.character(label)) {
+    indicator <- list(
+      visible = TRUE,
+      trigger = "none",
+      title = list(
+        visible = TRUE,
+        style = list(text = label, fontSize = 32, fontWeight = "bold")
+      )
+    )
+  }
+  vc <- v_specs(
+    vc,
+    id = serie_id,
+    dataId = data_id,
+    valueField = "y",
+    maskShape = shape,
+    indicatorSmartInvert = TRUE,
+    indicator = indicator,
+    ...
+  )
+  return(vc)
 }

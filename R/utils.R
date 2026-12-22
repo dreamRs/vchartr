@@ -218,7 +218,7 @@ eval_mapping_ <- function(data, mapping, na_rm = FALSE) {
   if (inherits(mapdata$colour, "factor"))
     mapdata$colour <- as.character(mapdata$colour)
   scale_x <- get_scale(mapdata$x)
-  scale_y <- get_scale(mapdata$y)
+  scale_y <- get_scale(if (has_name(mapdata, "y")) mapdata$y else mapdata$ymin)
   scale_colour <- get_scale(mapdata$colour)
   scale_fill <- get_scale(mapdata$fill)
   scale_size <- get_scale(mapdata$size)
@@ -230,8 +230,16 @@ eval_mapping_ <- function(data, mapping, na_rm = FALSE) {
   if (inherits(mapdata$x, c("Date", "POSIXt"))) {
     mapdata$x <- as.numeric(mapdata$x)
   }
-  if (inherits(mapdata$y, c("Date", "POSIXt"))) {
-    mapdata$y <- as.numeric(mapdata$y)
+  y_time <- if (has_name(mapdata, "y")) mapdata$y else mapdata$ymin
+  if (inherits(y_time, "POSIXt")) {
+    tz_y <- attr(as.POSIXct(y_time), "tzone")
+    if (length(tz_y) == 1 && !is.na(tz_y) && nzchar(tz_y))
+      attr(mapdata, "tz_y") <- tz_y
+  }
+  for (var in c("y", "ymin", "ymax")) {
+    if (inherits(mapdata[[var]], c("Date", "POSIXt"))) {
+      mapdata[[var]] <- as.numeric(mapdata[[var]])
+    }
   }
   if (has_name(mapdata, "player")) {
     attr(mapdata, "player") <- TRUE

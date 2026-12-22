@@ -1,8 +1,9 @@
 import "widgets";
 import VChart from "@visactor/vchart";
 
-import { registerVennChart } from '@visactor/vchart';
+import { registerVennChart, registerLiquidChart } from '@visactor/vchart';
 registerVennChart();
+registerLiquidChart();
 
 import SlimSelect from "slim-select";
 import "slim-select/styles";

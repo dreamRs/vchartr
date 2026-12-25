@@ -17,3 +17,6 @@
 ^CRAN-SUBMISSION$
 ^cran-comments\.md$
 ^vignettes/articles$
+^browser-tests$
+^test-results$
+^playwright-report$

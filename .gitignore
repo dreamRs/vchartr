@@ -7,3 +7,6 @@ node_modules
 inst/doc
 docs
 CRAN-SUBMISSION
+browser-tests/pages
+test-results
+playwright-report

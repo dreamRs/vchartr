@@ -9,12 +9,14 @@
     "development": "webpack --config webpack.dev.js",
     "production": "webpack --config webpack.prod.js",
     "watch": "webpack --config webpack.dev.js -d --watch",
-    "copyrights": "webpack --config webpack.prod.js --json > stats-copyrights.json && node srcjs/copyrights.js stats-copyrights.json inst/COPYRIGHTS && node -e \"require('fs').unlinkSync('stats-copyrights.json')\""
+    "copyrights": "webpack --config webpack.prod.js --json > stats-copyrights.json && node srcjs/copyrights.js stats-copyrights.json inst/COPYRIGHTS && node -e \"require('fs').unlinkSync('stats-copyrights.json')\"",
+    "test:browser": "playwright test --config browser-tests/playwright.config.js"
   },
   "keywords": [],
   "author": "Victor PERRIER",
   "license": "MIT",
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@visactor/vchart": "^2.2.2",
     "css-loader": "^7.1.2",
     "d3-format": "^3.1.0",

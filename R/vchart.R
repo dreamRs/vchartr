@@ -85,6 +85,9 @@ vchart_prerender <- function(widget) {
   widget$x$mapdata <- NULL
   widget$x$type <- NULL
   widget$x$tz <- NULL
+  widget <- format_datazoom(widget)
+  widget <- format_crosshair(widget)
+  widget$x$time_scales <- NULL
   widget <- apply_global_theme(widget)
   widget <- place_facet_legends(widget)
   # a palette defined in theme replaces the default palette set by layers

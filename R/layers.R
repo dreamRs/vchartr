@@ -101,6 +101,11 @@ v_bar <- function(vc,
   } else if (identical(scale_y, "datetime")) {
     vc <- v_scale_y_datetime(vc, tz = attr(mapdata, "tz_y"), position = value_position)
   }
+  # dates as categories
+  if (!has_name(mapping, "group")) {
+    category_position <- if (direction == "horizontal") "left" else "bottom"
+    vc <- default_scale_time(vc, mapdata, "x", position = category_position)
+  }
   if (has_name(mapping, "fill")) {
     vc <- default_palette(vc)
   }
@@ -270,6 +275,9 @@ v_smooth <- function(vc,
   if (is.null(args_line$line$style$curveType))
     args_line$line$style$curveType <- "monotone"
   vc <- rlang::exec(v_line, !!!args_line)
+  time_x <- get_time_x(data, mapping)
+  if (!is.null(time_x))
+    vc <- default_scale_time(vc, time_x, "x", position = "bottom")
   vc$x$mapping <- mapping_vc
   return(vc)
 }
@@ -424,6 +432,15 @@ v_hist <- function(vc,
     vc, "data",
     list(list(id = data_id, values = mapdata))
   )
+  time_x <- get_time_x(data, mapping)
+  if (is.null(time_x)) {
+    # number of decimals according to the width of the bins
+    width <- stats::median(mapdata$xmax - mapdata$xmin)
+    digits <- if (isTRUE(width > 0)) max(0, ceiling(-log10(width)) + 1) else 0
+    format_x <- sprintf("v => Number(v.toFixed(%s))", min(digits, 20))
+  } else {
+    format_x <- time_x_format(time_x)
+  }
   serie <- list_(
     type = "bar",
     id = serie_id,
@@ -446,7 +463,10 @@ v_hist <- function(vc,
         ),
         content = list(
           list(
-            key = JS("datum => Math.round(datum[\'xmin\']) + \'\uff5e\' + Math.round(datum[\'xmax\'])"),
+            key = JS(sprintf(
+              "(function() {const fmt = %s; return datum => fmt(datum.xmin) + \' \u2013 \' + fmt(datum.xmax);})()",
+              format_x
+            )),
             value = JS("datum => datum[\'count\']")
           )
         )
@@ -457,6 +477,8 @@ v_hist <- function(vc,
   vc <- .vchart_specs(vc, "series", list(serie))
   vc <- v_specs_axes(vc, position = "left", type = "linear")
   vc <- v_specs_axes(vc, position = "bottom", type = "linear", zero = FALSE)
+  if (!is.null(time_x))
+    vc <- default_scale_time(vc, time_x, "x", position = "bottom")
   if (is.null(vc$x$specs$crosshair)) {
     # highlight hovered bin, as in VChart's histogram chart
     vc$x$specs$crosshair <- list(
@@ -551,6 +573,8 @@ v_scatter <- function(vc,
     )
   )
   # vc <- .vchart_specs(vc, "legends", list())
+  vc <- default_scale_time(vc, mapdata, "x", position = "bottom")
+  vc <- default_scale_time(vc, mapdata, "y", position = "left")
   scale_colour <- attr(mapdata, "scale_colour")
   if (identical(scale_colour, "continuous")) {
     vc <- v_scale_colour_gradient(vc)
@@ -622,6 +646,7 @@ v_jitter <- function(vc,
       )
     )
   }
+  vc <- default_scale_time(vc, mapdata, "x", position = "bottom")
   return(vc)
 }
 
@@ -649,6 +674,7 @@ v_pie <- function(vc,
   data <- get_data(vc, data)
   mapping <- get_mapping(vc, mapping)
   mapdata <- eval_mapping_(data, mapping, na_rm = TRUE)
+  mapdata <- dates_as_text(mapdata)
   vc$x$type <- c(vc$x$type, "pie")
   if (is.null(name) & !is.null(mapping$y))
     name <- rlang::as_label(mapping$y)
@@ -696,6 +722,7 @@ v_radar <- function(vc,
   data <- get_data(vc, data)
   mapping <- get_mapping(vc, mapping)
   mapdata <- eval_mapping_(data, mapping, na_rm = TRUE)
+  mapdata <- dates_as_text(mapdata)
   vc$x$type <- c(vc$x$type, "radar")
   if (is.null(name) & !is.null(mapping$y))
     name <- rlang::as_label(mapping$y)
@@ -1023,6 +1050,13 @@ v_heatmap <- function(vc,
     grid = list(visible = FALSE),
     domainLine = list(visible = FALSE)
   )
+  domains <- attr(mapdata, "domains")
+  if (!is.null(domains$x))
+    vc <- v_specs_axes(vc, position = "bottom", domain = as.list(domains$x))
+  if (!is.null(domains$y))
+    vc <- v_specs_axes(vc, position = "left", domain = as.list(domains$y))
+  vc <- default_scale_time(vc, mapdata, "x", position = "bottom")
+  vc <- default_scale_time(vc, mapdata, "y", position = "left")
   vc <- add_player_select(vc, mapdata, data_id)
   return(vc)
 }
@@ -1364,7 +1398,7 @@ v_boxplot <- function(vc,
   # boxplots are displayed on a band axis: retrieve categories
   if (inherits(pscales$x, "ScaleDiscrete")) {
     mapdata$x <- as.character(pscales$x$get_limits()[round(as.numeric(mapdata$x))])
-  } else {
+  } else if (!inherits(pscales$x, c("ScaleContinuousDate", "ScaleContinuousDatetime"))) {
     mapdata$x <- as.character(mapdata$x)
   }
   vars <- c("x", "ymin", "lower", "middle", "upper", "ymax")
@@ -1407,6 +1441,14 @@ v_boxplot <- function(vc,
   vc <- .vchart_specs(vc, "series", list(serie))
   vc <- v_specs_axes(vc, position = "bottom", type = "band")
   vc <- v_specs_axes(vc, position = "left", type = "linear", zero = FALSE)
+  time_x <- get_time_x(data, mapping)
+  if (!is.null(time_x)) {
+    vc <- default_scale_time(vc, time_x, "x", position = "bottom")
+    title <- list(value = JS(sprintf("datum => (%s)(datum.x)", time_x_format(time_x))))
+    n <- length(vc$x$specs$series)
+    vc$x$specs$series[[n]]$tooltip$mark$title <- title
+    vc$x$specs$series[[n]]$tooltip$dimension$title <- title
+  }
   if (has_name(mapping, "colour")) {
     vc <- default_palette(vc)
   }
@@ -1564,10 +1606,9 @@ v_waterfall <- function(vc,
   scale_x <- attr(mapdata, "scale_x")
   if (identical(scale_x, "discrete")) {
     vc <- v_scale_x_discrete(vc)
-  } else if (identical(scale_x, "date")) {
-    vc <- v_scale_x_date(vc)
-  } else if (identical(scale_x, "datetime")) {
-    vc <- v_scale_x_datetime(vc)
+  } else if (scale_x %in% c("date", "datetime")) {
+    vc <- v_specs_axes(vc, position = "bottom", type = "band")
+    vc <- default_scale_time(vc, mapdata, "x", position = "bottom")
   } else if (identical(scale_x, "continuous")) {
     vc <- v_scale_x_continuous(vc)
   }
@@ -1736,6 +1777,7 @@ v_funnel <- function(vc,
   if (!all(has_name(mapping, c("x", "y"))))
     stop("v_funnel() must have aesthetics `x` and `y`", call. = FALSE)
   mapdata <- eval_mapping_(data, mapping, na_rm = TRUE)
+  mapdata <- dates_as_text(mapdata)
   vc$x$type <- "funnel"
   serie_id <- serie_id %||% genSerieId()
   data_id <- data_id %||% genDataId()
@@ -1815,6 +1857,7 @@ v_rose <- function(vc,
   if (!all(has_name(mapping, c("x", "y"))))
     stop("v_rose() must have aesthetics `x` and `y`", call. = FALSE)
   mapdata <- eval_mapping_(data, mapping, na_rm = TRUE)
+  mapdata <- dates_as_text(mapdata)
   vc$x$type <- "rose"
   serie_id <- serie_id %||% genSerieId()
   data_id <- data_id %||% genDataId()

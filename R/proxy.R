@@ -126,13 +126,21 @@ v_proxy_data <- function(proxy, data, mapping = NULL, data_id = NULL, facets = N
     data <- dropColumns(data) # list and array columns can't be used in a chart
     data <- eval_mapping_(data, rlang::syms(stats::setNames(names(data), names(data))))
   }
+  # rows can have been sorted
+  rows <- as.integer(rownames(data))
   attributes(data) <- attributes(data)[c("names", "row.names", "class")]
   if (!is.null(facets)) {
     panels <- lapply(seq_len(max(0, facets$facet_id)), function(id) {
-      data[facets$facet_id == id, , drop = FALSE]
+      data[facets$facet_id[rows] == id, , drop = FALSE]
     })
     keys <- if (length(panels) > 0) get_facets_keys(facets)
-    return(send_proxy(proxy, "data", list(dataId = data_id, keys = as.list(keys), panels = panels)))
+    return(send_proxy(proxy, "data", list(
+      dataId = data_id,
+      keys = as.list(keys),
+      panels = panels,
+      # to keep the order of the categories
+      order = c(as.list(unique(data$x)), as.list(unique(data$y)))
+    )))
   }
   send_proxy(proxy, "data", list(dataId = data_id, values = data))
 }

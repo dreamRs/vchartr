@@ -249,6 +249,18 @@ electricity_mix %>%
 ```
 
 
+## Order of the bars
+
+Bars are displayed in the order of the data. With a factor, the order of the levels is used:
+
+```{r order}
+electricity <- subset(electricity_mix, country == "France")
+electricity$source <- reorder(electricity$source, -electricity$generation)
+vchart(electricity) %>%
+  v_bar(aes(source, generation))
+```
+
+
 ## Range Bar Chart
 
 Use aesthetics `ymin` and `ymax` instead of `y` to draw bars between two values:

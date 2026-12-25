@@ -94,13 +94,15 @@ v_facet_wrap <- function(vc,
     )
   }
   facet_scales <- dropNulls(facet_scales)
+  layers_data <- lapply(vc$x$specs$data, `[[`, "values")
   vc$x$specs$series <- create_facet_series(vc, facet = facets_values)
   vc$x$specs$data <- panels_data
   axes <- lapply(facet_scales, function(scale) {
     create_facet_axes(
       vc,
       scale = scale,
-      values = lapply(panels_data, `[[`, "values"),
+      # all data of a layer for categories, to keep their order
+      values = if (scale$discrete) layers_data else lapply(panels_data, `[[`, "values"),
       n = n,
       labels = switch(
         scale$position,

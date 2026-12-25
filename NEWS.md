@@ -16,6 +16,15 @@
   + fixed labels when faceting by a factor and a character.
   + informative errors when `nrow` and `ncol` are too small or when the chart is not supported.
   + `v_proxy_data()` has a `facets` argument to update data of all panels in Shiny.
+* Dates:
+  + dates used as categories are formatted instead of being displayed as numbers, in axes, labels and tooltips: `v_bar()`, `v_heatmap()`, `v_waterfall()`, `v_boxplot()`, `v_pie()`, `v_radar()`, `v_rose()` and `v_funnel()`. Dates are also formatted in `v_hist()`, `v_scatter()`, `v_jitter()` and `v_smooth()`.
+  + dates are sorted in chronological order.
+  + `v_scale_x_date()` and `v_scale_x_datetime()` keep one category by date for bar charts, it works now with grouped bars. Use `type = "linear"` to have a time axis as before.
+  + labels of `v_specs_datazoom()` are correct for dates (it was always 1970-01-01) and numbers, and default format depends on the data.
+  + time zone is kept when `v_scale_y_datetime()` is used to customize an axis.
+* **Order of factor's levels is now used** for the categories of the axes and for the legend, as in ggplot2. Before, categories were displayed in their order of appearance in the data (still the case for characters).
+* `v_scale_x_continuous()` and `v_scale_y_continuous()` work with horizontal bars (`breaks` failed and tooltip displayed `NaN`).
+* `v_hist()`: number of decimals in tooltip depends on the width of the bins, instead of being rounded to integers.
 
 # vchartr 0.2.0
 

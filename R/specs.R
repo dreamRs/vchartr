@@ -454,7 +454,8 @@ v_specs_indicator <- function(vc, ...) {
 #' Add data zoom to a chart
 #'
 #' @param vc A chart created with [vchart()].
-#' @param start,end Formatter for the start/end label, e.g. : `"Start: \{label:%Y-%m-%d\}"`,
+#' @param start,end Formatter for the start/end label. By default, it depends on the type of data (dates or numbers).
+#'  Can be for example: `"Start: \{label:%Y-%m-%d\}"`,
 #'  where the part between braces will be replaced by the date with the format specified.
 #' @param ... Additional parameters for dataZoom property,
 #'  see [online documentation](https://www.visactor.io/vchart/option/commonChart#dataZoom).
@@ -465,8 +466,8 @@ v_specs_indicator <- function(vc, ...) {
 #'
 #' @example examples/datazoom.R
 v_specs_datazoom <- function(vc,
-                             start = "{label:%Y-%m-%d}",
-                             end = "{label:%Y-%m-%d}",
+                             start = NULL,
+                             end = NULL,
                              ...,
                              brush = TRUE) {
   stopifnot(
@@ -539,4 +540,80 @@ v_specs_brush <- function(vc,
       list(...)
     )
   )
+}
+
+
+# Labels of the crosshair for dates
+format_crosshair <- function(widget) {
+  scales <- widget$x$time_scales
+  positions <- c(xField = "bottom", yField = "left")
+  for (i in which(names(widget$x$specs$crosshair) %in% names(positions))) {
+    scale <- scales[[positions[[names(widget$x$specs$crosshair)[i]]]]]
+    field <- widget$x$specs$crosshair[[i]]
+    if (is.null(scale) || !is.list(field$label) || !is.null(field$label$formatMethod))
+      next
+    widget$x$specs$crosshair[[i]]$label$formatMethod <- if (identical(scale$type, "date")) {
+      label_format_date("YYYY-MM-DD")
+    } else {
+      label_format_datetime("YYYY-MM-DD HH:mm", tz = scale$tz)
+    }
+  }
+  return(widget)
+}
+
+
+# Labels of data zoom: dates are sent as numbers (days or seconds), so
+#  the formatter of VChart (which needs milliseconds) can't be used
+format_datazoom <- function(widget) {
+  tokens <- c(
+    "%Y" = "YYYY", "%y" = "YY", "%m" = "MM", "%B" = "MMMM", "%b" = "MMM", "%d" = "DD", "%e" = "D",
+    "%A" = "dddd", "%a" = "ddd", "%H" = "HH", "%I" = "hh", "%M" = "mm", "%S" = "ss", "%p" = "A"
+  )
+  format_text <- function(text, scale) {
+    text <- text %||% list()
+    if (!is.null(text$formatMethod))
+      return(text)
+    pattern <- "^(.*)\\{label:([^}]*%[^}]*)\\}(.*)$"
+    if (is.null(text$formatter)) {
+      text$formatMethod <- switch(
+        scale$type %||% "other",
+        "date" = label_format_date("YYYY-MM-DD"),
+        "datetime" = label_format_datetime("YYYY-MM-DD HH:mm", tz = scale$tz),
+        label_format_num(NULL, "x", round = TRUE)
+      )
+    } else if (!is.null(scale) && is.character(text$formatter) && grepl(pattern, text$formatter)) {
+      format <- sub(pattern, "\\2", text$formatter)
+      # split format in tokens and text, text must be escaped for dayjs
+      parts <- regmatches(format, gregexpr("%[A-Za-z]|[^%]+", format))[[1]]
+      format <- paste(vapply(parts, function(part) {
+        if (part %in% names(tokens)) {
+          tokens[[part]]
+        } else if (grepl("[A-Za-z]", part)) {
+          paste0("[", part, "]")
+        } else {
+          part
+        }
+      }, character(1)), collapse = "")
+      prefix <- sub(pattern, "\\1", text$formatter)
+      suffix <- sub(pattern, "\\3", text$formatter)
+      text$formatMethod <- if (identical(scale$type, "date")) {
+        label_format_date(format_date_dayjs(format, prefix = prefix, suffix = suffix))
+      } else {
+        label_format_datetime(format_datetime_dayjs(format, prefix = prefix, suffix = suffix, tz = scale$tz))
+      }
+      text$formatter <- NULL
+    }
+    return(text)
+  }
+  if (is.null(widget$x$specs$dataZoom))
+    return(widget)
+  widget$x$specs$dataZoom <- lapply(widget$x$specs$dataZoom, function(zoom) {
+    if (!is.list(zoom))
+      return(zoom)
+    scale <- widget$x$time_scales[[zoom$orient %||% "bottom"]]
+    zoom$startText <- format_text(zoom$startText, scale)
+    zoom$endText <- format_text(zoom$endText, scale)
+    zoom
+  })
+  return(widget)
 }

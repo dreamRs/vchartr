@@ -150,6 +150,61 @@ has_player <- function(x) {
 has_select <- function(x) {
   isTRUE(attr(x, "select"))
 }
+# In VChart, categories are displayed in their order of appearance in data:
+#  sort rows to respect the levels of the factors, and to have dates in chronological order.
+# Two variables can have incompatible orders (when some combinations are missing),
+#  in this case `domains` contains the expected values for `x` and `y`.
+order_mapdata <- function(mapdata) {
+  time <- function(x) inherits(x, c("Date", "POSIXt"))
+  keys <- list()
+  for (var in c("x", "y", "fill", "colour")) {
+    x <- mapdata[[var]]
+    if (is.factor(x)) {
+      keys[[var]] <- as.integer(x)
+    } else if (time(x) && (var == "x" || (var == "y" && !is.numeric(mapdata$x)))) {
+      keys[[var]] <- as.numeric(x)
+    }
+  }
+  if (length(keys) < 1 || nrow(mapdata) < 2)
+    return(list(mapdata = mapdata))
+  # keep order of appearance for other variables
+  for (var in setdiff(c("x", "y", "fill", "colour"), names(keys))) {
+    if (is.character(mapdata[[var]]))
+      keys[[var]] <- match(mapdata[[var]], unique(mapdata[[var]]))
+  }
+  # first frame and first choice must not change
+  first <- lapply(dropNulls(list(mapdata$player, mapdata$select)), function(x) match(x, unique(x)))
+  is_sorted <- function(key) !is.unsorted(unique(key), na.rm = TRUE)
+  orders <- lapply(names(keys), function(var) {
+    do.call(order, unname(c(first, keys[var], keys[setdiff(names(keys), var)])))
+  })
+  valid <- vapply(orders, function(ord) {
+    all(vapply(keys, function(key) is_sorted(key[ord]), logical(1)))
+  }, logical(1))
+  ord <- orders[[c(which(valid), 1)[1]]]
+  domains <- lapply(keys[intersect(names(keys), c("x", "y"))], function(key) {
+    if (!is_sorted(key[ord])) order(key)[!duplicated(sort(key))]
+  })
+  domains <- dropNulls(domains)
+  domains <- lapply(stats::setNames(names(domains), names(domains)), function(var) {
+    x <- mapdata[[var]][domains[[var]]]
+    if (is.factor(x) || is.character(x)) as.character(x) else as.numeric(x)
+  })
+  list(mapdata = mapdata[ord, , drop = FALSE], domains = domains)
+}
+
+# Dates as text, for charts without axis (pie, funnel...)
+dates_as_text <- function(mapdata) {
+  scale_x <- attr(mapdata, "scale_x")
+  if (identical(scale_x, "date")) {
+    mapdata$x <- format(as.Date(mapdata$x, origin = "1970-01-01"))
+  } else if (identical(scale_x, "datetime")) {
+    x <- as.POSIXct(mapdata$x, origin = "1970-01-01", tz = attr(mapdata, "tz_x") %||% "")
+    mapdata$x <- format(x, "%Y-%m-%d %H:%M")
+  }
+  return(mapdata)
+}
+
 filter_values <- function(mapdata) {
   source <- attr(mapdata, "source")
   if (has_player(mapdata)) {
@@ -213,6 +268,8 @@ eval_mapping_ <- function(data, mapping, na_rm = FALSE) {
   if (na_rm) {
     mapdata <- mapdata[complete.cases(mapdata), , drop = FALSE]
   }
+  ordered <- order_mapdata(mapdata)
+  mapdata <- ordered$mapdata
   if (inherits(mapdata$x, "factor"))
     mapdata$x <- as.character(mapdata$x)
   if (inherits(mapdata$y, "factor"))
@@ -252,6 +309,7 @@ eval_mapping_ <- function(data, mapping, na_rm = FALSE) {
     attr(mapdata, "select") <- TRUE
   }
   attr(mapdata, "source") <- data
+  attr(mapdata, "domains") <- ordered$domains
   attr(mapdata, "scale_x") <- scale_x
   attr(mapdata, "scale_y") <- scale_y
   attr(mapdata, "scale_colour") <- scale_colour

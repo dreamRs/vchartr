@@ -18,7 +18,8 @@
 #' @param date_labels_tooltip The format to be applied on Date/POSIXct in the tooltip, see [format_date_dayjs()].
 #' @param min Minimum value on the axis.
 #' @param max Maximum value on the axis.
-#' @param ... Additional parameters for the axis.
+#' @param ... Additional parameters for the axis. When dates are used as categories (e.g. in [v_bar()]),
+#'  use `type = "linear"` to have a time axis instead of one category by date.
 #' @param position Position of the axis.
 #'
 #' @return A [vchart()] `htmlwidget` object.
@@ -118,6 +119,20 @@ v_scale_date <- function(vc,
     dates_ticks <- as.numeric(seq(from = date_breaks_min, to = date_breaks_max, by = date_breaks))
   } else if (!is.null(date_breaks)) {
     dates_ticks <- as.numeric(as.Date(date_breaks, origin = "1970-01-01"))
+  }
+
+  vc$x$time_scales[[position]] <- list(type = "date")
+
+  if (is_band_axis(vc, position) && is.null(args$type)) {
+    if (!is.null(min) || !is.null(max))
+      warning("`min` and `max` are ignored when dates are categories, use `type = \"linear\"` to have a time axis.", call. = FALSE)
+    vc <- time_band_axis(vc, position, x = x, ticks = dates_ticks, format = label_format_date(date_labels), name = name, args = args)
+    if (!identical(aesthetic[1], "x")) {
+      # e.g. heatmap: category displayed next to the value
+      key <- JS(sprintf("datum => (%s)(datum.y)", label_format_date(date_labels_tooltip)))
+      return(v_specs_tooltip(vc, mark = list(content = list(key = key))))
+    }
+    return(tooltip_date(vc, aesthetic, label_format_date(date_labels_tooltip)))
   }
 
   # ticks: either breaks provided or "nice" calendar ticks computed in the browser
@@ -256,9 +271,9 @@ v_scale_datetime <- function(vc,
 
   # use timezone of the data if none provided
   if (is.null(tz))
-    tz <- vc$x$tz
-  if (!is.null(tz) && identical(aesthetic[1], "x"))
-    vc$x$tz <- tz
+    tz <- vc$x$tz[[aesthetic[1]]]
+  if (!is.null(tz))
+    vc$x$tz[[aesthetic[1]]] <- tz
 
   x <- get_aes_data(extract_data(vc), aesthetic)
 
@@ -286,6 +301,20 @@ v_scale_datetime <- function(vc,
     dates_ticks <- as.numeric(seq(from = date_breaks_min, to = date_breaks_max, by = date_breaks))
   } else if (!is.null(date_breaks)) {
     dates_ticks <- as.numeric(as.POSIXct(date_breaks, origin = "1970-01-01", tz = tz %||% ""))
+  }
+
+  vc$x$time_scales[[position]] <- list(type = "datetime", tz = tz)
+
+  if (is_band_axis(vc, position) && is.null(args$type)) {
+    if (!is.null(min) || !is.null(max))
+      warning("`min` and `max` are ignored when dates are categories, use `type = \"linear\"` to have a time axis.", call. = FALSE)
+    vc <- time_band_axis(vc, position, x = x, ticks = dates_ticks, format = label_format_datetime(date_labels, tz = tz), name = name, args = args)
+    if (!identical(aesthetic[1], "x")) {
+      # e.g. heatmap: category displayed next to the value
+      key <- JS(sprintf("datum => (%s)(datum.y)", label_format_datetime(date_labels_tooltip, tz = tz)))
+      return(v_specs_tooltip(vc, mark = list(content = list(key = key))))
+    }
+    return(tooltip_date(vc, aesthetic, label_format_datetime(date_labels_tooltip, tz = tz)))
   }
 
   # ticks: either breaks provided or "nice" calendar ticks computed in the browser
@@ -459,6 +488,9 @@ v_scale_continuous <- function(vc,
     "angle" = "x",
     "gauge" = "y"
   )
+  # e.g. values are on the bottom axis for horizontal bars
+  if (position %in% c("bottom", "top", "left", "right"))
+    aesthetic <- position_aesthetics(vc, position)[1]
   if (position == "gauge")
     position <- "angle"
 
@@ -470,17 +502,14 @@ v_scale_continuous <- function(vc,
 
   x <- get_aes_data(extract_data(vc), c(aesthetic, paste0(aesthetic, c("min", "max"))))
 
-  breaks_min <- if (!is.null(min)) {
-    as.numeric(min)
-  } else {
-    min(as.numeric(x), na.rm = TRUE)
+  x <- if (is.numeric(x) || is.logical(x)) as.numeric(x[is.finite(x)])
+  if (length(x) < 1) {
+    if (is.numeric(breaks) & length(breaks) == 1 & (is.null(min) | is.null(max)))
+      stop("vchart scale continuous: there are no numeric values on this axis, `breaks` must be a vector of values.", call. = FALSE)
+    x <- 0
   }
-
-  breaks_max <- if (!is.null(max)) {
-    as.numeric(max)
-  } else {
-    max(as.numeric(x), na.rm = TRUE)
-  }
+  breaks_min <- if (!is.null(min)) as.numeric(min) else min(x)
+  breaks_max <- if (!is.null(max)) as.numeric(max) else max(x)
 
   breaks_ticks <- NULL
   if (is.numeric(breaks) & length(breaks) == 1) {
@@ -1029,6 +1058,9 @@ tooltip_date <- function(vc, aesthetic, format) {
       dimension = list(
         title = list(value = format),
         content = list(key = tooltip_key_default())
+      ),
+      mark = list(
+        title = list(value = format)
       )
     ))
   }
@@ -1048,4 +1080,77 @@ tooltip_date <- function(vc, aesthetic, format) {
     dimension = list(content = list(key = tooltip_key_default(), value = value)),
     mark = list(content = list(key = tooltip_key_default(), value = value))
   )
+}
+
+
+
+is_band_axis <- function(vc, position) {
+  index <- get_axes_index(vc, position)
+  length(index) > 0 && identical(vc$x$specs$axes[[index[1]]]$type, "band")
+}
+
+
+# Dates used as categories (e.g. bars): keep the band axis and format labels
+time_band_axis <- function(vc, position, x, ticks, format, name = NULL, args = list()) {
+  label <- args$label %||% list()
+  label$formatMethod <- format
+  if (is.null(label$autoHide))
+    label$autoHide <- TRUE
+  if (is.null(label$autoHideSeparation))
+    label$autoHideSeparation <- 10
+  tick <- args$tick
+  if (length(ticks) > 0) {
+    # use the closest dates in data
+    values <- sort(unique(as.numeric(x)))
+    ticks <- unique(vapply(ticks, function(tick) values[which.min(abs(values - tick))], numeric(1)))
+    filter <- JS(sprintf(
+      "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
+      paste(ticks, collapse = ", ")
+    ))
+    label$dataFilter <- filter
+    tick <- merge_args(tick, list(dataFilter = filter))
+  }
+  title <- if (is.character(name) & length(name) == 1) {
+    list(visible = TRUE, text = name, position = "middle")
+  } else {
+    name
+  }
+  axis_args <- c(
+    dropNulls(list(
+      sampling = if (length(ticks) > 0) FALSE,
+      label = label,
+      tick = tick,
+      title = title
+    )),
+    drop_args(args, c("tick", "label"))
+  )
+  exec(v_specs_axes, vc = vc, position = position, !!!axis_args)
+}
+
+
+# Set a scale for dates if needed, according to the type of data
+default_scale_time <- function(vc, mapdata, aesthetic, position) {
+  scale <- attr(mapdata, paste0("scale_", aesthetic))
+  if (identical(scale, "date")) {
+    vc <- v_scale_date(vc, position = position)
+  } else if (identical(scale, "datetime")) {
+    vc <- v_scale_datetime(vc, position = position, tz = attr(mapdata, paste0("tz_", aesthetic)))
+  }
+  return(vc)
+}
+
+
+# Type of dates in `x`, for layers with data computed by ggplot2. NULL if not a date.
+get_time_x <- function(data, mapping) {
+  x <- eval_tidy(mapping$x, data = data)
+  if (!inherits(x, c("Date", "POSIXt")))
+    return(NULL)
+  # only attributes are used
+  eval_mapping_(data, mapping["x"])
+}
+
+time_x_format <- function(time_x) {
+  if (identical(attr(time_x, "scale_x"), "date"))
+    return(label_format_date("YYYY-MM-DD"))
+  label_format_datetime("YYYY-MM-DD HH:mm", tz = attr(time_x, "tz_x"))
 }

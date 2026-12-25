@@ -100,7 +100,33 @@ vchart(mpg) %>%
 ```
 
 
+## Radar, rose and other charts
+
+Facets are also available for charts without cartesian axes: `v_pie()`, `v_radar()`, `v_rose()` and `v_funnel()`.
+With fixed scales (the default), sizes can be compared between panels:
+
+```{r facet-rose}
+subset(world_electricity, type == "detail" & year %in% c(2014, 2018, 2023)) %>%
+  vchart() %>%
+  v_rose(aes(source, generation)) %>%
+  v_facet_wrap(vars(year), ncol = 3)
+```
+
+
+## Update data in Shiny
+
+Use the `facets` argument of `v_proxy_data()` to update all the panels, with the same variables as in `v_facet_wrap()`:
+
+```{r facet-proxy, eval=FALSE}
+vchartProxy("chart") %>%
+  v_proxy_data(new_data, aes(year, generation), facets = vars(country))
+```
+
+Fixed scales are updated according to the new data. Panels are those of the initial chart: a panel without new data is empty.
+
+
 ## Limitations
 
 * All layers must use the data of the chart: layers using their own data or computing statistics (`v_hist()`, `v_smooth()`, `v_boxplot()`) are not supported yet with facets.
-* Legends are not placed in the grid of panels and may overlap them, hide them with `v_specs_legend(visible = FALSE)` if needed.
+* Aesthetics `player` and `select` can't be used with facets.
+* Legends are always placed below the panels.

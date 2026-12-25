@@ -151,6 +151,7 @@ has_select <- function(x) {
   isTRUE(attr(x, "select"))
 }
 filter_values <- function(mapdata) {
+  source <- attr(mapdata, "source")
   if (has_player(mapdata)) {
     player1 <- mapdata$player[1]
     mapdata <- mapdata[mapdata$player == player1, , drop = FALSE]
@@ -159,6 +160,7 @@ filter_values <- function(mapdata) {
     select1 <- mapdata$select[1]
     mapdata <- mapdata[mapdata$select == select1, , drop = FALSE]
   }
+  attr(mapdata, "source") <- source
   return(mapdata)
 }
 
@@ -206,6 +208,8 @@ eval_mapping <- function(data, mapping, convert_date = FALSE) {
 eval_mapping_ <- function(data, mapping, na_rm = FALSE) {
   mapdata <- lapply(mapping, eval_tidy, data = data)
   mapdata <- as.data.frame(mapdata, check.names = FALSE)
+  # keep track of the rows used, for facets
+  row.names(mapdata) <- NULL
   if (na_rm) {
     mapdata <- mapdata[complete.cases(mapdata), , drop = FALSE]
   }
@@ -247,6 +251,7 @@ eval_mapping_ <- function(data, mapping, na_rm = FALSE) {
   if (has_name(mapdata, "select")) {
     attr(mapdata, "select") <- TRUE
   }
+  attr(mapdata, "source") <- data
   attr(mapdata, "scale_x") <- scale_x
   attr(mapdata, "scale_y") <- scale_y
   attr(mapdata, "scale_colour") <- scale_colour

@@ -91,6 +91,9 @@ prepare_proxy_data <- function(x) {
 #'  named after the aesthetics (`x`, `y`, `fill`, ...).
 #' @param data_id ID of the data to update, as set with the `data_id` argument
 #'  of the layer function. If `NULL`, the first data of the chart is updated.
+#' @param facets For a chart with facets, variable(s) used in [v_facet_wrap()], wrapped in `vars(...)`.
+#'  The panels are those of the initial chart: a panel without new data is empty, and new data
+#'  that doesn't match a panel is ignored.
 #'
 #' @return The `proxy` object (invisibly).
 #' @export
@@ -109,9 +112,14 @@ prepare_proxy_data <- function(x) {
 #'     v_proxy_data(new_data, aes(x = month, y = value), data_id = "sales")
 #' })
 #' }
-v_proxy_data <- function(proxy, data, mapping = NULL, data_id = NULL) {
+v_proxy_data <- function(proxy, data, mapping = NULL, data_id = NULL, facets = NULL) {
   check_proxy(proxy)
   data <- as.data.frame(data)
+  if (!is.null(facets)) {
+    if (is.character(facets))
+      facets <- quos(!!!syms(facets))
+    facets <- get_facets_values(data, facets)
+  }
   if (!is.null(mapping)) {
     data <- eval_mapping_(data, mapping)
   } else {
@@ -119,6 +127,13 @@ v_proxy_data <- function(proxy, data, mapping = NULL, data_id = NULL) {
     data <- eval_mapping_(data, rlang::syms(stats::setNames(names(data), names(data))))
   }
   attributes(data) <- attributes(data)[c("names", "row.names", "class")]
+  if (!is.null(facets)) {
+    panels <- lapply(seq_len(max(0, facets$facet_id)), function(id) {
+      data[facets$facet_id == id, , drop = FALSE]
+    })
+    keys <- if (length(panels) > 0) get_facets_keys(facets)
+    return(send_proxy(proxy, "data", list(dataId = data_id, keys = as.list(keys), panels = panels)))
+  }
   send_proxy(proxy, "data", list(dataId = data_id, values = data))
 }
 

@@ -278,6 +278,57 @@ function mergeSpec(target, source) {
   return source;
 }
 
+// Limits of an axis with the same scale in all panels of a chart with facets,
+// see get_facet_limits() in R
+function getFacetLimits(scale, specData) {
+  const values = [];
+  scale.layers.forEach((layer, i) => {
+    const panels = specData.filter(d => d.id.endsWith("_" + (i + 1)));
+    panels.forEach(panel => {
+      const positive = new Map();
+      const negative = new Map();
+      if (layer.percent) {
+        values.push(0, 1);
+        return;
+      }
+      let total = 0;
+      if (layer.cumulative) {
+        values.push(0);
+      }
+      panel.values.forEach(row => {
+        layer.fields.forEach(field => {
+          const value = row[field];
+          if (value === null || typeof value === "undefined") {
+            return;
+          }
+          if (!scale.discrete && layer.stack) {
+            const by = row[layer.by];
+            positive.set(by, (positive.get(by) || 0) + Math.max(value, 0));
+            negative.set(by, (negative.get(by) || 0) + Math.min(value, 0));
+          } else if (!scale.discrete && layer.cumulative) {
+            total += value;
+            values.push(total);
+          } else {
+            values.push(value);
+          }
+        });
+      });
+      values.push(...positive.values(), ...negative.values());
+    });
+  });
+  if (scale.discrete) {
+    return Array.from(new Set(values));
+  }
+  const numbers = values.filter(value => Number.isFinite(value));
+  if (numbers.length === 0) {
+    return null;
+  }
+  const min = numbers.reduce((a, b) => Math.min(a, b));
+  const max = numbers.reduce((a, b) => Math.max(a, b));
+  const expand = max > min ? (max - min) * 0.05 : 0;
+  return [min - expand, max + expand];
+}
+
 // Proxy messages received before the widget is created
 const pendingMessages = {};
 
@@ -355,6 +406,8 @@ HTMLWidgets.widget({
     let initialTheme = null;
     let proxyTheme = null;
     let proxyThemeCount = 0;
+    // description of the panels, for charts with facets
+    let facets = null;
     // true once the element is removed from the page
     let released = false;
 
@@ -461,16 +514,68 @@ HTMLWidgets.widget({
       window.jQuery(el).on("vchartrRemoved", release);
     }
 
+    // Update data of a layer in all panels of a chart with facets
+    function updateFacets(args) {
+      const layer = args.dataId === null || typeof args.dataId === "undefined" ?
+        0 : facets.dataIds.indexOf(args.dataId);
+      if (layer < 0) {
+        console.warn(
+          "vchartr: no data with ID '" + args.dataId + "' in chart '" + el.id + "', available IDs: " +
+          facets.dataIds.join(", ")
+        );
+        return null;
+      }
+      const unknown = args.keys.filter(key => facets.keys.indexOf(key) < 0);
+      if (unknown.length > 0) {
+        console.warn(
+          "vchartr: no panel in chart '" + el.id + "' for: " +
+          unknown.map(key => key.split("\u001f").join(", ")).join("; ")
+        );
+      }
+      facets.keys.forEach((key, i) => {
+        const index = args.keys.indexOf(key);
+        setSpecData("data_" + (i + 1) + "_" + (layer + 1), index < 0 ? [] : args.panels[index]);
+      });
+      facets.scales.forEach(scale => {
+        const limits = getFacetLimits(scale, userSpec.data);
+        userSpec.axes
+          .filter(axis => axis.id && axis.id.startsWith(scale.prefix))
+          .forEach(axis => {
+            if (scale.discrete) {
+              axis.domain = limits;
+            } else if (limits !== null) {
+              axis.softMin = limits[0];
+              axis.softMax = limits[1];
+            }
+          });
+      });
+      return keepZoom(() => vchart.updateSpec(cloneSpec(userSpec)));
+    }
+
     function applyProxy(method, args) {
       if (released) {
         return null;
       }
       args = decodeDataFrames(args);
       if (method === "data") {
+        if (args.keys) {
+          if (facets === null) {
+            console.warn("vchartr: chart '" + el.id + "' has no facets");
+            return null;
+          }
+          return updateFacets(args);
+        }
         const specData = [].concat(userSpec.data || []);
         let id = args.dataId;
         if (id === null || typeof id === "undefined") {
           id = specData.length > 0 && specData[0] ? specData[0].id : null;
+          if (facets !== null) {
+            id = facets.dataIds[0];
+          }
+        }
+        if (facets !== null && facets.dataIds.indexOf(id) >= 0) {
+          console.warn("vchartr: chart '" + el.id + "' has facets, use argument 'facets' in v_proxy_data()");
+          return null;
         }
         if (id === null || typeof id === "undefined") {
           console.warn("vchartr: no data to update");
@@ -580,6 +685,7 @@ HTMLWidgets.widget({
         }
 
         userSpec = cloneSpec(x.specs);
+        facets = x.facets || null;
 
         removeEvents();
         if (typeof vchart === "undefined") {

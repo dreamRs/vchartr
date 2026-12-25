@@ -86,6 +86,7 @@ vchart_prerender <- function(widget) {
   widget$x$type <- NULL
   widget$x$tz <- NULL
   widget <- apply_global_theme(widget)
+  widget <- place_facet_legends(widget)
   # a palette defined in theme replaces the default palette set by layers
   theme_palette <- widget$x$specs$theme$colorScheme$default$dataScheme
   if (isTRUE(widget$x$default_palette) && !is.null(theme_palette)) {

@@ -146,3 +146,23 @@ test_that("v_proxy_data sends all types of columns", {
   expect_identical(as.character(columns$time), c("2024-01-01 10:00:00", "2024-01-01 10:00:01"))
   expect_equal(as.numeric(columns$duration), c(1, 2))
 })
+
+test_that("v_proxy_data works with facets", {
+  df <- data.frame(g = c("a", "a", "b", NA), h = 1, x = 1:4, y = 1:4)
+  vc <- vchart(df) %>%
+    v_scatter(aes(x, y), data_id = "mydata") %>%
+    v_facet_wrap(vars(g, h))
+  expect_identical(vc$x$facets$dataIds, list("mydata"))
+
+  fake <- fake_session()
+  proxy <- vchartProxy("chart", session = fake$session)
+  v_proxy_data(proxy, df[2:4, ], aes(x, y), facets = vars(g, h))
+  msg <- last_message(fake)
+  # panels are identified in the same way as in the chart
+  expect_identical(msg$args$keys, vc$x$facets$keys)
+  expect_length(msg$args$panels, 3)
+  expect_equal(as.numeric(msg$args$panels[[1]]$`__vchartr_columns__`$x), 2)
+
+  v_proxy_data(proxy, df[0, ], aes(x, y), facets = c("g", "h"))
+  expect_length(last_message(fake)$args$panels, 0)
+})

@@ -18,7 +18,7 @@ vmap(
 \arguments{
 \item{data}{An \code{sf} object.}
 
-\item{mapping}{efault list of aesthetic mappings to use for map.}
+\item{mapping}{Default list of aesthetic mappings to use for map.}
 
 \item{...}{Configuration options for the map.}
 

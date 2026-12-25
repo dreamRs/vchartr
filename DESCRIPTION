@@ -43,7 +43,8 @@ VignetteBuilder: knitr
 Depends: 
     R (>= 2.10)
 LazyData: true
-URL: https://dreamrs.github.io/vchartr/
+URL: https://dreamrs.github.io/vchartr/, https://github.com/dreamRs/vchartr
+BugReports: https://github.com/dreamRs/vchartr/issues
 Config/testthat/edition: 3
 Config/Needs/website: dplyr
 Config/roxygen2/version: 8.1.1

@@ -45,6 +45,8 @@ v_bar <- function(vc,
   mapdata <- eval_mapping_(data, mapping)
   vc$x$type <- c(vc$x$type, "bar")
   is_range <- !has_name(mapping, "y") && all(has_name(mapping, c("ymin", "ymax")))
+  if (!is_range && !has_name(mapping, "y"))
+    stop("v_bar() must have aesthetic `y` or `ymin`/`ymax`", call. = FALSE)
   if (is_range & is.null(name))
     name <- paste(rlang::as_label(mapping$ymin), rlang::as_label(mapping$ymax), sep = "/")
   serie_id <- serie_id %||% genSerieId()
@@ -75,8 +77,8 @@ v_bar <- function(vc,
       serie$yField <- c("group", serie$yField)
     if (has_name(mapping, "fill") & isFALSE(stack) & !is_range)
       serie$yField <- c(serie$yField, "fill")
-    if (is.null(name) & !is.null(mapping$x))
-      serie$name <- rlang::as_label(mapping$x)
+    if (is.null(name) & !is.null(mapping$y))
+      serie$name <- rlang::as_label(mapping$y)
     vc <- v_specs_axes(vc, position = "bottom", type = "linear")
     vc <- v_specs_axes(vc, position = "left", type = "band")
   } else {
@@ -93,6 +95,8 @@ v_bar <- function(vc,
   }
   serie <- modifyList(serie, list(...))
   vc <- .vchart_specs(vc, "series", list(serie))
+  if (!is_range)
+    vc <- default_tooltip(vc)
   # dates on value axis (e.g. Gantt chart)
   value_position <- if (direction == "horizontal") "bottom" else "left"
   scale_y <- attr(mapdata, "scale_y")
@@ -517,8 +521,6 @@ v_scatter <- function(vc,
   mapping <- get_mapping(vc, mapping)
   mapdata <- eval_mapping_(data, mapping, na_rm = TRUE)
   vc$x$type <- c(vc$x$type, "scatter")
-  if (is.null(name) & !is.null(mapping$y))
-    name <- rlang::as_label(mapping$y)
   serie_id <- serie_id %||% genSerieId()
   data_id <- data_id %||% genDataId()
   vc <- .vchart_specs(
@@ -536,6 +538,7 @@ v_scatter <- function(vc,
     type = "scatter",
     id = serie_id,
     dataId = data_id,
+    name = name,
     xField = "x",
     yField = "y",
     seriesField = if (has_name(mapping, "colour")) "colour",
@@ -573,6 +576,7 @@ v_scatter <- function(vc,
     )
   )
   # vc <- .vchart_specs(vc, "legends", list())
+  vc <- default_tooltip(vc)
   vc <- default_scale_time(vc, mapdata, "x", position = "bottom")
   vc <- default_scale_time(vc, mapdata, "y", position = "left")
   scale_colour <- attr(mapdata, "scale_colour")
@@ -841,9 +845,9 @@ v_circlepacking <- function(vc,
   }
   serie <- modifyList(serie, list(...))
   vc <- .vchart_specs(vc, "series", list(serie))
-  if (has_player(mapdata)) {
+  if (has_player(mapdata) || has_select(mapdata)) {
     if (length(lvl_vars) > 1) {
-      vc <- v_default_player(
+      vc <- add_player_select(
         vc,
         mapdata,
         data_id,
@@ -852,7 +856,7 @@ v_circlepacking <- function(vc,
         value = "value"
       )
     } else {
-      vc <- v_default_player(
+      vc <- add_player_select(
         vc, 
         mapdata,
         data_id,
@@ -928,16 +932,16 @@ v_treemap <- function(vc,
   )
   serie <- modifyList(serie, list(...))
   vc <- .vchart_specs(vc, "series", list(serie))
-  if (has_player(mapdata)) {
+  if (has_player(mapdata) || has_select(mapdata)) {
     if (length(lvl_vars) > 1) {
-      vc <- v_default_player(
+      vc <- add_player_select(
         vc, mapdata, data_id,
         fun_values = create_tree,
         levels = lvl_vars,
         value = "value"
       )
     } else {
-      vc <- v_default_player(
+      vc <- add_player_select(
         vc, mapdata, data_id,
         fun_values = create_values,
         .names = list(name = "x", value = "y")
@@ -1685,9 +1689,9 @@ v_sunburst <- function(vc,
   )
   serie <- modifyList(serie, list(...))
   vc <- .vchart_specs(vc, "series", list(serie))
-  if (has_player(mapdata)) {
+  if (has_player(mapdata) || has_select(mapdata)) {
     if (length(lvl_vars) > 1) {
-      vc <- v_default_player(
+      vc <- add_player_select(
         vc,
         mapdata,
         data_id,
@@ -1696,7 +1700,7 @@ v_sunburst <- function(vc,
         value = "value"
       )
     } else {
-      vc <- v_default_player(
+      vc <- add_player_select(
         vc, 
         mapdata,
         data_id,

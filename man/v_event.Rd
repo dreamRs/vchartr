@@ -4,14 +4,15 @@
 \alias{v_event}
 \title{VChart events}
 \usage{
-v_event(vc, name, params, fun, ...)
+v_event(vc, name, params = NULL, fun, ...)
 }
 \arguments{
 \item{vc}{A chart initialized with \code{\link[=vchart]{vchart()}}.}
 
 \item{name}{Name of the event, e.g. \code{"click"}.}
 
-\item{params}{Parameters to specifically monitor events in a certain part of the chart.}
+\item{params}{Parameters to specifically monitor events in a certain part of the chart,
+e.g. \code{list(level = "mark", type = "bar")}. By default, events are monitored in the whole chart.}
 
 \item{fun}{JavaScript function executed when the event occurs.}
 

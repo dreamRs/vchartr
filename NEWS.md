@@ -25,6 +25,15 @@
 * **Order of factor's levels is now used** for the categories of the axes and for the legend, as in ggplot2. Before, categories were displayed in their order of appearance in the data (still the case for characters).
 * `v_scale_x_continuous()` and `v_scale_y_continuous()` work with horizontal bars (`breaks` failed and tooltip displayed `NaN`).
 * `v_hist()`: number of decimals in tooltip depends on the width of the bins, instead of being rounded to integers.
+* Aesthetics `player` and `select`:
+  + they can be used together, each choice of the menu has its own frames.
+  + frames and choices are sorted for numbers (1, 2, 10 instead of 1, 10, 2), use the levels for factors and the order of appearance for characters.
+  + `select` can be used with `v_treemap()` and other hierarchical charts.
+* Creating a chart doesn't modify random numbers generated after `set.seed()` anymore.
+* `vmap()`: several maps can be used in the same page.
+* Update Slim Select (menu for aesthetic `select`) to 2.9.2, which fixes a potential cross-site scripting issue.
+* `v_bar()`, `v_scatter()`: tooltip displays name of the serie and value formatted, argument `name` of `v_scatter()` is used.
+* `v_event()`: `params` is optional. Informative errors for `v_event()` and `v_bar()` when an argument is missing.
 
 # vchartr 0.2.0
 

@@ -67,10 +67,12 @@ default_sampling <- function(mapdata) {
 # Add player or select menu to the chart if needed
 add_player_select <- function(vc, mapdata, data_id, ...) {
   if (has_player(mapdata)) {
-    vc <- v_default_player(vc, mapdata, data_id, ...)
+    # with a select menu, frames of the first choice
+    frames <- if (has_select(mapdata)) split_values(mapdata, "select")[[1]] else mapdata
+    vc <- v_default_player(vc, frames, data_id, ...)
   }
   if (has_select(mapdata)) {
-    vc <- v_default_select(vc, mapdata, data_id)
+    vc <- v_default_select(vc, mapdata, data_id, ...)
   }
   return(vc)
 }
@@ -96,18 +98,18 @@ list1 <- function(x){
   }
 }
 
-genId <- function(bytes = 12) {
-  paste(format(as.hexmode(
-    sample(256, bytes, replace = TRUE) -  1
-  ), width = 2), collapse = "")
+# Unique ID, without using R's random numbers generator:
+#  creating a chart must not change results obtained after set.seed()
+genId <- function() {
+  basename(tempfile(pattern = ""))
 }
 
 genSerieId <- function() {
-  paste0("serie_", genId(4))
+  paste0("serie_", genId())
 }
 
 genDataId <- function() {
-  paste0("data_", genId(4))
+  paste0("data_", genId())
 }
 
 to_camel_case <- function(x) {
@@ -207,16 +209,27 @@ dates_as_text <- function(mapdata) {
 
 filter_values <- function(mapdata) {
   source <- attr(mapdata, "source")
-  if (has_player(mapdata)) {
-    player1 <- mapdata$player[1]
-    mapdata <- mapdata[mapdata$player == player1, , drop = FALSE]
-  }
-  if (has_select(mapdata)) {
-    select1 <- mapdata$select[1]
-    mapdata <- mapdata[mapdata$select == select1, , drop = FALSE]
-  }
+  if (has_player(mapdata))
+    mapdata <- split_values(mapdata, "player")[[1]]
+  if (has_select(mapdata))
+    mapdata <- split_values(mapdata, "select")[[1]]
   attr(mapdata, "source") <- source
   return(mapdata)
+}
+
+# Split data by frame of the player or by choice of the select menu:
+#  order of the levels for factors, increasing order for numbers and dates,
+#  order of appearance for characters
+split_values <- function(mapdata, var) {
+  x <- mapdata[[var]]
+  values <- if (is.factor(x)) {
+    levels(droplevels(x))
+  } else if (is.character(x)) {
+    unique(x[!is.na(x)])
+  } else {
+    as.character(sort(unique(x)))
+  }
+  split(mapdata, factor(as.character(x), levels = values))
 }
 
 create_chart <- function(type,
@@ -444,7 +457,9 @@ tooltip_key_default <- function() {
     # "console.log(datum);",
     "if (datum.hasOwnProperty('colour')) return datum.colour;",
     "if (datum.hasOwnProperty('fill')) return datum.fill;",
-    "return datum.__VCHART_DEFAULT_DATA_SERIES_FIELD;",
+    "var name = datum.__VCHART_DEFAULT_DATA_SERIES_FIELD;",
+    # don't display ID generated for series without name
+    "return (typeof name === 'string' && /^serie_[0-9a-f_]+$/.test(name)) ? '' : name;",
     "}"
   )
 }

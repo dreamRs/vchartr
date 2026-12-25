@@ -4,18 +4,13 @@
 \alias{v_specs_datazoom}
 \title{Add data zoom to a chart}
 \usage{
-v_specs_datazoom(
-  vc,
-  start = "{label:\%Y-\%m-\%d}",
-  end = "{label:\%Y-\%m-\%d}",
-  ...,
-  brush = TRUE
-)
+v_specs_datazoom(vc, start = NULL, end = NULL, ..., brush = TRUE)
 }
 \arguments{
 \item{vc}{A chart created with \code{\link[=vchart]{vchart()}}.}
 
-\item{start, end}{Formatter for the start/end label, e.g. : \code{"Start: \\{label:\%Y-\%m-\%d\\}"},
+\item{start, end}{Formatter for the start/end label. By default, it depends on the type of data (dates or numbers).
+Can be for example: \code{"Start: \\{label:\%Y-\%m-\%d\\}"},
 where the part between braces will be replaced by the date with the format specified.}
 
 \item{...}{Additional parameters for dataZoom property,

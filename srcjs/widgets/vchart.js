@@ -280,7 +280,7 @@ function mergeSpec(target, source) {
 
 // Limits of an axis with the same scale in all panels of a chart with facets,
 // see get_facet_limits() in R
-function getFacetLimits(scale, specData) {
+function getFacetLimits(scale, specData, order) {
   const values = [];
   scale.layers.forEach((layer, i) => {
     const panels = specData.filter(d => d.id.endsWith("_" + (i + 1)));
@@ -317,7 +317,11 @@ function getFacetLimits(scale, specData) {
     });
   });
   if (scale.discrete) {
-    return Array.from(new Set(values));
+    const rank = value => {
+      const index = order.indexOf(value);
+      return index < 0 ? order.length : index;
+    };
+    return Array.from(new Set(values)).sort((a, b) => rank(a) - rank(b));
   }
   const numbers = values.filter(value => Number.isFinite(value));
   if (numbers.length === 0) {
@@ -537,7 +541,7 @@ HTMLWidgets.widget({
         setSpecData("data_" + (i + 1) + "_" + (layer + 1), index < 0 ? [] : args.panels[index]);
       });
       facets.scales.forEach(scale => {
-        const limits = getFacetLimits(scale, userSpec.data);
+        const limits = getFacetLimits(scale, userSpec.data, args.order || []);
         userSpec.axes
           .filter(axis => axis.id && axis.id.startsWith(scale.prefix))
           .forEach(axis => {

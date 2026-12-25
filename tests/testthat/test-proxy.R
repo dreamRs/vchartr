@@ -46,7 +46,8 @@ test_that("v_proxy_data works", {
   expect_identical(msg$args$dataId, "mydata")
   columns <- msg$args$values$`__vchartr_columns__`
   expect_identical(names(columns), c("x", "y", "fill"))
-  expect_equal(as.numeric(columns$x), mtcars$wt)
+  # sorted by levels of the factor
+  expect_equal(as.numeric(columns$x), mtcars$wt[order(mtcars$cyl)])
   expect_type(unclass(columns$fill), "character")
 
   # without mapping, dates converted to numbers

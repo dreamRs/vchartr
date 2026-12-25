@@ -81,7 +81,8 @@ computed in the browser according to the range displayed, so they are updated wh
 
 \item{max}{Maximum value on the axis.}
 
-\item{...}{Additional parameters for the axis.}
+\item{...}{Additional parameters for the axis. When dates are used as categories (e.g. in \code{\link[=v_bar]{v_bar()}}),
+use \code{type = "linear"} to have a time axis instead of one category by date.}
 
 \item{position}{Position of the axis.}
 

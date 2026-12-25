@@ -178,6 +178,21 @@ vchart(eco2mix) %>%
   )
 ```
 
+In charts with categories like
+[`v_bar()`](https://dreamrs.github.io/vchartr/reference/v_bar.md), there
+is one category by date, in chronological order:
+
+``` r
+
+data.frame(day = as.Date("2024-01-01") + c(0, 1, 2, 5, 6), value = c(3, 5, 2, 6, 4)) %>%
+  vchart() %>%
+  v_bar(aes(day, value)) %>%
+  v_scale_x_date(date_labels = "ddd D MMM")
+```
+
+Use `v_scale_x_date(type = "linear")` to have a time axis, where missing
+dates are visible.
+
 Use
 [`format_date_dayjs()`](https://dreamrs.github.io/vchartr/reference/format-date.md)
 to use a locale:

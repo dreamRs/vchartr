@@ -64,6 +64,49 @@
     chart is not supported.
   - [`v_proxy_data()`](https://dreamrs.github.io/vchartr/reference/v_proxy_data.md)
     has a `facets` argument to update data of all panels in Shiny.
+- Dates:
+  - dates used as categories are formatted instead of being displayed as
+    numbers, in axes, labels and tooltips:
+    [`v_bar()`](https://dreamrs.github.io/vchartr/reference/v_bar.md),
+    [`v_heatmap()`](https://dreamrs.github.io/vchartr/reference/v_heatmap.md),
+    [`v_waterfall()`](https://dreamrs.github.io/vchartr/reference/v_waterfall.md),
+    [`v_boxplot()`](https://dreamrs.github.io/vchartr/reference/v_boxplot.md),
+    [`v_pie()`](https://dreamrs.github.io/vchartr/reference/v_pie.md),
+    [`v_radar()`](https://dreamrs.github.io/vchartr/reference/v_radar.md),
+    [`v_rose()`](https://dreamrs.github.io/vchartr/reference/v_rose.md)
+    and
+    [`v_funnel()`](https://dreamrs.github.io/vchartr/reference/v_funnel.md).
+    Dates are also formatted in
+    [`v_hist()`](https://dreamrs.github.io/vchartr/reference/v_hist.md),
+    [`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md),
+    [`v_jitter()`](https://dreamrs.github.io/vchartr/reference/v_jitter.md)
+    and
+    [`v_smooth()`](https://dreamrs.github.io/vchartr/reference/v_smooth.md).
+  - dates are sorted in chronological order.
+  - [`v_scale_x_date()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
+    and
+    [`v_scale_x_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
+    keep one category by date for bar charts, it works now with grouped
+    bars. Use `type = "linear"` to have a time axis as before.
+  - labels of
+    [`v_specs_datazoom()`](https://dreamrs.github.io/vchartr/reference/v_specs_datazoom.md)
+    are correct for dates (it was always 1970-01-01) and numbers, and
+    default format depends on the data.
+  - time zone is kept when
+    [`v_scale_y_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
+    is used to customize an axis.
+- **Order of factor’s levels is now used** for the categories of the
+  axes and for the legend, as in ggplot2. Before, categories were
+  displayed in their order of appearance in the data (still the case for
+  characters).
+- [`v_scale_x_continuous()`](https://dreamrs.github.io/vchartr/reference/scale-continuous.md)
+  and
+  [`v_scale_y_continuous()`](https://dreamrs.github.io/vchartr/reference/scale-continuous.md)
+  work with horizontal bars (`breaks` failed and tooltip displayed
+  `NaN`).
+- [`v_hist()`](https://dreamrs.github.io/vchartr/reference/v_hist.md):
+  number of decimals in tooltip depends on the width of the bins,
+  instead of being rounded to integers.
 
 ## vchartr 0.2.0
 

@@ -86,6 +86,20 @@
 <li>
 <code><a href="../reference/v_proxy_data.html">v_proxy_data()</a></code> has a <code>facets</code> argument to update data of all panels in Shiny.</li>
 </ul></li>
+<li>Dates:
+<ul><li>dates used as categories are formatted instead of being displayed as numbers, in axes, labels and tooltips: <code><a href="../reference/v_bar.html">v_bar()</a></code>, <code><a href="../reference/v_heatmap.html">v_heatmap()</a></code>, <code><a href="../reference/v_waterfall.html">v_waterfall()</a></code>, <code><a href="../reference/v_boxplot.html">v_boxplot()</a></code>, <code><a href="../reference/v_pie.html">v_pie()</a></code>, <code><a href="../reference/v_radar.html">v_radar()</a></code>, <code><a href="../reference/v_rose.html">v_rose()</a></code> and <code><a href="../reference/v_funnel.html">v_funnel()</a></code>. Dates are also formatted in <code><a href="../reference/v_hist.html">v_hist()</a></code>, <code><a href="../reference/v_scatter.html">v_scatter()</a></code>, <code><a href="../reference/v_jitter.html">v_jitter()</a></code> and <code><a href="../reference/v_smooth.html">v_smooth()</a></code>.</li>
+<li>dates are sorted in chronological order.</li>
+<li>
+<code><a href="../reference/scale-date.html">v_scale_x_date()</a></code> and <code><a href="../reference/scale-date.html">v_scale_x_datetime()</a></code> keep one category by date for bar charts, it works now with grouped bars. Use <code>type = "linear"</code> to have a time axis as before.</li>
+<li>labels of <code><a href="../reference/v_specs_datazoom.html">v_specs_datazoom()</a></code> are correct for dates (it was always 1970-01-01) and numbers, and default format depends on the data.</li>
+<li>time zone is kept when <code><a href="../reference/scale-date.html">v_scale_y_datetime()</a></code> is used to customize an axis.</li>
+</ul></li>
+<li>
+<strong>Order of factor’s levels is now used</strong> for the categories of the axes and for the legend, as in ggplot2. Before, categories were displayed in their order of appearance in the data (still the case for characters).</li>
+<li>
+<code><a href="../reference/scale-continuous.html">v_scale_x_continuous()</a></code> and <code><a href="../reference/scale-continuous.html">v_scale_y_continuous()</a></code> work with horizontal bars (<code>breaks</code> failed and tooltip displayed <code>NaN</code>).</li>
+<li>
+<code><a href="../reference/v_hist.html">v_hist()</a></code>: number of decimals in tooltip depends on the width of the bins, instead of being rounded to integers.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0" id="vchartr-020">vchartr 0.2.0<a class="anchor" aria-label="anchor" href="#vchartr-020"></a></h2><p class="text-muted">CRAN release: 2026-12-16</p>

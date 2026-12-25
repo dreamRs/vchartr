@@ -8,6 +8,14 @@
 * New `v_specs_brush()` to select elements of a chart with the mouse.
 * `vchart()` and `vmap()`: new argument `lazy` to draw the chart only when it gets close to the visible part of the page, useful when a page contains many charts (the page is displayed faster, charts are drawn while scrolling, and charts in hidden tabs are drawn when the tab is shown). Default value can be set for all charts with `options(vchartr.lazy = TRUE)`.
 * Shiny: charts removed from the page (e.g. with `renderUI()` or `removeUI()`) are now released, instead of staying in memory.
+* `v_facet_wrap()`:
+  + fixed scales (the default) are now the same in all panels for horizontal and stacked bars, stacked areas and waterfall charts, and all categories are displayed in all panels.
+  + `v_radar()`, `v_rose()` and `v_funnel()` can be used with facets.
+  + legends are placed below the panels instead of overlapping them.
+  + missing values are supported, in the data (`v_scatter()`) and in the faceting variable (displayed in a `NA` panel).
+  + fixed labels when faceting by a factor and a character.
+  + informative errors when `nrow` and `ncol` are too small or when the chart is not supported.
+  + `v_proxy_data()` has a `facets` argument to update data of all panels in Shiny.
 
 # vchartr 0.2.0
 

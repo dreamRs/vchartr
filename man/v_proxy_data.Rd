@@ -4,7 +4,7 @@
 \alias{v_proxy_data}
 \title{Update data of a chart with a proxy}
 \usage{
-v_proxy_data(proxy, data, mapping = NULL, data_id = NULL)
+v_proxy_data(proxy, data, mapping = NULL, data_id = NULL, facets = NULL)
 }
 \arguments{
 \item{proxy}{A proxy created with \code{\link[=vchartProxy]{vchartProxy()}}.}
@@ -17,6 +17,10 @@ named after the aesthetics (\code{x}, \code{y}, \code{fill}, ...).}
 
 \item{data_id}{ID of the data to update, as set with the \code{data_id} argument
 of the layer function. If \code{NULL}, the first data of the chart is updated.}
+
+\item{facets}{For a chart with facets, variable(s) used in \code{\link[=v_facet_wrap]{v_facet_wrap()}}, wrapped in \code{vars(...)}.
+The panels are those of the initial chart: a panel without new data is empty, and new data
+that doesn't match a panel is ignored.}
 }
 \value{
 The \code{proxy} object (invisibly).

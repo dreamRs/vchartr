@@ -5,7 +5,7 @@ Update data of a chart with a proxy
 ## Usage
 
 ``` r
-v_proxy_data(proxy, data, mapping = NULL, data_id = NULL)
+v_proxy_data(proxy, data, mapping = NULL, data_id = NULL, facets = NULL)
 ```
 
 ## Arguments
@@ -31,6 +31,14 @@ v_proxy_data(proxy, data, mapping = NULL, data_id = NULL)
 
   ID of the data to update, as set with the `data_id` argument of the
   layer function. If `NULL`, the first data of the chart is updated.
+
+- facets:
+
+  For a chart with facets, variable(s) used in
+  [`v_facet_wrap()`](https://dreamrs.github.io/vchartr/reference/v_facet_wrap.md),
+  wrapped in `vars(...)`. The panels are those of the initial chart: a
+  panel without new data is empty, and new data that doesn't match a
+  panel is ignored.
 
 ## Value
 

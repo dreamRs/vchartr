@@ -104,6 +104,39 @@ vchart(mpg) %>%
   v_facet_wrap(vars(drv), ncol = 3)
 ```
 
+## Radar, rose and other charts
+
+Facets are also available for charts without cartesian axes:
+[`v_pie()`](https://dreamrs.github.io/vchartr/reference/v_pie.md),
+[`v_radar()`](https://dreamrs.github.io/vchartr/reference/v_radar.md),
+[`v_rose()`](https://dreamrs.github.io/vchartr/reference/v_rose.md) and
+[`v_funnel()`](https://dreamrs.github.io/vchartr/reference/v_funnel.md).
+With fixed scales (the default), sizes can be compared between panels:
+
+``` r
+
+subset(world_electricity, type == "detail" & year %in% c(2014, 2018, 2023)) %>%
+  vchart() %>%
+  v_rose(aes(source, generation)) %>%
+  v_facet_wrap(vars(year), ncol = 3)
+```
+
+## Update data in Shiny
+
+Use the `facets` argument of
+[`v_proxy_data()`](https://dreamrs.github.io/vchartr/reference/v_proxy_data.md)
+to update all the panels, with the same variables as in
+[`v_facet_wrap()`](https://dreamrs.github.io/vchartr/reference/v_facet_wrap.md):
+
+``` r
+
+vchartProxy("chart") %>%
+  v_proxy_data(new_data, aes(year, generation), facets = vars(country))
+```
+
+Fixed scales are updated according to the new data. Panels are those of
+the initial chart: a panel without new data is empty.
+
 ## Limitations
 
 - All layers must use the data of the chart: layers using their own data
@@ -112,5 +145,5 @@ vchart(mpg) %>%
   [`v_smooth()`](https://dreamrs.github.io/vchartr/reference/v_smooth.md),
   [`v_boxplot()`](https://dreamrs.github.io/vchartr/reference/v_boxplot.md))
   are not supported yet with facets.
-- Legends are not placed in the grid of panels and may overlap them,
-  hide them with `v_specs_legend(visible = FALSE)` if needed.
+- Aesthetics `player` and `select` can’t be used with facets.
+- Legends are always placed below the panels.

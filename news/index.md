@@ -46,6 +46,24 @@
   [`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) or
   [`removeUI()`](https://rdrr.io/pkg/shiny/man/insertUI.html)) are now
   released, instead of staying in memory.
+- [`v_facet_wrap()`](https://dreamrs.github.io/vchartr/reference/v_facet_wrap.md):
+  - fixed scales (the default) are now the same in all panels for
+    horizontal and stacked bars, stacked areas and waterfall charts, and
+    all categories are displayed in all panels.
+  - [`v_radar()`](https://dreamrs.github.io/vchartr/reference/v_radar.md),
+    [`v_rose()`](https://dreamrs.github.io/vchartr/reference/v_rose.md)
+    and
+    [`v_funnel()`](https://dreamrs.github.io/vchartr/reference/v_funnel.md)
+    can be used with facets.
+  - legends are placed below the panels instead of overlapping them.
+  - missing values are supported, in the data
+    ([`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md))
+    and in the faceting variable (displayed in a `NA` panel).
+  - fixed labels when faceting by a factor and a character.
+  - informative errors when `nrow` and `ncol` are too small or when the
+    chart is not supported.
+  - [`v_proxy_data()`](https://dreamrs.github.io/vchartr/reference/v_proxy_data.md)
+    has a `facets` argument to update data of all panels in Shiny.
 
 ## vchartr 0.2.0
 

@@ -35,6 +35,15 @@ list(
   bar_horizontal = vchart(data.frame(x = c("a", "b"), y = c(3.123456, 5))) %>%
     v_bar(aes(x, y), direction = "horizontal") %>%
     v_scale_x_continuous(labels = ".1f"),
+  breaks_decimal = vchart(data.frame(x = 1:10, y = seq(1, 5.5, by = 0.5))) %>%
+    v_scatter(aes(x, y)) %>%
+    v_scale_y_continuous(breaks = c(1.5, 2.25, 4, 10)),
+  breaks_large = vchart(data.frame(x = letters[1:3], y = 1:3 * 1e8)) %>%
+    v_bar(aes(x, y)) %>%
+    v_scale_y_continuous(breaks = c(0, 2.5e8), labels = "~s"),
+  breaks_log = vchart(data.frame(x = 1:6, y = 10^(-2:3))) %>%
+    v_scatter(aes(x, y)) %>%
+    v_scale_y_log(breaks = c(0.1, 5, 100)),
   hist = vchart(data.frame(x = seq(0, 1, length.out = 100))) %>%
     v_hist(aes(x), bins = 10),
   boxplot = vchart(data.frame(x = rep(c("a", "b"), each = 20), y = c(1:20, 11:30))) %>%

@@ -1,5 +1,6 @@
 # vchartr 0.2.0.9000
 
+* `v_scale_*_continuous()` and `v_scale_*_log()`: all `breaks` are displayed, previously most decimal values and most breaks on log scales were ignored. Large values no longer freeze the browser.
 * New `v_theme_tufte()`, a minimal theme inspired by Edward Tufte, and `v_range_frame()` to limit axes to the range of data.
 * Option `vchartr.theme`: the function can use the type of the series of the chart.
 * New chart types: `v_funnel()` (funnel chart, with optional conversion rates), `v_rose()` (Nightingale rose chart) and `v_liquid()` (liquid gauge).

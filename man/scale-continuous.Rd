@@ -72,7 +72,7 @@ v_scale_y_log(
 \item{breaks}{One of:
 \itemize{
 \item A single \code{numeric} value giving the number of breaks.
-\item A numeric vector of positions.
+\item A numeric vector of positions, those outside the axis are not displayed (use \code{min} / \code{max} to extend the axis).
 }}
 
 \item{pretty}{Use \code{\link[=pretty]{pretty()}} to identify breaks if \code{breaks} is a single numeric value.}

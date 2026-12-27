@@ -51,6 +51,13 @@ test("levels of factors are used", async ({ page }) => {
   expect(await axisLabels(page, "bar_factor", "bottom")).toEqual(["low", "high"]);
 });
 
+test("breaks are displayed at their position", async ({ page }) => {
+  // 10 is outside of the axis
+  expect(await axisLabels(page, "breaks_decimal", "left")).toEqual(["1.5", "2.25", "4"]);
+  expect(await axisLabels(page, "breaks_large", "left")).toEqual(["0", "250M"]);
+  expect(await axisLabels(page, "breaks_log", "left")).toEqual(["0.1", "5", "100"]);
+});
+
 test("tooltips have name and formatted values", async ({ page }) => {
   const bar = await tooltipAt(page, "bar_horizontal", 0.3, 0.25);
   expect(bar).toContain("5.0");

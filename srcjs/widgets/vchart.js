@@ -160,9 +160,10 @@ import "dayjs/locale/nn";
 import {format as d3_format, formatLocale as d3_format_locale} from "d3-format";
 
 import { timeTicks as vchartr_time_ticks } from "../modules/time-ticks.js";
+import { breaksTicks as vchartr_breaks } from "../modules/breaks.js";
 import * as lazy from "../modules/lazy.js";
 
-export { d3_format, d3_format_locale, dayjs, vchartr_time_ticks };
+export { d3_format, d3_format_locale, dayjs, vchartr_time_ticks, vchartr_breaks };
 
 // Data frames are sent by columns from R to reduce JSON size,
 // convert them back to an array of rows (missing values are kept as null, as before)

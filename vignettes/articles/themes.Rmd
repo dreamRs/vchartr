@@ -13,7 +13,7 @@ knitr::opts_chunk$set(
 library(vchartr)
 ```
 
-The appearance of a chart (fonts, colors, axes, legend, tooltip, ...) is controlled by a **theme**. With `v_theme()`, you can modify any part of the theme of a chart: the defaults used by all elements. This article shows how to modify the appearance of a chart step by step, then how to create a reusable theme to apply the same look to all your charts.
+The appearance of a chart (fonts, colors, axes, legend, tooltip, ...) is controlled by a **theme**. With `v_theme()`, you can modify any part of the theme of a chart: the defaults used by all elements. This article shows how to modify the appearance of a chart step by step, then how to create a reusable theme to apply the same look to all your charts. For ready to use themes (*The Economist*, *Financial Times*, ggplot2, ...), see [Dataviz themes](dataviz-themes.html).
 
 We use this chart in examples:
 

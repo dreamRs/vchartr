@@ -1,0 +1,224 @@
+---
+title: "Dataviz themes"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(vchartr)
+```
+
+vchartr includes ready to use themes inspired by well-known publications, authors and tools:
+
+| Function | Inspired by | Main features |
+|---|---|---|
+| `v_theme_economist()` | *The Economist* | Values on the right, red mark in the corner |
+| `v_theme_ft()` | *Financial Times* | Salmon background, serif title |
+| `v_theme_538()` | *FiveThirtyEight* | Grey background, thick lines |
+| `v_theme_wsj()` | *The Wall Street Journal* | Cream background, dotted grid |
+| `v_theme_ggplot2()` | ggplot2 | Grey panel, white grid, same colors |
+| `v_theme_few()` | Stephen Few | Thin frame, no grid, soft colors |
+| `v_theme_tufte()` | Edward Tufte | As little ink as possible |
+| `v_theme_dubois()` | W.E.B. Du Bois | Parchment background, outlined bars |
+| `v_theme_okabe_ito()` | Masataka Okabe and Kei Ito | Color-blind friendly palette |
+
+They only imitate a style: they are not official themes and are not affiliated with these publications. Their fonts are not included in the package, similar fonts are used instead.
+
+The same two charts are used for all themes:
+
+```{r charts}
+lines <- subset(co2_emissions, country %in% c("China", "India", "United States")) %>%
+  vchart() %>%
+  v_line(aes(year, co2_per_capita, color = country)) %>%
+  v_labs(
+    title = "CO2 emissions per capita",
+    subtitle = "In tonnes per person"
+  )
+
+bars <- subset(electricity_mix, country %in% c("Germany", "Brazil", "South Korea")) %>%
+  vchart() %>%
+  v_bar(aes(country, generation, fill = source)) %>%
+  v_labs(
+    title = "Electricity generation by source",
+    subtitle = "Data for 2023, in TWh"
+  )
+```
+
+Add the theme **after** the layers: it depends on the type of chart, e.g. the grid is vertical for horizontal bars.
+
+
+## The Economist
+
+Horizontal grid, values on the right, and a red mark in the top left corner.
+
+```{r economist-lines}
+lines %>% v_theme_economist()
+```
+
+```{r economist-bars}
+bars %>% v_theme_economist()
+```
+
+Values can be kept on the left and the mark removed:
+
+```{r economist-options}
+lines %>% v_theme_economist(y_right = FALSE, mark = FALSE)
+```
+
+
+## Financial Times
+
+The salmon background is the color of the paper of the newspaper.
+
+```{r ft-lines}
+lines %>% v_theme_ft()
+```
+
+```{r ft-bars}
+bars %>% v_theme_ft()
+```
+
+
+## FiveThirtyEight
+
+Bold title, visible grid and thick lines: a good choice for charts with few series.
+
+```{r 538-lines}
+lines %>% v_theme_538()
+```
+
+```{r 538-bars}
+bars %>% v_theme_538()
+```
+
+
+## The Wall Street Journal
+
+Dotted grid, bold labels and a large serif title.
+
+```{r wsj-lines}
+lines %>% v_theme_wsj()
+```
+
+```{r wsj-bars}
+bars %>% v_theme_wsj()
+```
+
+
+## ggplot2
+
+Default theme of ggplot2. As in ggplot2, colors depend on the number of groups, and grey is used without groups.
+
+```{r ggplot2-lines}
+lines %>% v_theme_ggplot2()
+```
+
+```{r ggplot2-bars}
+bars %>% v_theme_ggplot2()
+```
+
+The grey panel is drawn for each facet:
+
+```{r ggplot2-facets}
+vchart(ggplot2::mpg) %>%
+  v_scatter(aes(displ, hwy)) %>%
+  v_facet_wrap(vars(drv), ncol = 3) %>%
+  v_theme_ggplot2()
+```
+
+
+## Few
+
+Sober theme for dashboards, following recommendations of Stephen Few: data is framed by a thin line, without grid.
+
+```{r few-lines}
+lines %>% v_theme_few()
+```
+
+```{r few-bars}
+bars %>% v_theme_few()
+```
+
+
+## Tufte
+
+Everything that doesn't represent data is removed. For bars, the grid is drawn over the bars.
+
+```{r tufte-lines}
+lines %>% v_theme_tufte()
+```
+
+```{r tufte-bars}
+bars %>% v_theme_tufte()
+```
+
+See [Themes and appearance](themes.html#tufte-theme) to go further with range frames and direct labels.
+
+
+## Du Bois
+
+Inspired by the hand-drawn charts presented by W.E.B. Du Bois at the 1900 Paris Exposition.
+
+```{r dubois-lines}
+lines %>% v_theme_dubois()
+```
+
+```{r dubois-bars}
+bars %>% v_theme_dubois()
+```
+
+
+## Okabe-Ito
+
+Neutral theme with a palette designed to be distinguished by color-blind people.
+
+```{r okabe-ito-lines}
+lines %>% v_theme_okabe_ito()
+```
+
+```{r okabe-ito-bars}
+bars %>% v_theme_okabe_ito()
+```
+
+
+## Modify a theme
+
+All arguments of `v_theme()` can be used to modify a theme, for example to use its style with your own colors:
+
+```{r modify}
+lines %>%
+  v_theme_ft(
+    .colorPalette = c("#112446", "#EF6C00", "#00897B"),
+    .backgroundColor = "#FFFFFF"
+  )
+```
+
+
+## Use a theme for all charts
+
+Use the option `vchartr.theme` to apply a theme to all charts of a document or a Shiny application:
+
+```{r global}
+options(vchartr.theme = v_theme_economist)
+
+bars
+```
+
+```{r global-reset}
+options(vchartr.theme = NULL)
+```
+
+To modify the theme, use a function:
+
+```{r global-function, eval = FALSE}
+options(vchartr.theme = function(vc) {
+  v_theme_economist(vc, y_right = FALSE)
+})
+```
+
+To create your own theme, see [Themes and appearance](themes.html).

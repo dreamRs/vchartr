@@ -1,5 +1,7 @@
 # vchartr 0.2.0.9000
 
+* New `v_theme_tufte()`, a minimal theme inspired by Edward Tufte, and `v_range_frame()` to limit axes to the range of data.
+* Option `vchartr.theme`: the function can use the type of the series of the chart.
 * New chart types: `v_funnel()` (funnel chart, with optional conversion rates), `v_rose()` (Nightingale rose chart) and `v_liquid()` (liquid gauge).
 * `v_bar()`: aesthetics `ymin`/`ymax` draw bars between two values (range bar chart); with dates and `direction = "horizontal"`, it creates a Gantt chart.
 * Date scales on a value axis (e.g. dates in `ymin`/`ymax`, or horizontal bars) use data of this axis and format values in tooltips.

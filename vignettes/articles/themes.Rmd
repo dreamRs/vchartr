@@ -210,6 +210,44 @@ subset(co2_emissions, country %in% c("China", "India", "United States")) %>%
 ```
 
 
+## Tufte theme
+
+`v_theme_tufte()` is a ready to use theme following principles of Edward Tufte: what doesn't represent data is removed.
+For bars, the grid is drawn over the bars with the color of the background:
+
+```{r tufte-bar}
+subset(electricity_mix, country == "France") %>%
+  vchart() %>%
+  v_bar(aes(source, generation)) %>%
+  v_labs(title = "Electricity generation", subtitle = "France, 2023, in TWh") %>%
+  v_theme_tufte()
+```
+
+With points and lines, `v_range_frame()` limits the axes to the range of data and displays minimum and maximum:
+
+```{r tufte-scatter}
+vchart(mtcars) %>%
+  v_scatter(aes(wt, mpg)) %>%
+  v_range_frame() %>%
+  v_theme_tufte()
+```
+
+Tufte also recommends to label data directly rather than using a legend:
+
+```{r tufte-line}
+subset(co2_emissions, country %in% c("China", "India", "United States")) %>%
+  vchart() %>%
+  v_line(aes(year, co2_per_capita, color = country), lineLabel = list(visible = TRUE)) %>%
+  v_range_frame(axes = "x") %>%
+  v_range_frame(axes = "y", labels = ".1f") %>%
+  v_specs_legend(visible = FALSE) %>%
+  v_specs(padding = list(top = 20, right = 100, bottom = 20, left = 20)) %>%
+  v_theme_tufte()
+```
+
+See also `v_facet_wrap()` for small multiples.
+
+
 ## Create a reusable theme
 
 To give the same look to all your charts, wrap `v_theme()` in a function. Here a minimal theme, with a light grid, no axis lines and a serif font for titles:

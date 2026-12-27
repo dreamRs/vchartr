@@ -65,7 +65,7 @@ library(vchartr)
 vchart() %>%
   v_progress(aes(0.85, "My progress"))
 
-{"x":{"specs":{"type":"linearProgress","data":[{"id":"data_559f478a","values":{"__vchartr_columns__":{"x":[0.85],"y":["My progress"]}}}],"id":"serie_d9080448","dataId":"data_559f478a","xField":"x","yField":"y","seriesField":"y","direction":"horizontal"},"lazy":false},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"linearProgress","data":[{"id":"data_20c114729def","values":{"__vchartr_columns__":{"x":[0.85],"y":["My progress"]}}}],"id":"serie_20c122e5131a","dataId":"data_20c114729def","xField":"x","yField":"y","seriesField":"y","direction":"horizontal"},"lazy":false},"evals":[],"jsHooks":[]}
 data.frame(
   x = c(0.4, 0.3, 0.8, 0.6),
   y = paste("Course", 1:4)
@@ -81,5 +81,5 @@ data.frame(
     domainLine = list(visible = FALSE)
   )
 
-{"x":{"specs":{"type":"linearProgress","data":[{"id":"data_f777b1e0","values":{"__vchartr_columns__":{"x":[0.4,0.3,0.8,0.6],"y":["Course 1","Course 2","Course 3","Course 4"]}}}],"id":"serie_0f97f580","dataId":"data_f777b1e0","xField":"x","yField":"y","seriesField":"y","direction":"horizontal","cornerRadius":20,"bandWidth":30,"axes":[{"orient":"left","type":"band","label":{"visible":true},"domainLine":{"visible":false}}]},"lazy":false},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"linearProgress","data":[{"id":"data_20c110c39f00","values":{"__vchartr_columns__":{"x":[0.4,0.3,0.8,0.6],"y":["Course 1","Course 2","Course 3","Course 4"]}}}],"id":"serie_20c17abee6a3","dataId":"data_20c110c39f00","xField":"x","yField":"y","seriesField":"y","direction":"horizontal","cornerRadius":20,"bandWidth":30,"axes":[{"orient":"left","type":"band","label":{"visible":true},"domainLine":{"visible":false}}]},"lazy":false},"evals":[],"jsHooks":[]}
 ```

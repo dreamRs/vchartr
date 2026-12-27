@@ -25,7 +25,7 @@ vmap(
 
 - mapping:
 
-  efault list of aesthetic mappings to use for map.
+  Default list of aesthetic mappings to use for map.
 
 - ...:
 

@@ -50,6 +50,7 @@
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/dreamRs/vchartr/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -59,7 +60,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Add indicator to chart</h1>
-
+      <small class="dont-index">Source: <a href="https://github.com/dreamRs/vchartr/blob/master/R/specs.R" class="external-link"><code>R/specs.R</code></a></small>
       <div class="d-none name"><code>v_specs_indicator.Rd</code></div>
     </div>
 
@@ -133,7 +134,7 @@
 <span class="r-in"><span>    <span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
 <div id="htmlwidget-2fc1ae8d0fde24a1f29d" style="width:700px;height:432.632880098888px;" class="vchart html-widget"></div>
-<script type="application/json" data-for="htmlwidget-2fc1ae8d0fde24a1f29d">{"x":{"specs":{"type":"common","data":[{"id":"data_4f60ef4e","values":{"__vchartr_columns__":{"x":["solar","wind","hydro","nuclear","oil","gas","coal"],"y":[23.26,48.61,53.19,335.65,9.710000000000001,31.43,2.16]}}}],"series":[{"type":"pie","id":"serie_1db7aa8f","dataId":"data_4f60ef4e","seriesField":"x","valueField":"y","label":{"visible":true},"outerRadius":0.8,"innerRadius":0.5,"padAngle":0.6}],"tooltip":{"visible":false},"indicator":[{"visible":true,"trigger":"hover","limitRatio":0.5,"title":{"visible":true,"autoFit":true,"fitStrategy":"inscribed","style":{"fontWeight":"bolder","fill":"#888","text":"datum => datum !== null ? datum.x : ''"}},"content":[{"visible":true,"autoFit":true,"fitStrategy":"inscribed","style":{"fontWeight":"bolder","fill":"#000","text":"datum => datum !== null ? Math.round(datum.y) + 'TWh' : ''"}}]}]},"lazy":false},"evals":["specs.indicator.0.title.style.text","specs.indicator.0.content.0.style.text"],"jsHooks":[]}</script></code></pre></div>
+<script type="application/json" data-for="htmlwidget-2fc1ae8d0fde24a1f29d">{"x":{"specs":{"type":"common","data":[{"id":"data_20c1160b264e","values":{"__vchartr_columns__":{"x":["solar","wind","hydro","nuclear","oil","gas","coal"],"y":[23.26,48.61,53.19,335.65,9.710000000000001,31.43,2.16]}}}],"series":[{"type":"pie","id":"serie_20c1647f2acf","dataId":"data_20c1160b264e","seriesField":"x","valueField":"y","label":{"visible":true},"outerRadius":0.8,"innerRadius":0.5,"padAngle":0.6}],"tooltip":{"visible":false},"indicator":[{"visible":true,"trigger":"hover","limitRatio":0.5,"title":{"visible":true,"autoFit":true,"fitStrategy":"inscribed","style":{"fontWeight":"bolder","fill":"#888","text":"datum => datum !== null ? datum.x : ''"}},"content":[{"visible":true,"autoFit":true,"fitStrategy":"inscribed","style":{"fontWeight":"bolder","fill":"#000","text":"datum => datum !== null ? Math.round(datum.y) + 'TWh' : ''"}}]}]},"lazy":false},"evals":["specs.indicator.0.title.style.text","specs.indicator.0.content.0.style.text"],"jsHooks":[]}</script></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

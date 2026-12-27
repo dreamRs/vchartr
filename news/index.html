@@ -50,6 +50,7 @@
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/dreamRs/vchartr/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul></div>
 
 
@@ -59,7 +60,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-
+      <small>Source: <a href="https://github.com/dreamRs/vchartr/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
@@ -100,6 +101,19 @@
 <code><a href="../reference/scale-continuous.html">v_scale_x_continuous()</a></code> and <code><a href="../reference/scale-continuous.html">v_scale_y_continuous()</a></code> work with horizontal bars (<code>breaks</code> failed and tooltip displayed <code>NaN</code>).</li>
 <li>
 <code><a href="../reference/v_hist.html">v_hist()</a></code>: number of decimals in tooltip depends on the width of the bins, instead of being rounded to integers.</li>
+<li>Aesthetics <code>player</code> and <code>select</code>:
+<ul><li>they can be used together, each choice of the menu has its own frames.</li>
+<li>frames and choices are sorted for numbers (1, 2, 10 instead of 1, 10, 2), use the levels for factors and the order of appearance for characters.</li>
+<li>
+<code>select</code> can be used with <code><a href="../reference/v_treemap.html">v_treemap()</a></code> and other hierarchical charts.</li>
+</ul></li>
+<li>Creating a chart doesn’t modify random numbers generated after <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> anymore.</li>
+<li>
+<code><a href="../reference/vmap.html">vmap()</a></code>: several maps can be used in the same page.</li>
+<li>
+<code><a href="../reference/v_bar.html">v_bar()</a></code>, <code><a href="../reference/v_scatter.html">v_scatter()</a></code>: tooltip displays name of the serie and value formatted, argument <code>name</code> of <code><a href="../reference/v_scatter.html">v_scatter()</a></code> is used.</li>
+<li>
+<code><a href="../reference/v_event.html">v_event()</a></code>: <code>params</code> is optional. Informative errors for <code><a href="../reference/v_event.html">v_event()</a></code> and <code><a href="../reference/v_bar.html">v_bar()</a></code> when an argument is missing.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0" id="vchartr-020">vchartr 0.2.0<a class="anchor" aria-label="anchor" href="#vchartr-020"></a></h2><p class="text-muted">CRAN release: 2026-12-16</p>
@@ -175,7 +189,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="other-0-2-0">Other<a class="anchor" aria-label="anchor" href="#other-0-2-0"></a></h3>
-<ul><li>Updated @visactor/vchart to 2.2.2 (<a href="https://github.com/VisActor/VChart/releases" class="external-link uri">https://github.com/VisActor/VChart/releases</a>).</li>
+<ul><li>Updated <a href="https://github.com/visactor" class="external-link">@visactor</a>/vchart to 2.2.2 (<a href="https://github.com/VisActor/VChart/releases" class="external-link uri">https://github.com/VisActor/VChart/releases</a>).</li>
 <li>New article “Themes and appearance” on how to modify the appearance of a chart and create reusable themes, and more examples in <code><a href="../reference/v_theme.html">v_theme()</a></code>.</li>
 <li>Documentation website: articles reorganized by categories (chart types, customization, features), new articles for distributions, hierarchical data, flows and sets, other charts, maps, axes and scales, colors and legends, labels and tooltips, annotations, VChart options, facets, animation and filters, interactions and Shiny, large datasets.</li>
 <li>Added unit tests with {testthat}.</li>
@@ -185,11 +199,11 @@
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.5" id="vchartr-015">vchartr 0.1.5<a class="anchor" aria-label="anchor" href="#vchartr-015"></a></h2><p class="text-muted">CRAN release: 2026-01-07</p>
-<ul><li>Updated @visactor/vchart to 2.0.12 (<a href="https://github.com/VisActor/VChart/releases" class="external-link uri">https://github.com/VisActor/VChart/releases</a>).</li>
+<ul><li>Updated <a href="https://github.com/visactor" class="external-link">@visactor</a>/vchart to 2.0.12 (<a href="https://github.com/VisActor/VChart/releases" class="external-link uri">https://github.com/VisActor/VChart/releases</a>).</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.4" id="vchartr-014">vchartr 0.1.4<a class="anchor" aria-label="anchor" href="#vchartr-014"></a></h2><p class="text-muted">CRAN release: 2025-01-15</p>
-<ul><li>Updated @visactor/vchart to 1.13.3 (<a href="https://github.com/VisActor/VChart/releases" class="external-link uri">https://github.com/VisActor/VChart/releases</a>).</li>
+<ul><li>Updated <a href="https://github.com/visactor" class="external-link">@visactor</a>/vchart to 1.13.3 (<a href="https://github.com/VisActor/VChart/releases" class="external-link uri">https://github.com/VisActor/VChart/releases</a>).</li>
 <li>
 <code>v_lien()</code> / <code><a href="../reference/v_area.html">v_area()</a></code> : use correct scale for y-axis dor POSIX vectors.</li>
 </ul></div>
@@ -203,7 +217,7 @@
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.1" id="vchartr-011">vchartr 0.1.1<a class="anchor" aria-label="anchor" href="#vchartr-011"></a></h2>
-<ul><li>Updated @visactor/vchart to 1.12.8 (<a href="https://github.com/VisActor/VChart/releases" class="external-link uri">https://github.com/VisActor/VChart/releases</a>).</li>
+<ul><li>Updated <a href="https://github.com/visactor" class="external-link">@visactor</a>/vchart to 1.12.8 (<a href="https://github.com/VisActor/VChart/releases" class="external-link uri">https://github.com/VisActor/VChart/releases</a>).</li>
 </ul></div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

@@ -9,6 +9,10 @@ Useful links:
 
 - <https://dreamrs.github.io/vchartr/>
 
+- <https://github.com/dreamRs/vchartr>
+
+- Report bugs at <https://github.com/dreamRs/vchartr/issues>
+
 ## Author
 
 Victor Perrier (@dreamRs_fr)

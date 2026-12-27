@@ -107,6 +107,30 @@
 - [`v_hist()`](https://dreamrs.github.io/vchartr/reference/v_hist.md):
   number of decimals in tooltip depends on the width of the bins,
   instead of being rounded to integers.
+- Aesthetics `player` and `select`:
+  - they can be used together, each choice of the menu has its own
+    frames.
+  - frames and choices are sorted for numbers (1, 2, 10 instead of 1,
+    10, 2), use the levels for factors and the order of appearance for
+    characters.
+  - `select` can be used with
+    [`v_treemap()`](https://dreamrs.github.io/vchartr/reference/v_treemap.md)
+    and other hierarchical charts.
+- Creating a chart doesn’t modify random numbers generated after
+  [`set.seed()`](https://rdrr.io/r/base/Random.html) anymore.
+- [`vmap()`](https://dreamrs.github.io/vchartr/reference/vmap.md):
+  several maps can be used in the same page.
+- [`v_bar()`](https://dreamrs.github.io/vchartr/reference/v_bar.md),
+  [`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md):
+  tooltip displays name of the serie and value formatted, argument
+  `name` of
+  [`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md)
+  is used.
+- [`v_event()`](https://dreamrs.github.io/vchartr/reference/v_event.md):
+  `params` is optional. Informative errors for
+  [`v_event()`](https://dreamrs.github.io/vchartr/reference/v_event.md)
+  and [`v_bar()`](https://dreamrs.github.io/vchartr/reference/v_bar.md)
+  when an argument is missing.
 
 ## vchartr 0.2.0
 
@@ -292,7 +316,7 @@ CRAN release: 2026-12-16
 
 ### Other
 
-- Updated @visactor/vchart to 2.2.2
+- Updated [@visactor](https://github.com/visactor)/vchart to 2.2.2
   (<https://github.com/VisActor/VChart/releases>).
 - New article “Themes and appearance” on how to modify the appearance of
   a chart and create reusable themes, and more examples in
@@ -311,14 +335,14 @@ CRAN release: 2026-12-16
 
 CRAN release: 2026-01-07
 
-- Updated @visactor/vchart to 2.0.12
+- Updated [@visactor](https://github.com/visactor)/vchart to 2.0.12
   (<https://github.com/VisActor/VChart/releases>).
 
 ## vchartr 0.1.4
 
 CRAN release: 2025-01-15
 
-- Updated @visactor/vchart to 1.13.3
+- Updated [@visactor](https://github.com/visactor)/vchart to 1.13.3
   (<https://github.com/VisActor/VChart/releases>).
 - `v_lien()` /
   [`v_area()`](https://dreamrs.github.io/vchartr/reference/v_area.md) :
@@ -338,5 +362,5 @@ CRAN release: 2024-10-31
 
 ## vchartr 0.1.1
 
-- Updated @visactor/vchart to 1.12.8
+- Updated [@visactor](https://github.com/visactor)/vchart to 1.12.8
   (<https://github.com/VisActor/VChart/releases>).

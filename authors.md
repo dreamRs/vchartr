@@ -32,6 +32,9 @@
 
 ## Citation
 
+Source:
+[`DESCRIPTION`](https://github.com/dreamRs/vchartr/blob/master/DESCRIPTION)
+
 Perrier V, Meyer F (2026). *vchartr: Interactive Charts with the
 'JavaScript' 'VChart' Library*. R package version 0.2.0.9000,
 <https://dreamrs.github.io/vchartr/>.

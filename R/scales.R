@@ -379,7 +379,7 @@ v_scale_datetime <- function(vc,
 #' @param name Title for the axis.
 #' @param breaks One of:
 #'   * A single `numeric` value giving the number of breaks.
-#'   * A numeric vector of positions.
+#'   * A numeric vector of positions, those outside the axis are not displayed (use `min` / `max` to extend the axis).
 #' @param pretty Use [pretty()] to identify breaks if `breaks` is a single numeric value.
 #' @param labels,labels_tooltip The format to be applied on numeric in the labels/tooltip. Either:
 #'   * A single character indicating the D3 format.
@@ -522,41 +522,26 @@ v_scale_continuous <- function(vc,
     breaks_ticks <- as.numeric(breaks)
   }
 
+  breaks_ticks <- breaks_ticks[is.finite(breaks_ticks)]
+
   tick <- args$tick %||% list()
   if (length(breaks_ticks) > 0) {
     tick <- modifyList(
       x = tick,
       val = list(
         visible = TRUE,
-        tickStep = 1,
-        dataFilter = JS(sprintf(
-          "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
-          paste(breaks_ticks, collapse = ", ")
+        tickMode = JS(sprintf(
+          "vchartr_breaks([%s])",
+          paste(vapply(breaks_ticks, format, character(1), digits = 15), collapse = ", ")
         ))
       )
     )
   }
 
   label <- args$label %||% list()
-  if (length(breaks_ticks) > 0) {
-    label$dataFilter <- JS(sprintf(
-      "(function() {var values = new Set([%s]); return axisData => axisData.filter(x => values.has(x.rawValue));})()",
-      paste(breaks_ticks, collapse = ", ")
-    ))
-  }
   label$formatMethod <- label_format_num(labels, aesthetic)
   if (length(label) < 1)
     label <- NULL
-
-  grid <- if (length(breaks_ticks) > 0) {
-    list(
-      style = JS(sprintf(
-        "(function() {var values = new Set([%s]); return (value, index, datum) => ({visible: values.has(value)});})()",
-        paste(breaks_ticks, collapse = ", ")
-      ))
-    )
-  }
-  grid <- merge_args(args$grid, grid)
 
   title <- if (is.character(name) & length(name) == 1) {
     list(
@@ -577,10 +562,9 @@ v_scale_continuous <- function(vc,
     softMax = if (!is.null(max)) as.numeric(max),
     tick = tick,
     label = label,
-    grid = grid,
     title = title
   ))
-  axis_args <- modifyList(axis_args, drop_args(args, c("tick", "label", "grid", "nice")))
+  axis_args <- modifyList(axis_args, drop_args(args, c("tick", "label", "nice")))
   vc <- exec(v_specs_axes, vc = vc, position = position, !!!axis_args)
   v_specs_tooltip(
     vc = vc,

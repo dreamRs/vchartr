@@ -118,7 +118,7 @@ test_that("v_scale_x_continuous() breaks, labels and bounds", {
     v_scatter(aes(displ, hwy)) %>%
     v_scale_x_continuous(name = "Displ", breaks = c(2, 4, 6), labels = ".1f", min = 1, max = 7)
   axis <- get_axis(vc, "bottom")
-  expect_match(axis$tick$dataFilter, "2, 4, 6")
+  expect_match(axis$tick$tickMode, "vchartr_breaks([2, 4, 6])", fixed = TRUE)
   expect_match(axis$label$formatMethod, "\\.1f")
   expect_identical(axis$softMin, 1)
   expect_identical(axis$softMax, 7)
@@ -131,7 +131,18 @@ test_that("v_scale_x_continuous() breaks as number of breaks", {
     v_scatter(aes(displ, hwy)) %>%
     v_scale_x_continuous(breaks = 3, pretty = FALSE)
   axis <- get_axis(vc, "bottom")
-  expect_match(axis$tick$dataFilter, paste(range(mpg$displ), collapse = "|"))
+  expect_match(axis$tick$tickMode, "vchartr_breaks([1.6, 4.3, 7])", fixed = TRUE)
+})
+
+test_that("breaks can be decimal, small or large numbers", {
+  # regression: only values at integer distance from the minimum were displayed
+  vc <- vchart(mpg) %>% v_scatter(aes(displ, hwy))
+  tick <- get_axis(v_scale_x_continuous(vc, breaks = c(2.25, 1/3, 2.5e6, NA)), "bottom")$tick
+  expect_match(tick$tickMode, "[2.25, 0.333333333333333, 2500000]", fixed = TRUE)
+  # one tick by unit was computed: browser freezes with large values
+  expect_null(tick$tickStep)
+  tick <- get_axis(v_scale_y_log(vc, breaks = c(0.1, 1, 100)), "left")$tick
+  expect_match(tick$tickMode, "[0.1, 1, 100]", fixed = TRUE)
 })
 
 test_that("v_scale_x_continuous() labels must be character or JS", {
@@ -149,9 +160,8 @@ test_that("scales options passed through ... are merged, not duplicated", {
   axis <- get_axis(vc, "bottom")
   expect_false(has_duplicated_names(vc$x$specs))
   expect_identical(axis$tick$tickSize, 8)
-  expect_s3_class(axis$tick$dataFilter, "JS_EVAL")
+  expect_s3_class(axis$tick$tickMode, "JS_EVAL")
   expect_false(axis$grid$visible)
-  expect_s3_class(axis$grid$style, "JS_EVAL")
   expect_false(axis$nice)
 
   vc <- vchart(dates_df()) %>%

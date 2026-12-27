@@ -44,6 +44,8 @@ navbar:
         href: articles/colors-legends.html
       - text: Themes and appearance
         href: articles/themes.html
+      - text: Dataviz themes
+        href: articles/dataviz-themes.html
       - text: Titles, labels and tooltips
         href: articles/labels-tooltips.html
       - text: Annotations
@@ -80,6 +82,7 @@ articles:
   - articles/axes
   - articles/colors-legends
   - articles/themes
+  - articles/dataviz-themes
   - articles/labels-tooltips
   - articles/annotations
   - articles/specs
@@ -147,6 +150,7 @@ reference:
   - v_specs_player
   - v_specs_custom_mark
   - v_theme
+  - themes-dataviz
   - v_theme_tufte
   - v_range_frame
 - title: Annotations

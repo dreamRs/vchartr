@@ -1,5 +1,6 @@
 # vchartr 0.2.0.9000
 
+* New themes inspired by well-known publications, authors and tools: `v_theme_economist()`, `v_theme_ft()`, `v_theme_538()`, `v_theme_wsj()`, `v_theme_ggplot2()`, `v_theme_few()`, `v_theme_dubois()` and `v_theme_okabe_ito()`, see online article "Dataviz themes".
 * `v_scale_*_continuous()` and `v_scale_*_log()`: all `breaks` are displayed, previously most decimal values and most breaks on log scales were ignored. Large values no longer freeze the browser.
 * New `v_theme_tufte()`, a minimal theme inspired by Edward Tufte, and `v_range_frame()` to limit axes to the range of data.
 * Option `vchartr.theme`: the function can use the type of the series of the chart.

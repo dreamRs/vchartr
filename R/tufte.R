@@ -54,8 +54,7 @@ v_theme_tufte <- function(vc, background = "#FFFFF8", ...) {
   series <- vc$x$specs$series
   types <- vapply(series, function(x) x$type %||% "", character(1))
   if (length(types) > 0 && all(types %in% c("bar", "waterfall"))) {
-    horizontal <- any(vapply(series, function(x) identical(x$direction, "horizontal"), logical(1)))
-    axis <- if (horizontal) "axisX" else "axisY"
+    axis <- if (is_horizontal(vc)) "axisX" else "axisY"
     component[[axis]]$grid <- list(
       visible = TRUE,
       zIndex = 500,
@@ -79,9 +78,7 @@ v_theme_tufte <- function(vc, background = "#FFFFF8", ...) {
       boxPlot = list(style = list(fill = background))
     )
   )
-  args <- list(...)
-  theme <- modifyList(theme, args)
-  exec(v_theme, vc, !!!theme)
+  complete_theme(vc, theme, list(...))
 }
 
 

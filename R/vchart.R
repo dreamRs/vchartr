@@ -89,6 +89,7 @@ vchart_prerender <- function(widget) {
   widget <- format_crosshair(widget)
   widget$x$time_scales <- NULL
   widget <- apply_global_theme(widget)
+  widget <- apply_theme_options(widget)
   widget <- place_facet_legends(widget)
   # a palette defined in theme replaces the default palette set by layers
   theme_palette <- widget$x$specs$theme$colorScheme$default$dataScheme
@@ -164,13 +165,21 @@ get_global_theme <- function(series = NULL) {
     return(NULL)
   }
   # only theme is used, other options set by the function are ignored
-  vc$x$specs$theme
+  theme <- vc$x$specs$theme
+  if (!is.null(theme))
+    attr(theme, "theme_options") <- vc$x$theme_options
+  theme
 }
 
 apply_global_theme <- function(widget) {
+  # chart already has a ready to use theme, e.g. v_theme_tufte()
+  if (!is.null(widget$x$theme_options))
+    return(widget)
   theme <- get_global_theme(widget$x$specs$series)
   if (is.null(theme))
     return(widget)
+  widget$x$theme_options <- attr(theme, "theme_options")
+  attr(theme, "theme_options") <- NULL
   widget$x$specs$theme <- merge_theme(theme, widget$x$specs$theme)
   return(widget)
 }

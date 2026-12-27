@@ -147,6 +147,8 @@ reference:
   - v_specs_player
   - v_specs_custom_mark
   - v_theme
+  - v_theme_tufte
+  - v_range_frame
 - title: Annotations
   contents:
   - mark-line

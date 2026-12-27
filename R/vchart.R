@@ -138,12 +138,15 @@ encode_data_frames <- function(x) {
 
 # Theme defined with options(vchartr.theme = ...), either a function
 # applied to a chart (like a function calling v_theme()) or a list of arguments for v_theme()
-get_global_theme <- function() {
+get_global_theme <- function(series = NULL) {
   opt <- getOption("vchartr.theme")
   if (is.null(opt))
     return(NULL)
   if (is.function(opt)) {
-    vc <- opt(vchart())
+    # the theme can depend on the type of chart
+    vc <- vchart()
+    vc$x$specs$series <- series
+    vc <- opt(vc)
     if (!inherits(vc, "vchart")) {
       warning(
         "Option 'vchartr.theme': the function must return a chart created with vchart(), theme is ignored.",
@@ -165,7 +168,7 @@ get_global_theme <- function() {
 }
 
 apply_global_theme <- function(widget) {
-  theme <- get_global_theme()
+  theme <- get_global_theme(widget$x$specs$series)
   if (is.null(theme))
     return(widget)
   widget$x$specs$theme <- merge_theme(theme, widget$x$specs$theme)

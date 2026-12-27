@@ -412,6 +412,9 @@ HTMLWidgets.widget({
     let proxyThemeCount = 0;
     // description of the panels, for charts with facets
     let facets = null;
+    // map registered for this chart
+    let mapName = null;
+    let mapCount = 0;
     // true once the element is removed from the page
     let released = false;
 
@@ -506,6 +509,10 @@ HTMLWidgets.widget({
         removeEvents();
         vchart.release();
         vchart = undefined;
+      }
+      if (mapName !== null) {
+        VChart.unregisterMap(mapName);
+        mapName = null;
       }
       if (proxyTheme !== null) {
         VChart.ThemeManager.removeTheme(proxyTheme);
@@ -677,7 +684,14 @@ HTMLWidgets.widget({
         x = decodeDataFrames(x);
 
         if (x.hasOwnProperty("map")) {
-          VChart.registerMap(x.map.name, x.map.topojson, {
+          // maps are shared between all charts of the page: use a unique name
+          if (mapName !== null) {
+            VChart.unregisterMap(mapName);
+          }
+          mapCount++;
+          mapName = x.map.name + "_" + el.id + "_" + mapCount;
+          x.specs.map = mapName;
+          VChart.registerMap(mapName, x.map.topojson, {
             type: "topojson",
             object: "map"
           });
@@ -780,7 +794,13 @@ HTMLWidgets.widget({
               if (newVal.length > 0) {
                 const values = x.select.data[newVal[0].value];
                 setSpecData(x.select.dataId, values);
-                vchart.updateData(x.select.dataId, cloneSpec(values));
+                if (x.select.player) {
+                  // each choice has its own frames
+                  userSpec.player.specs = x.select.player[newVal[0].value];
+                  vchart.updateSpec(cloneSpec(userSpec), false, undefined, { reMake: true });
+                } else {
+                  vchart.updateData(x.select.dataId, cloneSpec(values));
+                }
               }
             }
           };

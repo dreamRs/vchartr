@@ -1154,3 +1154,15 @@ time_x_format <- function(time_x) {
     return(label_format_date("YYYY-MM-DD"))
   label_format_datetime("YYYY-MM-DD HH:mm", tz = attr(time_x, "tz_x"))
 }
+
+
+# Name of the serie and formatted value, if nothing is already defined
+default_tooltip <- function(vc) {
+  if (!is.null(vc$x$specs$tooltip))
+    return(vc)
+  content <- list(content = list(
+    key = tooltip_key_default(),
+    value = label_format_num(NULL, "y", round = TRUE)
+  ))
+  v_specs_tooltip(vc, mark = content, dimension = content)
+}

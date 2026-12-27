@@ -362,7 +362,6 @@ v_default_player <- function(vc,
                              data_id,
                              fun_values = identity,
                              ...) {
-  mapdata <- split(mapdata, as.character(mapdata$player))
   v_specs_player(
     vc,
     auto = FALSE,
@@ -372,17 +371,21 @@ v_default_player <- function(vc,
     width = 500,
     position = "middle",
     type = "discrete",
-    specs = lapply(
-      X = unname(mapdata),
-      FUN = function(dat) {
-        list(
-          data = list(
-            id = data_id,
-            values = fun_values(dat, ...)
-          )
+    specs = player_frames(mapdata, data_id, fun_values, ...)
+  )
+}
+
+player_frames <- function(mapdata, data_id, fun_values = identity, ...) {
+  lapply(
+    X = unname(split_values(mapdata, "player")),
+    FUN = function(dat) {
+      list(
+        data = list(
+          id = data_id,
+          values = fun_values(dat, ...)
         )
-      }
-    )
+      )
+    }
   )
 }
 

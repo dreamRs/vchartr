@@ -2,7 +2,7 @@
 #' Create a Map
 #'
 #' @param data An `sf` object.
-#' @param mapping efault list of aesthetic mappings to use for map.
+#' @param mapping Default list of aesthetic mappings to use for map.
 #' @param ... Configuration options for the map.
 #' @param projection Geographical mapping type. See
 #'  [online documentation](https://www.visactor.io/vchart/option/mapChart#region.projection.type) 

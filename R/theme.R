@@ -145,22 +145,3 @@ v_theme <- function(vc,
   return(vc)
 }
 
-
-
-#' Builtin themes for Charts
-#'
-#' @param vc An htmlwidget created with [vchart()].
-#' @param name Name of the theme to use, see [available themes online](https://www.visactor.io/vchart/guide/tutorial_docs/Theme/Theme_Extension).
-#'
-#' @return A [vchart()] `htmlwidget` object.
-#' @noRd
-#'
-#' @example examples/theme_builtin.R
-v_theme_builtin <- function(vc, name) {
-  stopifnot(
-    "'vc' must be a 'vchart' htmlwidget object" = inherits(vc, "vchart")
-  )
-  vc$x$theme <- name
-  return(vc)
-}
-

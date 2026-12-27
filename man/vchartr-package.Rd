@@ -14,6 +14,8 @@ to create interactive charts.
 Useful links:
 \itemize{
   \item \url{https://dreamrs.github.io/vchartr/}
+  \item \url{https://github.com/dreamRs/vchartr}
+  \item Report bugs at \url{https://github.com/dreamRs/vchartr/issues}
 }
 
 }

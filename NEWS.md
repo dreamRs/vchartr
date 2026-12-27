@@ -31,6 +31,7 @@
   + `select` can be used with `v_treemap()` and other hierarchical charts.
 * Creating a chart doesn't modify random numbers generated after `set.seed()` anymore.
 * `vmap()`: several maps can be used in the same page.
+* Update Slim Select (menu for aesthetic `select`) to 2.9.2, which fixes a potential cross-site scripting issue.
 * `v_bar()`, `v_scatter()`: tooltip displays name of the serie and value formatted, argument `name` of `v_scatter()` is used.
 * `v_event()`: `params` is optional. Informative errors for `v_event()` and `v_bar()` when an argument is missing.
 

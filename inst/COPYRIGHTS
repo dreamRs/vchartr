@@ -84,7 +84,7 @@ simplify-geojson 1.0.5 (BSD-2-Clause), max ogden
   https://github.com/maxogden/simplify-geojson
 simplify-geometry 0.0.2 (MIT), Sean Brewer
   git://github.com/seabre/simplify-geometry
-slim-select 2.9.0 (MIT), Brian Voelker <brian@webiswhatido.com> (http://webiswhatido.com)
+slim-select 2.9.2 (MIT), Brian Voelker <brian@webiswhatido.com> (http://webiswhatido.com)
   https://slimselectjs.com
 topojson-client 3.1.0 (ISC), Mike Bostock
   https://github.com/topojson/topojson-client
@@ -1030,7 +1030,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ------------------------------------------------------------------------------
-slim-select 2.9.0
+slim-select 2.9.2
 ------------------------------------------------------------------------------
 
 MIT License

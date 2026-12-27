@@ -2,6 +2,27 @@
 
 ## vchartr 0.2.0.9000
 
+- New themes inspired by well-known publications, authors and tools:
+  [`v_theme_economist()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+  [`v_theme_ft()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+  [`v_theme_538()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+  [`v_theme_wsj()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+  [`v_theme_ggplot2()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+  [`v_theme_few()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+  [`v_theme_dubois()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md)
+  and
+  [`v_theme_okabe_ito()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+  see online article “Dataviz themes”.
+- `v_scale_*_continuous()` and `v_scale_*_log()`: all `breaks` are
+  displayed, previously most decimal values and most breaks on log
+  scales were ignored. Large values no longer freeze the browser.
+- New
+  [`v_theme_tufte()`](https://dreamrs.github.io/vchartr/reference/v_theme_tufte.md),
+  a minimal theme inspired by Edward Tufte, and
+  [`v_range_frame()`](https://dreamrs.github.io/vchartr/reference/v_range_frame.md)
+  to limit axes to the range of data.
+- Option `vchartr.theme`: the function can use the type of the series of
+  the chart.
 - New chart types:
   [`v_funnel()`](https://dreamrs.github.io/vchartr/reference/v_funnel.md)
   (funnel chart, with optional conversion rates),
@@ -120,6 +141,8 @@
   [`set.seed()`](https://rdrr.io/r/base/Random.html) anymore.
 - [`vmap()`](https://dreamrs.github.io/vchartr/reference/vmap.md):
   several maps can be used in the same page.
+- Update Slim Select (menu for aesthetic `select`) to 2.9.2, which fixes
+  a potential cross-site scripting issue.
 - [`v_bar()`](https://dreamrs.github.io/vchartr/reference/v_bar.md),
   [`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md):
   tooltip displays name of the serie and value formatted, argument

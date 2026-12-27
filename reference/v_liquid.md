@@ -72,16 +72,16 @@ library(vchartr)
 vchart() %>%
   v_liquid(aes(y = 0.65))
 
-{"x":{"specs":{"type":"liquid","data":[{"id":"data_20c13650bfab","values":{"__vchartr_columns__":{"y":[0.65]}}}],"id":"serie_20c147adea59","dataId":"data_20c13650bfab","valueField":"y","maskShape":"circle","indicatorSmartInvert":true,"indicator":{"visible":true,"trigger":"none","title":{"visible":true,"style":{"text":"65%","fontSize":32,"fontWeight":"bold"}}}},"lazy":false},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"liquid","data":[{"id":"data_1ed72a41a37c","values":{"__vchartr_columns__":{"y":[0.65]}}}],"id":"serie_1ed737b670c2","dataId":"data_1ed72a41a37c","valueField":"y","maskShape":"circle","indicatorSmartInvert":true,"indicator":{"visible":true,"trigger":"none","title":{"visible":true,"style":{"text":"65%","fontSize":32,"fontWeight":"bold"}}}},"lazy":false},"evals":[],"jsHooks":[]}
 # Other shapes
 vchart() %>%
   v_liquid(aes(y = 0.42), shape = "drop")
 
-{"x":{"specs":{"type":"liquid","data":[{"id":"data_20c1ce6fbe5","values":{"__vchartr_columns__":{"y":[0.42]}}}],"id":"serie_20c16dde8be5","dataId":"data_20c1ce6fbe5","valueField":"y","maskShape":"drop","indicatorSmartInvert":true,"indicator":{"visible":true,"trigger":"none","title":{"visible":true,"style":{"text":"42%","fontSize":32,"fontWeight":"bold"}}}},"lazy":false},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"liquid","data":[{"id":"data_1ed729b72a8d","values":{"__vchartr_columns__":{"y":[0.42]}}}],"id":"serie_1ed758ba9354","dataId":"data_1ed729b72a8d","valueField":"y","maskShape":"drop","indicatorSmartInvert":true,"indicator":{"visible":true,"trigger":"none","title":{"visible":true,"style":{"text":"42%","fontSize":32,"fontWeight":"bold"}}}},"lazy":false},"evals":[],"jsHooks":[]}
 vchart() %>%
   v_liquid(aes(y = 0.8), shape = "rect", label = "80% of target")
 
-{"x":{"specs":{"type":"liquid","data":[{"id":"data_20c13693dd71","values":{"__vchartr_columns__":{"y":[0.8]}}}],"id":"serie_20c129719111","dataId":"data_20c13693dd71","valueField":"y","maskShape":"rect","indicatorSmartInvert":true,"indicator":{"visible":true,"trigger":"none","title":{"visible":true,"style":{"text":"80% of target","fontSize":32,"fontWeight":"bold"}}}},"lazy":false},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"liquid","data":[{"id":"data_1ed778b7bf5d","values":{"__vchartr_columns__":{"y":[0.8]}}}],"id":"serie_1ed7600d70b6","dataId":"data_1ed778b7bf5d","valueField":"y","maskShape":"rect","indicatorSmartInvert":true,"indicator":{"visible":true,"trigger":"none","title":{"visible":true,"style":{"text":"80% of target","fontSize":32,"fontWeight":"bold"}}}},"lazy":false},"evals":[],"jsHooks":[]}
 # Custom colors
 vchart() %>%
   v_liquid(
@@ -90,5 +90,5 @@ vchart() %>%
     liquidOutline = list(style = list(stroke = "#27AE60"))
   )
 
-{"x":{"specs":{"type":"liquid","data":[{"id":"data_20c17b7ab680","values":{"__vchartr_columns__":{"y":[0.3]}}}],"id":"serie_20c16d611440","dataId":"data_20c17b7ab680","valueField":"y","maskShape":"circle","indicatorSmartInvert":true,"indicator":{"visible":true,"trigger":"none","title":{"visible":true,"style":{"text":"30%","fontSize":32,"fontWeight":"bold"}}},"liquid":{"style":{"fill":"#27AE60"}},"liquidOutline":{"style":{"stroke":"#27AE60"}}},"lazy":false},"evals":[],"jsHooks":[]}
+{"x":{"specs":{"type":"liquid","data":[{"id":"data_1ed75385a0b","values":{"__vchartr_columns__":{"y":[0.3]}}}],"id":"serie_1ed774bbd267","dataId":"data_1ed75385a0b","valueField":"y","maskShape":"circle","indicatorSmartInvert":true,"indicator":{"visible":true,"trigger":"none","title":{"visible":true,"style":{"text":"30%","fontSize":32,"fontWeight":"bold"}}},"liquid":{"style":{"fill":"#27AE60"}},"liquidOutline":{"style":{"stroke":"#27AE60"}}},"lazy":false},"evals":[],"jsHooks":[]}
 ```

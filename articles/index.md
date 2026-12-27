@@ -25,6 +25,8 @@
   legends](https://dreamrs.github.io/vchartr/articles/colors-legends.md):
 - [Themes and
   appearance](https://dreamrs.github.io/vchartr/articles/themes.md):
+- [Dataviz
+  themes](https://dreamrs.github.io/vchartr/articles/dataviz-themes.md):
 - [Titles, labels and
   tooltips](https://dreamrs.github.io/vchartr/articles/labels-tooltips.md):
 - [Annotations](https://dreamrs.github.io/vchartr/articles/annotations.md):

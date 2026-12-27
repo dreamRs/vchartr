@@ -11,7 +11,9 @@ controlled by a **theme**. With
 you can modify any part of the theme of a chart: the defaults used by
 all elements. This article shows how to modify the appearance of a chart
 step by step, then how to create a reusable theme to apply the same look
-to all your charts.
+to all your charts. For ready to use themes (*The Economist*, *Financial
+Times*, ggplot2, …), see [Dataviz
+themes](https://dreamrs.github.io/vchartr/articles/dataviz-themes.md).
 
 We use this chart in examples:
 
@@ -223,6 +225,52 @@ subset(co2_emissions, country %in% c("China", "India", "United States")) %>%
     )
   )
 ```
+
+## Tufte theme
+
+[`v_theme_tufte()`](https://dreamrs.github.io/vchartr/reference/v_theme_tufte.md)
+is a ready to use theme following principles of Edward Tufte: what
+doesn’t represent data is removed. For bars, the grid is drawn over the
+bars with the color of the background:
+
+``` r
+
+subset(electricity_mix, country == "France") %>%
+  vchart() %>%
+  v_bar(aes(source, generation)) %>%
+  v_labs(title = "Electricity generation", subtitle = "France, 2023, in TWh") %>%
+  v_theme_tufte()
+```
+
+With points and lines,
+[`v_range_frame()`](https://dreamrs.github.io/vchartr/reference/v_range_frame.md)
+limits the axes to the range of data and displays minimum and maximum:
+
+``` r
+
+vchart(mtcars) %>%
+  v_scatter(aes(wt, mpg)) %>%
+  v_range_frame() %>%
+  v_theme_tufte()
+```
+
+Tufte also recommends to label data directly rather than using a legend:
+
+``` r
+
+subset(co2_emissions, country %in% c("China", "India", "United States")) %>%
+  vchart() %>%
+  v_line(aes(year, co2_per_capita, color = country), lineLabel = list(visible = TRUE)) %>%
+  v_range_frame(axes = "x") %>%
+  v_range_frame(axes = "y", labels = ".1f") %>%
+  v_specs_legend(visible = FALSE) %>%
+  v_specs(padding = list(top = 20, right = 100, bottom = 20, left = 20)) %>%
+  v_theme_tufte()
+```
+
+See also
+[`v_facet_wrap()`](https://dreamrs.github.io/vchartr/reference/v_facet_wrap.md)
+for small multiples.
 
 ## Create a reusable theme
 

@@ -7,6 +7,7 @@ articles:
   articles/bar: bar.html
   articles/charts: charts.html
   articles/colors-legends: colors-legends.html
+  articles/dataviz-themes: dataviz-themes.html
   articles/distribution: distribution.html
   articles/facets: facets.html
   articles/flows: flows.html
@@ -23,7 +24,7 @@ articles:
   articles/specs: specs.html
   articles/themes: themes.html
   vchartr: vchartr.html
-last_built: 2026-12-27T15:42Z
+last_built: 2026-12-27T15:46Z
 urls:
   reference: https://dreamrs.github.io/vchartr/reference
   article: https://dreamrs.github.io/vchartr/articles

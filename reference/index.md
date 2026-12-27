@@ -142,6 +142,22 @@ Configure axes, colors and sizes according to data.
 - [`v_theme()`](https://dreamrs.github.io/vchartr/reference/v_theme.md)
   : Theme for Charts
 
+- [`v_theme_economist()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md)
+  [`v_theme_ft()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md)
+  [`v_theme_538()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md)
+  [`v_theme_wsj()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md)
+  [`v_theme_ggplot2()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md)
+  [`v_theme_few()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md)
+  [`v_theme_dubois()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md)
+  [`v_theme_okabe_ito()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md)
+  : Dataviz themes
+
+- [`v_theme_tufte()`](https://dreamrs.github.io/vchartr/reference/v_theme_tufte.md)
+  : Theme inspired by Edward Tufte
+
+- [`v_range_frame()`](https://dreamrs.github.io/vchartr/reference/v_range_frame.md)
+  : Range frame
+
 ## Annotations
 
 - [`v_mark_vline()`](https://dreamrs.github.io/vchartr/reference/mark-line.md)

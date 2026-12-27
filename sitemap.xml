@@ -7,6 +7,7 @@
 <url><loc>https://dreamrs.github.io/vchartr/articles/bar.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/articles/charts.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/articles/colors-legends.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/articles/dataviz-themes.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/articles/distribution.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/articles/facets.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/articles/flows.html</loc></url>
@@ -50,6 +51,7 @@
 <url><loc>https://dreamrs.github.io/vchartr/reference/scale-discrete.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/scale-gradient.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/temperatures.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/themes-dataviz.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/top_cran_downloads.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/top_generation.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_area.html</loc></url>
@@ -74,6 +76,7 @@
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_proxy_specs.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_proxy_theme.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_radar.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/v_range_frame.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_rose.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_sankey.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_scale_size.html</loc></url>
@@ -92,6 +95,7 @@
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_specs_tooltip.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_sunburst.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_theme.html</loc></url>
+<url><loc>https://dreamrs.github.io/vchartr/reference/v_theme_tufte.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_treemap.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_venn.html</loc></url>
 <url><loc>https://dreamrs.github.io/vchartr/reference/v_waterfall.html</loc></url>

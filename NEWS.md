@@ -1,43 +1,46 @@
-# vchartr 0.2.0.9000
+# vchartr 0.3.0
 
-* New themes inspired by well-known publications, authors and tools: `v_theme_economist()`, `v_theme_ft()`, `v_theme_538()`, `v_theme_wsj()`, `v_theme_ggplot2()`, `v_theme_few()`, `v_theme_dubois()` and `v_theme_okabe_ito()`, see online article "Dataviz themes".
-* `v_scale_*_continuous()` and `v_scale_*_log()`: all `breaks` are displayed, previously most decimal values and most breaks on log scales were ignored. Large values no longer freeze the browser.
-* New `v_theme_tufte()`, a minimal theme inspired by Edward Tufte, and `v_range_frame()` to limit axes to the range of data.
-* Option `vchartr.theme`: the function can use the type of the series of the chart.
+## New features
+
 * New chart types: `v_funnel()` (funnel chart, with optional conversion rates), `v_rose()` (Nightingale rose chart) and `v_liquid()` (liquid gauge).
 * `v_bar()`: aesthetics `ymin`/`ymax` draw bars between two values (range bar chart); with dates and `direction = "horizontal"`, it creates a Gantt chart.
-* Date scales on a value axis (e.g. dates in `ymin`/`ymax`, or horizontal bars) use data of this axis and format values in tooltips.
-* New `vchartProxy()` to update a chart in Shiny without re-rendering it, with `v_proxy_data()` (replace data), `v_proxy_specs()` (update options), `v_proxy_theme()` (change theme), `v_proxy_select()` (select elements) and `v_proxy_legend()` (select items in legend). Updates sent before a chart is drawn (e.g. with `lazy = TRUE`) are applied once the chart is drawn.
-* New Shiny inputs: `input$<outputId>_brush` (data selected with a brush), `input$<outputId>_datazoom` (range of a data zoom) and `input$<outputId>_legend` (items selected in legend).
+* Themes:
+  + themes inspired by well-known publications, authors and tools: `v_theme_economist()`, `v_theme_ft()`, `v_theme_538()`, `v_theme_wsj()`, `v_theme_ggplot2()`, `v_theme_few()`, `v_theme_tufte()`, `v_theme_dubois()` and `v_theme_okabe_ito()`, see online article "Dataviz themes".
+  + `v_range_frame()` limits axes to the range of data.
+  + option `vchartr.theme`: the function can use the type of the series of the chart.
+* Shiny:
+  + `vchartProxy()` to update a chart without re-rendering it, with `v_proxy_data()` (replace data), `v_proxy_specs()` (update options), `v_proxy_theme()` (change theme), `v_proxy_select()` (select elements) and `v_proxy_legend()` (select items in legend).
+  + new inputs: `input$<outputId>_brush` (data selected with a brush), `input$<outputId>_datazoom` (range of a data zoom) and `input$<outputId>_legend` (items selected in legend).
+* `vchart()` and `vmap()`: new argument `lazy` to draw the chart only when it gets close to the visible part of the page, useful when a page contains many charts. Default value can be set for all charts with `options(vchartr.lazy = TRUE)`.
 * New `v_specs_brush()` to select elements of a chart with the mouse.
-* `vchart()` and `vmap()`: new argument `lazy` to draw the chart only when it gets close to the visible part of the page, useful when a page contains many charts (the page is displayed faster, charts are drawn while scrolling, and charts in hidden tabs are drawn when the tab is shown). Default value can be set for all charts with `options(vchartr.lazy = TRUE)`.
-* Shiny: charts removed from the page (e.g. with `renderUI()` or `removeUI()`) are now released, instead of staying in memory.
-* `v_facet_wrap()`:
-  + fixed scales (the default) are now the same in all panels for horizontal and stacked bars, stacked areas and waterfall charts, and all categories are displayed in all panels.
-  + `v_radar()`, `v_rose()` and `v_funnel()` can be used with facets.
-  + legends are placed below the panels instead of overlapping them.
-  + missing values are supported, in the data (`v_scatter()`) and in the faceting variable (displayed in a `NA` panel).
-  + fixed labels when faceting by a factor and a character.
-  + informative errors when `nrow` and `ncol` are too small or when the chart is not supported.
-  + `v_proxy_data()` has a `facets` argument to update data of all panels in Shiny.
-* Dates:
-  + dates used as categories are formatted instead of being displayed as numbers, in axes, labels and tooltips: `v_bar()`, `v_heatmap()`, `v_waterfall()`, `v_boxplot()`, `v_pie()`, `v_radar()`, `v_rose()` and `v_funnel()`. Dates are also formatted in `v_hist()`, `v_scatter()`, `v_jitter()` and `v_smooth()`.
-  + dates are sorted in chronological order.
-  + `v_scale_x_date()` and `v_scale_x_datetime()` keep one category by date for bar charts, it works now with grouped bars. Use `type = "linear"` to have a time axis as before.
-  + labels of `v_specs_datazoom()` are correct for dates (it was always 1970-01-01) and numbers, and default format depends on the data.
-  + time zone is kept when `v_scale_y_datetime()` is used to customize an axis.
+* `v_facet_wrap()`: `v_radar()`, `v_rose()` and `v_funnel()` can be used with facets.
+* Aesthetics `player` and `select` can be used together, each choice of the menu has its own frames. `select` can be used with `v_treemap()` and other hierarchical charts.
+
+## Behavior changes
+
 * **Order of factor's levels is now used** for the categories of the axes and for the legend, as in ggplot2. Before, categories were displayed in their order of appearance in the data (still the case for characters).
-* `v_scale_x_continuous()` and `v_scale_y_continuous()` work with horizontal bars (`breaks` failed and tooltip displayed `NaN`).
+* Dates used as categories are sorted in chronological order and formatted instead of being displayed as numbers, in axes, labels and tooltips.
+* `v_scale_x_date()` and `v_scale_x_datetime()` keep one category by date for bar charts, it works now with grouped bars. Use `type = "linear"` to have a time axis as before.
+* `v_facet_wrap()`: fixed scales (the default) are now the same in all panels for horizontal and stacked bars, stacked areas and waterfall charts, and all categories are displayed in all panels. Legends are placed below the panels.
+* Aesthetics `player` and `select`: frames and choices are sorted for numbers (1, 2, 10 instead of 1, 10, 2), use the levels for factors and the order of appearance for characters.
+* `v_bar()`, `v_scatter()`: tooltip displays name of the series and formatted value, argument `name` of `v_scatter()` is used.
+
+## Bug fixes
+
+* Scales:
+  + `v_scale_*_continuous()` and `v_scale_*_log()`: all `breaks` are displayed, previously most decimal values and most breaks on log scales were ignored. Large values no longer freeze the browser.
+  + `v_scale_*_log()`: powers of 10 lower than 1 are displayed on the axis, they were replaced by a single 0.
+  + `v_scale_x_continuous()` and `v_scale_y_continuous()` work with horizontal bars (`breaks` failed and tooltip displayed `NaN`).
+  + date scales on a value axis (e.g. horizontal bars) use data of this axis and format values in tooltips.
+  + time zone is kept when `v_scale_y_datetime()` is used to customize an axis.
+* `v_specs_datazoom()`: labels are correct for dates (it was always 1970-01-01) and numbers, and default format depends on the data.
+* `v_facet_wrap()`: missing values are supported, in the data (`v_scatter()`) and in the faceting variable (displayed in a `NA` panel). Fixed labels when faceting by a factor and a character. Informative errors when `nrow` and `ncol` are too small or when the chart is not supported.
 * `v_hist()`: number of decimals in tooltip depends on the width of the bins, instead of being rounded to integers.
-* Aesthetics `player` and `select`:
-  + they can be used together, each choice of the menu has its own frames.
-  + frames and choices are sorted for numbers (1, 2, 10 instead of 1, 10, 2), use the levels for factors and the order of appearance for characters.
-  + `select` can be used with `v_treemap()` and other hierarchical charts.
-* Creating a chart doesn't modify random numbers generated after `set.seed()` anymore.
+* Shiny: charts removed from the page (e.g. with `renderUI()` or `removeUI()`) are now released, instead of staying in memory.
 * `vmap()`: several maps can be used in the same page.
-* Update Slim Select (menu for aesthetic `select`) to 2.9.2, which fixes a potential cross-site scripting issue.
-* `v_bar()`, `v_scatter()`: tooltip displays name of the serie and value formatted, argument `name` of `v_scatter()` is used.
+* Creating a chart doesn't modify random numbers generated after `set.seed()` anymore.
 * `v_event()`: `params` is optional. Informative errors for `v_event()` and `v_bar()` when an argument is missing.
+* Update Slim Select (menu for aesthetic `select`) to 2.9.2, which fixes a potential cross-site scripting issue.
 
 # vchartr 0.2.0
 

@@ -41,6 +41,9 @@ list(
   breaks_large = vchart(data.frame(x = letters[1:3], y = 1:3 * 1e8)) %>%
     v_bar(aes(x, y)) %>%
     v_scale_y_continuous(breaks = c(0, 2.5e8), labels = "~s"),
+  labels_log = vchart(data.frame(x = 1:6, y = 10^(-3:2))) %>%
+    v_scatter(aes(x, y)) %>%
+    v_scale_y_log(),
   breaks_log = vchart(data.frame(x = 1:6, y = 10^(-2:3))) %>%
     v_scatter(aes(x, y)) %>%
     v_scale_y_log(breaks = c(0.1, 5, 100)),

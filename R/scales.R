@@ -539,7 +539,8 @@ v_scale_continuous <- function(vc,
   }
 
   label <- args$label %||% list()
-  label$formatMethod <- label_format_num(labels, aesthetic)
+  # default format of axes rounds small values to 0 with a log scale
+  label$formatMethod <- label_format_num(labels, aesthetic, round = identical(type, "log"))
   if (length(label) < 1)
     label <- NULL
 

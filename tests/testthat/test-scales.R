@@ -268,3 +268,11 @@ test_that("v_scale_size()", {
   is_size <- vapply(vc$x$specs$legends, function(x) identical(x$type, "size"), logical(1))
   expect_identical(sum(is_size), 1L)
 })
+
+test_that("small values are not rounded to 0 with a log scale", {
+  vc <- vchart(mpg) %>% v_scatter(aes(displ, hwy))
+  label <- get_axis(v_scale_y_log(vc), "left")$label
+  expect_match(as.character(label$formatMethod), "toPrecision", all = FALSE)
+  label <- get_axis(v_scale_y_continuous(vc), "left")$label
+  expect_false(any(grepl("toPrecision", label$formatMethod)))
+})

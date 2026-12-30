@@ -7,9 +7,10 @@
 
 0 errors | 0 warnings | 0 note
 
-This release adds new chart types and functions to update charts in Shiny, and fixes several bugs.
+This release adds new chart types, ready to use themes and functions to update charts in Shiny, and fixes several bugs.
 
 The package bundles the VChart JavaScript library (MIT, Bytedance), copyright holders are listed in DESCRIPTION and inst/COPYRIGHTS.
+
 Thanks,
 
 Victor

@@ -182,6 +182,8 @@ cover:
   legends](https://dreamrs.github.io/vchartr/articles/colors-legends.html),
   [themes and
   appearance](https://dreamrs.github.io/vchartr/articles/themes.html),
+  [dataviz
+  themes](https://dreamrs.github.io/vchartr/articles/dataviz-themes.html),
   [titles, labels and
   tooltips](https://dreamrs.github.io/vchartr/articles/labels-tooltips.html),
   [annotations](https://dreamrs.github.io/vchartr/articles/annotations.html)

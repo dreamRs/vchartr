@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">vchartr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -65,63 +65,70 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.2.0.9000" id="vchartr-0209000">vchartr 0.2.0.9000<a class="anchor" aria-label="anchor" href="#vchartr-0209000"></a></h2>
-<ul><li>New themes inspired by well-known publications, authors and tools: <code><a href="../reference/themes-dataviz.html">v_theme_economist()</a></code>, <code><a href="../reference/themes-dataviz.html">v_theme_ft()</a></code>, <code><a href="../reference/themes-dataviz.html">v_theme_538()</a></code>, <code><a href="../reference/themes-dataviz.html">v_theme_wsj()</a></code>, <code><a href="../reference/themes-dataviz.html">v_theme_ggplot2()</a></code>, <code><a href="../reference/themes-dataviz.html">v_theme_few()</a></code>, <code><a href="../reference/themes-dataviz.html">v_theme_dubois()</a></code> and <code><a href="../reference/themes-dataviz.html">v_theme_okabe_ito()</a></code>, see online article “Dataviz themes”.</li>
-<li>
-<code>v_scale_*_continuous()</code> and <code>v_scale_*_log()</code>: all <code>breaks</code> are displayed, previously most decimal values and most breaks on log scales were ignored. Large values no longer freeze the browser.</li>
-<li>New <code><a href="../reference/v_theme_tufte.html">v_theme_tufte()</a></code>, a minimal theme inspired by Edward Tufte, and <code><a href="../reference/v_range_frame.html">v_range_frame()</a></code> to limit axes to the range of data.</li>
-<li>Option <code>vchartr.theme</code>: the function can use the type of the series of the chart.</li>
-<li>New chart types: <code><a href="../reference/v_funnel.html">v_funnel()</a></code> (funnel chart, with optional conversion rates), <code><a href="../reference/v_rose.html">v_rose()</a></code> (Nightingale rose chart) and <code><a href="../reference/v_liquid.html">v_liquid()</a></code> (liquid gauge).</li>
+<h2 class="pkg-version" data-toc-text="0.3.0" id="vchartr-030">vchartr 0.3.0<a class="anchor" aria-label="anchor" href="#vchartr-030"></a></h2>
+<div class="section level3">
+<h3 id="new-features-0-3-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-3-0"></a></h3>
+<ul><li>New chart types: <code><a href="../reference/v_funnel.html">v_funnel()</a></code> (funnel chart, with optional conversion rates), <code><a href="../reference/v_rose.html">v_rose()</a></code> (Nightingale rose chart) and <code><a href="../reference/v_liquid.html">v_liquid()</a></code> (liquid gauge).</li>
 <li>
 <code><a href="../reference/v_bar.html">v_bar()</a></code>: aesthetics <code>ymin</code>/<code>ymax</code> draw bars between two values (range bar chart); with dates and <code>direction = "horizontal"</code>, it creates a Gantt chart.</li>
-<li>Date scales on a value axis (e.g. dates in <code>ymin</code>/<code>ymax</code>, or horizontal bars) use data of this axis and format values in tooltips.</li>
-<li>New <code><a href="../reference/vchartProxy.html">vchartProxy()</a></code> to update a chart in Shiny without re-rendering it, with <code><a href="../reference/v_proxy_data.html">v_proxy_data()</a></code> (replace data), <code><a href="../reference/v_proxy_specs.html">v_proxy_specs()</a></code> (update options), <code><a href="../reference/v_proxy_theme.html">v_proxy_theme()</a></code> (change theme), <code><a href="../reference/v_proxy_select.html">v_proxy_select()</a></code> (select elements) and <code><a href="../reference/v_proxy_legend.html">v_proxy_legend()</a></code> (select items in legend). Updates sent before a chart is drawn (e.g. with <code>lazy = TRUE</code>) are applied once the chart is drawn.</li>
-<li>New Shiny inputs: <code>input$&lt;outputId&gt;_brush</code> (data selected with a brush), <code>input$&lt;outputId&gt;_datazoom</code> (range of a data zoom) and <code>input$&lt;outputId&gt;_legend</code> (items selected in legend).</li>
+<li>Themes:
+<ul><li>themes inspired by well-known publications, authors and tools: <code><a href="../reference/themes-dataviz.html">v_theme_economist()</a></code>, <code><a href="../reference/themes-dataviz.html">v_theme_ft()</a></code>, <code><a href="../reference/themes-dataviz.html">v_theme_538()</a></code>, <code><a href="../reference/themes-dataviz.html">v_theme_wsj()</a></code>, <code><a href="../reference/themes-dataviz.html">v_theme_ggplot2()</a></code>, <code><a href="../reference/themes-dataviz.html">v_theme_few()</a></code>, <code><a href="../reference/v_theme_tufte.html">v_theme_tufte()</a></code>, <code><a href="../reference/themes-dataviz.html">v_theme_dubois()</a></code> and <code><a href="../reference/themes-dataviz.html">v_theme_okabe_ito()</a></code>, see online article “Dataviz themes”.</li>
+<li>
+<code><a href="../reference/v_range_frame.html">v_range_frame()</a></code> limits axes to the range of data.</li>
+<li>option <code>vchartr.theme</code>: the function can use the type of the series of the chart.</li>
+</ul></li>
+<li>Shiny:
+<ul><li>
+<code><a href="../reference/vchartProxy.html">vchartProxy()</a></code> to update a chart without re-rendering it, with <code><a href="../reference/v_proxy_data.html">v_proxy_data()</a></code> (replace data), <code><a href="../reference/v_proxy_specs.html">v_proxy_specs()</a></code> (update options), <code><a href="../reference/v_proxy_theme.html">v_proxy_theme()</a></code> (change theme), <code><a href="../reference/v_proxy_select.html">v_proxy_select()</a></code> (select elements) and <code><a href="../reference/v_proxy_legend.html">v_proxy_legend()</a></code> (select items in legend).</li>
+<li>new inputs: <code>input$&lt;outputId&gt;_brush</code> (data selected with a brush), <code>input$&lt;outputId&gt;_datazoom</code> (range of a data zoom) and <code>input$&lt;outputId&gt;_legend</code> (items selected in legend).</li>
+</ul></li>
+<li>
+<code><a href="../reference/vchart.html">vchart()</a></code> and <code><a href="../reference/vmap.html">vmap()</a></code>: new argument <code>lazy</code> to draw the chart only when it gets close to the visible part of the page, useful when a page contains many charts. Default value can be set for all charts with <code>options(vchartr.lazy = TRUE)</code>.</li>
 <li>New <code><a href="../reference/v_specs_brush.html">v_specs_brush()</a></code> to select elements of a chart with the mouse.</li>
 <li>
-<code><a href="../reference/vchart.html">vchart()</a></code> and <code><a href="../reference/vmap.html">vmap()</a></code>: new argument <code>lazy</code> to draw the chart only when it gets close to the visible part of the page, useful when a page contains many charts (the page is displayed faster, charts are drawn while scrolling, and charts in hidden tabs are drawn when the tab is shown). Default value can be set for all charts with <code>options(vchartr.lazy = TRUE)</code>.</li>
-<li>Shiny: charts removed from the page (e.g. with <code><a href="https://rdrr.io/pkg/shiny/man/renderUI.html" class="external-link">renderUI()</a></code> or <code><a href="https://rdrr.io/pkg/shiny/man/insertUI.html" class="external-link">removeUI()</a></code>) are now released, instead of staying in memory.</li>
-<li>
-<code><a href="../reference/v_facet_wrap.html">v_facet_wrap()</a></code>:
-<ul><li>fixed scales (the default) are now the same in all panels for horizontal and stacked bars, stacked areas and waterfall charts, and all categories are displayed in all panels.</li>
-<li>
-<code><a href="../reference/v_radar.html">v_radar()</a></code>, <code><a href="../reference/v_rose.html">v_rose()</a></code> and <code><a href="../reference/v_funnel.html">v_funnel()</a></code> can be used with facets.</li>
-<li>legends are placed below the panels instead of overlapping them.</li>
-<li>missing values are supported, in the data (<code><a href="../reference/v_scatter.html">v_scatter()</a></code>) and in the faceting variable (displayed in a <code>NA</code> panel).</li>
-<li>fixed labels when faceting by a factor and a character.</li>
-<li>informative errors when <code>nrow</code> and <code>ncol</code> are too small or when the chart is not supported.</li>
-<li>
-<code><a href="../reference/v_proxy_data.html">v_proxy_data()</a></code> has a <code>facets</code> argument to update data of all panels in Shiny.</li>
-</ul></li>
-<li>Dates:
-<ul><li>dates used as categories are formatted instead of being displayed as numbers, in axes, labels and tooltips: <code><a href="../reference/v_bar.html">v_bar()</a></code>, <code><a href="../reference/v_heatmap.html">v_heatmap()</a></code>, <code><a href="../reference/v_waterfall.html">v_waterfall()</a></code>, <code><a href="../reference/v_boxplot.html">v_boxplot()</a></code>, <code><a href="../reference/v_pie.html">v_pie()</a></code>, <code><a href="../reference/v_radar.html">v_radar()</a></code>, <code><a href="../reference/v_rose.html">v_rose()</a></code> and <code><a href="../reference/v_funnel.html">v_funnel()</a></code>. Dates are also formatted in <code><a href="../reference/v_hist.html">v_hist()</a></code>, <code><a href="../reference/v_scatter.html">v_scatter()</a></code>, <code><a href="../reference/v_jitter.html">v_jitter()</a></code> and <code><a href="../reference/v_smooth.html">v_smooth()</a></code>.</li>
-<li>dates are sorted in chronological order.</li>
+<code><a href="../reference/v_facet_wrap.html">v_facet_wrap()</a></code>: <code><a href="../reference/v_radar.html">v_radar()</a></code>, <code><a href="../reference/v_rose.html">v_rose()</a></code> and <code><a href="../reference/v_funnel.html">v_funnel()</a></code> can be used with facets.</li>
+<li>Aesthetics <code>player</code> and <code>select</code> can be used together, each choice of the menu has its own frames. <code>select</code> can be used with <code><a href="../reference/v_treemap.html">v_treemap()</a></code> and other hierarchical charts.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="behavior-changes-0-3-0">Behavior changes<a class="anchor" aria-label="anchor" href="#behavior-changes-0-3-0"></a></h3>
+<ul><li>
+<strong>Order of factor’s levels is now used</strong> for the categories of the axes and for the legend, as in ggplot2. Before, categories were displayed in their order of appearance in the data (still the case for characters).</li>
+<li>Dates used as categories are sorted in chronological order and formatted instead of being displayed as numbers, in axes, labels and tooltips.</li>
 <li>
 <code><a href="../reference/scale-date.html">v_scale_x_date()</a></code> and <code><a href="../reference/scale-date.html">v_scale_x_datetime()</a></code> keep one category by date for bar charts, it works now with grouped bars. Use <code>type = "linear"</code> to have a time axis as before.</li>
-<li>labels of <code><a href="../reference/v_specs_datazoom.html">v_specs_datazoom()</a></code> are correct for dates (it was always 1970-01-01) and numbers, and default format depends on the data.</li>
+<li>
+<code><a href="../reference/v_facet_wrap.html">v_facet_wrap()</a></code>: fixed scales (the default) are now the same in all panels for horizontal and stacked bars, stacked areas and waterfall charts, and all categories are displayed in all panels. Legends are placed below the panels.</li>
+<li>Aesthetics <code>player</code> and <code>select</code>: frames and choices are sorted for numbers (1, 2, 10 instead of 1, 10, 2), use the levels for factors and the order of appearance for characters.</li>
+<li>
+<code><a href="../reference/v_bar.html">v_bar()</a></code>, <code><a href="../reference/v_scatter.html">v_scatter()</a></code>: tooltip displays name of the series and formatted value, argument <code>name</code> of <code><a href="../reference/v_scatter.html">v_scatter()</a></code> is used.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-3-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-3-0"></a></h3>
+<ul><li>Scales:
+<ul><li>
+<code>v_scale_*_continuous()</code> and <code>v_scale_*_log()</code>: all <code>breaks</code> are displayed, previously most decimal values and most breaks on log scales were ignored. Large values no longer freeze the browser.</li>
+<li>
+<code>v_scale_*_log()</code>: powers of 10 lower than 1 are displayed on the axis, they were replaced by a single 0.</li>
+<li>
+<code><a href="../reference/scale-continuous.html">v_scale_x_continuous()</a></code> and <code><a href="../reference/scale-continuous.html">v_scale_y_continuous()</a></code> work with horizontal bars (<code>breaks</code> failed and tooltip displayed <code>NaN</code>).</li>
+<li>date scales on a value axis (e.g. horizontal bars) use data of this axis and format values in tooltips.</li>
 <li>time zone is kept when <code><a href="../reference/scale-date.html">v_scale_y_datetime()</a></code> is used to customize an axis.</li>
 </ul></li>
 <li>
-<strong>Order of factor’s levels is now used</strong> for the categories of the axes and for the legend, as in ggplot2. Before, categories were displayed in their order of appearance in the data (still the case for characters).</li>
+<code><a href="../reference/v_specs_datazoom.html">v_specs_datazoom()</a></code>: labels are correct for dates (it was always 1970-01-01) and numbers, and default format depends on the data.</li>
 <li>
-<code><a href="../reference/scale-continuous.html">v_scale_x_continuous()</a></code> and <code><a href="../reference/scale-continuous.html">v_scale_y_continuous()</a></code> work with horizontal bars (<code>breaks</code> failed and tooltip displayed <code>NaN</code>).</li>
+<code><a href="../reference/v_facet_wrap.html">v_facet_wrap()</a></code>: missing values are supported, in the data (<code><a href="../reference/v_scatter.html">v_scatter()</a></code>) and in the faceting variable (displayed in a <code>NA</code> panel). Fixed labels when faceting by a factor and a character. Informative errors when <code>nrow</code> and <code>ncol</code> are too small or when the chart is not supported.</li>
 <li>
 <code><a href="../reference/v_hist.html">v_hist()</a></code>: number of decimals in tooltip depends on the width of the bins, instead of being rounded to integers.</li>
-<li>Aesthetics <code>player</code> and <code>select</code>:
-<ul><li>they can be used together, each choice of the menu has its own frames.</li>
-<li>frames and choices are sorted for numbers (1, 2, 10 instead of 1, 10, 2), use the levels for factors and the order of appearance for characters.</li>
-<li>
-<code>select</code> can be used with <code><a href="../reference/v_treemap.html">v_treemap()</a></code> and other hierarchical charts.</li>
-</ul></li>
-<li>Creating a chart doesn’t modify random numbers generated after <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> anymore.</li>
+<li>Shiny: charts removed from the page (e.g. with <code><a href="https://rdrr.io/pkg/shiny/man/renderUI.html" class="external-link">renderUI()</a></code> or <code><a href="https://rdrr.io/pkg/shiny/man/insertUI.html" class="external-link">removeUI()</a></code>) are now released, instead of staying in memory.</li>
 <li>
 <code><a href="../reference/vmap.html">vmap()</a></code>: several maps can be used in the same page.</li>
-<li>Update Slim Select (menu for aesthetic <code>select</code>) to 2.9.2, which fixes a potential cross-site scripting issue.</li>
-<li>
-<code><a href="../reference/v_bar.html">v_bar()</a></code>, <code><a href="../reference/v_scatter.html">v_scatter()</a></code>: tooltip displays name of the serie and value formatted, argument <code>name</code> of <code><a href="../reference/v_scatter.html">v_scatter()</a></code> is used.</li>
+<li>Creating a chart doesn’t modify random numbers generated after <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> anymore.</li>
 <li>
 <code><a href="../reference/v_event.html">v_event()</a></code>: <code>params</code> is optional. Informative errors for <code><a href="../reference/v_event.html">v_event()</a></code> and <code><a href="../reference/v_bar.html">v_bar()</a></code> when an argument is missing.</li>
+<li>Update Slim Select (menu for aesthetic <code>select</code>) to 2.9.2, which fixes a potential cross-site scripting issue.</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.0" id="vchartr-020">vchartr 0.2.0<a class="anchor" aria-label="anchor" href="#vchartr-020"></a></h2><p class="text-muted">CRAN release: 2026-12-16</p>
 <ul><li>Copyright holders of the bundled JavaScript libraries (VisActor/Bytedance and dependencies) are now declared in <code>DESCRIPTION</code>, with full license notices in <code>inst/COPYRIGHTS</code> (generated with <code>npm run copyrights</code>).</li>

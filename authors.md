@@ -36,13 +36,13 @@ Source:
 [`DESCRIPTION`](https://github.com/dreamRs/vchartr/blob/master/DESCRIPTION)
 
 Perrier V, Meyer F (2026). *vchartr: Interactive Charts with the
-'JavaScript' 'VChart' Library*. R package version 0.2.0.9000,
+'JavaScript' 'VChart' Library*. R package version 0.3.0,
 <https://dreamrs.github.io/vchartr/>.
 
     @Manual{,
       title = {vchartr: Interactive Charts with the 'JavaScript' 'VChart' Library},
       author = {Victor Perrier and Fanny Meyer},
       year = {2026},
-      note = {R package version 0.2.0.9000},
+      note = {R package version 0.3.0},
       url = {https://dreamrs.github.io/vchartr/},
     }

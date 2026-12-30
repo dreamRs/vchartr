@@ -1,28 +1,9 @@
 # Changelog
 
-## vchartr 0.2.0.9000
+## vchartr 0.3.0
 
-- New themes inspired by well-known publications, authors and tools:
-  [`v_theme_economist()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
-  [`v_theme_ft()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
-  [`v_theme_538()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
-  [`v_theme_wsj()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
-  [`v_theme_ggplot2()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
-  [`v_theme_few()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
-  [`v_theme_dubois()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md)
-  and
-  [`v_theme_okabe_ito()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
-  see online article “Dataviz themes”.
-- `v_scale_*_continuous()` and `v_scale_*_log()`: all `breaks` are
-  displayed, previously most decimal values and most breaks on log
-  scales were ignored. Large values no longer freeze the browser.
-- New
-  [`v_theme_tufte()`](https://dreamrs.github.io/vchartr/reference/v_theme_tufte.md),
-  a minimal theme inspired by Edward Tufte, and
-  [`v_range_frame()`](https://dreamrs.github.io/vchartr/reference/v_range_frame.md)
-  to limit axes to the range of data.
-- Option `vchartr.theme`: the function can use the type of the series of
-  the chart.
+### New features
+
 - New chart types:
   [`v_funnel()`](https://dreamrs.github.io/vchartr/reference/v_funnel.md)
   (funnel chart, with optional conversion rates),
@@ -34,126 +15,133 @@
   aesthetics `ymin`/`ymax` draw bars between two values (range bar
   chart); with dates and `direction = "horizontal"`, it creates a Gantt
   chart.
-- Date scales on a value axis (e.g. dates in `ymin`/`ymax`, or
-  horizontal bars) use data of this axis and format values in tooltips.
-- New
-  [`vchartProxy()`](https://dreamrs.github.io/vchartr/reference/vchartProxy.md)
-  to update a chart in Shiny without re-rendering it, with
-  [`v_proxy_data()`](https://dreamrs.github.io/vchartr/reference/v_proxy_data.md)
-  (replace data),
-  [`v_proxy_specs()`](https://dreamrs.github.io/vchartr/reference/v_proxy_specs.md)
-  (update options),
-  [`v_proxy_theme()`](https://dreamrs.github.io/vchartr/reference/v_proxy_theme.md)
-  (change theme),
-  [`v_proxy_select()`](https://dreamrs.github.io/vchartr/reference/v_proxy_select.md)
-  (select elements) and
-  [`v_proxy_legend()`](https://dreamrs.github.io/vchartr/reference/v_proxy_legend.md)
-  (select items in legend). Updates sent before a chart is drawn
-  (e.g. with `lazy = TRUE`) are applied once the chart is drawn.
-- New Shiny inputs: `input$<outputId>_brush` (data selected with a
-  brush), `input$<outputId>_datazoom` (range of a data zoom) and
-  `input$<outputId>_legend` (items selected in legend).
-- New
-  [`v_specs_brush()`](https://dreamrs.github.io/vchartr/reference/v_specs_brush.md)
-  to select elements of a chart with the mouse.
+- Themes:
+  - themes inspired by well-known publications, authors and tools:
+    [`v_theme_economist()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+    [`v_theme_ft()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+    [`v_theme_538()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+    [`v_theme_wsj()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+    [`v_theme_ggplot2()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+    [`v_theme_few()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+    [`v_theme_tufte()`](https://dreamrs.github.io/vchartr/reference/v_theme_tufte.md),
+    [`v_theme_dubois()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md)
+    and
+    [`v_theme_okabe_ito()`](https://dreamrs.github.io/vchartr/reference/themes-dataviz.md),
+    see online article “Dataviz themes”.
+  - [`v_range_frame()`](https://dreamrs.github.io/vchartr/reference/v_range_frame.md)
+    limits axes to the range of data.
+  - option `vchartr.theme`: the function can use the type of the series
+    of the chart.
+- Shiny:
+  - [`vchartProxy()`](https://dreamrs.github.io/vchartr/reference/vchartProxy.md)
+    to update a chart without re-rendering it, with
+    [`v_proxy_data()`](https://dreamrs.github.io/vchartr/reference/v_proxy_data.md)
+    (replace data),
+    [`v_proxy_specs()`](https://dreamrs.github.io/vchartr/reference/v_proxy_specs.md)
+    (update options),
+    [`v_proxy_theme()`](https://dreamrs.github.io/vchartr/reference/v_proxy_theme.md)
+    (change theme),
+    [`v_proxy_select()`](https://dreamrs.github.io/vchartr/reference/v_proxy_select.md)
+    (select elements) and
+    [`v_proxy_legend()`](https://dreamrs.github.io/vchartr/reference/v_proxy_legend.md)
+    (select items in legend).
+  - new inputs: `input$<outputId>_brush` (data selected with a brush),
+    `input$<outputId>_datazoom` (range of a data zoom) and
+    `input$<outputId>_legend` (items selected in legend).
 - [`vchart()`](https://dreamrs.github.io/vchartr/reference/vchart.md)
   and [`vmap()`](https://dreamrs.github.io/vchartr/reference/vmap.md):
   new argument `lazy` to draw the chart only when it gets close to the
-  visible part of the page, useful when a page contains many charts (the
-  page is displayed faster, charts are drawn while scrolling, and charts
-  in hidden tabs are drawn when the tab is shown). Default value can be
-  set for all charts with `options(vchartr.lazy = TRUE)`.
-- Shiny: charts removed from the page (e.g. with
-  [`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) or
-  [`removeUI()`](https://rdrr.io/pkg/shiny/man/insertUI.html)) are now
-  released, instead of staying in memory.
+  visible part of the page, useful when a page contains many charts.
+  Default value can be set for all charts with
+  `options(vchartr.lazy = TRUE)`.
+- New
+  [`v_specs_brush()`](https://dreamrs.github.io/vchartr/reference/v_specs_brush.md)
+  to select elements of a chart with the mouse.
 - [`v_facet_wrap()`](https://dreamrs.github.io/vchartr/reference/v_facet_wrap.md):
-  - fixed scales (the default) are now the same in all panels for
-    horizontal and stacked bars, stacked areas and waterfall charts, and
-    all categories are displayed in all panels.
-  - [`v_radar()`](https://dreamrs.github.io/vchartr/reference/v_radar.md),
-    [`v_rose()`](https://dreamrs.github.io/vchartr/reference/v_rose.md)
-    and
-    [`v_funnel()`](https://dreamrs.github.io/vchartr/reference/v_funnel.md)
-    can be used with facets.
-  - legends are placed below the panels instead of overlapping them.
-  - missing values are supported, in the data
-    ([`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md))
-    and in the faceting variable (displayed in a `NA` panel).
-  - fixed labels when faceting by a factor and a character.
-  - informative errors when `nrow` and `ncol` are too small or when the
-    chart is not supported.
-  - [`v_proxy_data()`](https://dreamrs.github.io/vchartr/reference/v_proxy_data.md)
-    has a `facets` argument to update data of all panels in Shiny.
-- Dates:
-  - dates used as categories are formatted instead of being displayed as
-    numbers, in axes, labels and tooltips:
-    [`v_bar()`](https://dreamrs.github.io/vchartr/reference/v_bar.md),
-    [`v_heatmap()`](https://dreamrs.github.io/vchartr/reference/v_heatmap.md),
-    [`v_waterfall()`](https://dreamrs.github.io/vchartr/reference/v_waterfall.md),
-    [`v_boxplot()`](https://dreamrs.github.io/vchartr/reference/v_boxplot.md),
-    [`v_pie()`](https://dreamrs.github.io/vchartr/reference/v_pie.md),
-    [`v_radar()`](https://dreamrs.github.io/vchartr/reference/v_radar.md),
-    [`v_rose()`](https://dreamrs.github.io/vchartr/reference/v_rose.md)
-    and
-    [`v_funnel()`](https://dreamrs.github.io/vchartr/reference/v_funnel.md).
-    Dates are also formatted in
-    [`v_hist()`](https://dreamrs.github.io/vchartr/reference/v_hist.md),
-    [`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md),
-    [`v_jitter()`](https://dreamrs.github.io/vchartr/reference/v_jitter.md)
-    and
-    [`v_smooth()`](https://dreamrs.github.io/vchartr/reference/v_smooth.md).
-  - dates are sorted in chronological order.
-  - [`v_scale_x_date()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
-    and
-    [`v_scale_x_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
-    keep one category by date for bar charts, it works now with grouped
-    bars. Use `type = "linear"` to have a time axis as before.
-  - labels of
-    [`v_specs_datazoom()`](https://dreamrs.github.io/vchartr/reference/v_specs_datazoom.md)
-    are correct for dates (it was always 1970-01-01) and numbers, and
-    default format depends on the data.
-  - time zone is kept when
-    [`v_scale_y_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
-    is used to customize an axis.
+  [`v_radar()`](https://dreamrs.github.io/vchartr/reference/v_radar.md),
+  [`v_rose()`](https://dreamrs.github.io/vchartr/reference/v_rose.md)
+  and
+  [`v_funnel()`](https://dreamrs.github.io/vchartr/reference/v_funnel.md)
+  can be used with facets.
+- Aesthetics `player` and `select` can be used together, each choice of
+  the menu has its own frames. `select` can be used with
+  [`v_treemap()`](https://dreamrs.github.io/vchartr/reference/v_treemap.md)
+  and other hierarchical charts.
+
+### Behavior changes
+
 - **Order of factor’s levels is now used** for the categories of the
   axes and for the legend, as in ggplot2. Before, categories were
   displayed in their order of appearance in the data (still the case for
   characters).
-- [`v_scale_x_continuous()`](https://dreamrs.github.io/vchartr/reference/scale-continuous.md)
+- Dates used as categories are sorted in chronological order and
+  formatted instead of being displayed as numbers, in axes, labels and
+  tooltips.
+- [`v_scale_x_date()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
   and
-  [`v_scale_y_continuous()`](https://dreamrs.github.io/vchartr/reference/scale-continuous.md)
-  work with horizontal bars (`breaks` failed and tooltip displayed
-  `NaN`).
-- [`v_hist()`](https://dreamrs.github.io/vchartr/reference/v_hist.md):
-  number of decimals in tooltip depends on the width of the bins,
-  instead of being rounded to integers.
-- Aesthetics `player` and `select`:
-  - they can be used together, each choice of the menu has its own
-    frames.
-  - frames and choices are sorted for numbers (1, 2, 10 instead of 1,
-    10, 2), use the levels for factors and the order of appearance for
-    characters.
-  - `select` can be used with
-    [`v_treemap()`](https://dreamrs.github.io/vchartr/reference/v_treemap.md)
-    and other hierarchical charts.
-- Creating a chart doesn’t modify random numbers generated after
-  [`set.seed()`](https://rdrr.io/r/base/Random.html) anymore.
-- [`vmap()`](https://dreamrs.github.io/vchartr/reference/vmap.md):
-  several maps can be used in the same page.
-- Update Slim Select (menu for aesthetic `select`) to 2.9.2, which fixes
-  a potential cross-site scripting issue.
+  [`v_scale_x_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
+  keep one category by date for bar charts, it works now with grouped
+  bars. Use `type = "linear"` to have a time axis as before.
+- [`v_facet_wrap()`](https://dreamrs.github.io/vchartr/reference/v_facet_wrap.md):
+  fixed scales (the default) are now the same in all panels for
+  horizontal and stacked bars, stacked areas and waterfall charts, and
+  all categories are displayed in all panels. Legends are placed below
+  the panels.
+- Aesthetics `player` and `select`: frames and choices are sorted for
+  numbers (1, 2, 10 instead of 1, 10, 2), use the levels for factors and
+  the order of appearance for characters.
 - [`v_bar()`](https://dreamrs.github.io/vchartr/reference/v_bar.md),
   [`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md):
-  tooltip displays name of the serie and value formatted, argument
+  tooltip displays name of the series and formatted value, argument
   `name` of
   [`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md)
   is used.
+
+### Bug fixes
+
+- Scales:
+  - `v_scale_*_continuous()` and `v_scale_*_log()`: all `breaks` are
+    displayed, previously most decimal values and most breaks on log
+    scales were ignored. Large values no longer freeze the browser.
+  - `v_scale_*_log()`: powers of 10 lower than 1 are displayed on the
+    axis, they were replaced by a single 0.
+  - [`v_scale_x_continuous()`](https://dreamrs.github.io/vchartr/reference/scale-continuous.md)
+    and
+    [`v_scale_y_continuous()`](https://dreamrs.github.io/vchartr/reference/scale-continuous.md)
+    work with horizontal bars (`breaks` failed and tooltip displayed
+    `NaN`).
+  - date scales on a value axis (e.g. horizontal bars) use data of this
+    axis and format values in tooltips.
+  - time zone is kept when
+    [`v_scale_y_datetime()`](https://dreamrs.github.io/vchartr/reference/scale-date.md)
+    is used to customize an axis.
+- [`v_specs_datazoom()`](https://dreamrs.github.io/vchartr/reference/v_specs_datazoom.md):
+  labels are correct for dates (it was always 1970-01-01) and numbers,
+  and default format depends on the data.
+- [`v_facet_wrap()`](https://dreamrs.github.io/vchartr/reference/v_facet_wrap.md):
+  missing values are supported, in the data
+  ([`v_scatter()`](https://dreamrs.github.io/vchartr/reference/v_scatter.md))
+  and in the faceting variable (displayed in a `NA` panel). Fixed labels
+  when faceting by a factor and a character. Informative errors when
+  `nrow` and `ncol` are too small or when the chart is not supported.
+- [`v_hist()`](https://dreamrs.github.io/vchartr/reference/v_hist.md):
+  number of decimals in tooltip depends on the width of the bins,
+  instead of being rounded to integers.
+- Shiny: charts removed from the page (e.g. with
+  [`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) or
+  [`removeUI()`](https://rdrr.io/pkg/shiny/man/insertUI.html)) are now
+  released, instead of staying in memory.
+- [`vmap()`](https://dreamrs.github.io/vchartr/reference/vmap.md):
+  several maps can be used in the same page.
+- Creating a chart doesn’t modify random numbers generated after
+  [`set.seed()`](https://rdrr.io/r/base/Random.html) anymore.
 - [`v_event()`](https://dreamrs.github.io/vchartr/reference/v_event.md):
   `params` is optional. Informative errors for
   [`v_event()`](https://dreamrs.github.io/vchartr/reference/v_event.md)
   and [`v_bar()`](https://dreamrs.github.io/vchartr/reference/v_bar.md)
   when an argument is missing.
+- Update Slim Select (menu for aesthetic `select`) to 2.9.2, which fixes
+  a potential cross-site scripting issue.
 
 ## vchartr 0.2.0
 
